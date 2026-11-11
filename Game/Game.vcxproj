@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{b08e93c4-db14-4f51-94be-37fee7b959da}</ProjectGuid>
+    <RootNamespace>Game</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)externals\PonikoEngine;$(ProjectDir)externals\PonikoEngine\externals;$(ProjectDir)externals\PonikoEngine\externals\DirectXTex;$(ProjectDir)externals\PonikoEngine\externals\imgui;$(ProjectDir)externals\PonikoEngine\externals\freeType\include;$(ProjectDir)externals\PonikoEngine\externals\effekseer\src;$(ProjectDir)externals\PonikoEngine\externals\effekseer\include;$(ProjectDir)externals\PonikoEngine\externals\assimp;$(ProjectDir)externals\PonikoEngine\externals\imGuizmo;%(AdditionalIncludeDirectories);$(ProjectDir)externals\PonikoEngine\Engine\Animation;$(ProjectDir)externals\PonikoEngine\Engine\Core;$(ProjectDir)externals\PonikoEngine\Engine\Demo;$(ProjectDir)externals\PonikoEngine\Engine\DebugLine;$(ProjectDir)externals\PonikoEngine\Engine\Editor;$(ProjectDir)externals\PonikoEngine\Engine\ExtarnalManager;$(ProjectDir)externals\PonikoEngine\Engine\Game;$(ProjectDir)externals\PonikoEngine\Engine\Lighting;$(ProjectDir)externals\PonikoEngine\Engine\Model;$(ProjectDir)externals\PonikoEngine\Engine\Scene;$(ProjectDir)externals\PonikoEngine\Engine\Shapes;$(ProjectDir)externals\PonikoEngine\Engine\Texture;$(ProjectDir)externals\PonikoEngine\Engine\UI;$(ProjectDir)externals\PonikoEngine\Engine\Utility;$(ProjectDir)externals\PonikoEngine\Engine\Vfx;$(ProjectDir)externals;$(ProjectDir)externals\PonikoEngine\Engine\Editor\Panel</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)externals\PonikoEngine\lib\Debug;$(ProjectDir)externals\PonikoEngine\externals\freeType\build\Debug;$(ProjectDir)externals\PonikoEngine\externals\DirectXTex\Bin\Desktop_2022_Win10\x64\Debug;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\Effekseer\Debug;$(ProjectDir)externals\PonikoEngine\externals\assimp\lib\Debug;$(ProjectDir)externals\zlib\lib;$(ProjectDir)externals\zlib\bin</AdditionalLibraryDirectories>
+      <AdditionalDependencies>PonikoEngine.lib;freetyped.lib;DirectXTex.lib;Effekseerd.lib;zd.lib;assimp-vc145-mtd.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\3rdParty\LLGI\src\Debug\LLGId.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererDX12\Debug\EffekseerRendererDX12d.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererLLGI\Debug\EffekseerRendererLLGId.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererCommon\Debug\EffekseerRendererCommond.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+    <PostBuildEvent>
+      <Command>copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
+copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"
+
+copy /Y "$(ProjectDir)externals\zlib\bin\zd.dll" "$(OutDir)"</Command>
+      <Message>ビルド後にexeあるところにzlibのdllもコピーする</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)externals\PonikoEngine;$(ProjectDir)externals\PonikoEngine\externals;$(ProjectDir)externals\PonikoEngine\externals\DirectXTex;$(ProjectDir)externals\PonikoEngine\externals\imgui;$(ProjectDir)externals\PonikoEngine\externals\freeType\include;$(ProjectDir)externals\PonikoEngine\externals\effekseer\src;$(ProjectDir)externals\PonikoEngine\externals\effekseer\include;$(ProjectDir)externals\PonikoEngine\externals\assimp;$(ProjectDir)externals\PonikoEngine\externals\imGuizmo;%(AdditionalIncludeDirectories);$(ProjectDir)externals\PonikoEngine\Engine\Animation;$(ProjectDir)externals\PonikoEngine\Engine\Core;$(ProjectDir)externals\PonikoEngine\Engine\Demo;$(ProjectDir)externals\PonikoEngine\Engine\DebugLine;$(ProjectDir)externals\PonikoEngine\Engine\Editor;$(ProjectDir)externals\PonikoEngine\Engine\ExtarnalManager;$(ProjectDir)externals\PonikoEngine\Engine\Game;$(ProjectDir)externals\PonikoEngine\Engine\Lighting;$(ProjectDir)externals\PonikoEngine\Engine\Model;$(ProjectDir)externals\PonikoEngine\Engine\Scene;$(ProjectDir)externals\PonikoEngine\Engine\Shapes;$(ProjectDir)externals\PonikoEngine\Engine\Texture;$(ProjectDir)externals\PonikoEngine\Engine\UI;$(ProjectDir)externals\PonikoEngine\Engine\Utility;$(ProjectDir)externals\PonikoEngine\Engine\Vfx;$(ProjectDir)externals;$(ProjectDir)externals\PonikoEngine\Engine\Editor\Panel</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)externals\PonikoEngine\lib\Release;$(ProjectDir)externals\PonikoEngine\externals\DirectXTex\Bin\Desktop_2022_Win10\x64\Release;$(ProjectDir)externals\PonikoEngine\externals\freeType\build\Release;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\Effekseer\Release;$(ProjectDir)externals\PonikoEngine\externals\assimp\lib\Release;$(ProjectDir)externals\zlib\bin;$(ProjectDir)externals\zlib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>PonikoEngine.lib;freetype.lib;DirectXTex.lib;Effekseer.lib;zd.lib;assimp-vc145-mt.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\3rdParty\LLGI\src\Release\LLGI.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererDX12\Release\EffekseerRendererDX12.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererLLGI\Release\EffekseerRendererLLGI.lib;$(ProjectDir)externals\PonikoEngine\externals\effekseer\lib\EffekseerRendererCommon\Release\EffekseerRendererCommon.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+    <PostBuildEvent>
+      <Command>copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
+
+copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"
+
+xcopy /E /I /Y "$(SolutionDir)Game\resources" "$(SolutionDir)x64\Release\resources"
+copy /Y "$(ProjectDir)externals\zlib\bin\zd.dll" "$(OutDir)"</Command>
+      <Message>ビルド後にexeがあるところにresourcesを自動コピー　あとzlib</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="FieldItem.cpp" />
+    <ClCompile Include="FieldObject.cpp" />
+    <ClCompile Include="FieldObjectFactory.cpp" />
+    <ClCompile Include="FieldGimmick.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="ExampleGameScene.cpp" />
+    <ClCompile Include="ExampleTitleScene.cpp" />
+    <ClCompile Include="Field.cpp" />
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="FieldItem.h" />
+    <ClInclude Include="FieldObject.h" />
+    <ClInclude Include="FieldObjectFactory.h" />
+    <ClInclude Include="FieldGimmick.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="ExampleGameScene.h" />
+    <ClInclude Include="ExampleTitleScene.h" />
+    <ClInclude Include="Field.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,39 @@
+{
+    "DirectionalLights": {
+        "count": 0
+    },
+    "Grid": {
+        "gridDepth": 1.0,
+        "gridHeight": 1.0,
+        "gridWidth": 1.0,
+        "horizontal": 10,
+        "isSnap": false,
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "translation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "vertical": 10
+    },
+    "Hierarchy": {
+        "Layers": [
+            {
+                "isView": true,
+                "name": "main",
+                "type": 0
+            }
+        ],
+        "ModelProperties": []
+    },
+    "PointLights": {
+        "count": 0
+    },
+    "SpotLights": {
+        "count": 0
+    }
+}

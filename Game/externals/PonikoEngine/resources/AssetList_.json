@@ -1,0 +1,35 @@
+{
+    "Model": {
+        "ModelFolerNames": [
+            "Main",
+            "Test"
+        ],
+        "ModelResources": [
+            {
+                "folderName": "Main",
+                "isView": true,
+                "pathId": "resources/Models/block/cube.obj"
+            }
+        ]
+    },
+    "Texture": {
+        "TextureResources": [
+            {
+                "folderName": "UI",
+                "pathId": "resources/white100x100.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/black100x100.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/keichan.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Engine/uvChecker.png"
+            }
+        ]
+    }
+}

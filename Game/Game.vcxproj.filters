@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene">
+      <UniqueIdentifier>{6c541cf5-6b90-45ac-a91f-46a4298e9579}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Scene">
+      <UniqueIdentifier>{d314f5ad-ad88-465f-81d4-45360709c6ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Scene\title">
+      <UniqueIdentifier>{471fdc14-c502-446e-b046-2b0c34bcdfcb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Scene\game">
+      <UniqueIdentifier>{9f3a541f-dd1d-40bc-b83a-9f4309ab25b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\title">
+      <UniqueIdentifier>{365b598e-af0a-4f8d-abb0-95120c631402}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Scene\game">
+      <UniqueIdentifier>{a6380953-6121-4350-b97c-e261cc906016}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\FieldObject">
+      <UniqueIdentifier>{36924071-31b7-43b2-9cc8-5092eb9689ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\FieldObject">
+      <UniqueIdentifier>{aa63316c-418d-4bf7-8cc3-ce46cd21ef85}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ExampleTitleScene.cpp">
+      <Filter>ソース ファイル\Scene\title</Filter>
+    </ClCompile>
+    <ClCompile Include="ExampleGameScene.cpp">
+      <Filter>ソース ファイル\Scene\game</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="FieldObjectFactory.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Field.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="FieldObject.cpp">
+      <Filter>ソース ファイル\FieldObject</Filter>
+    </ClCompile>
+    <ClCompile Include="FieldGimmick.cpp">
+      <Filter>ソース ファイル\FieldObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>ソース ファイル\FieldObject</Filter>
+    </ClCompile>
+    <ClCompile Include="FieldItem.cpp">
+      <Filter>ソース ファイル\FieldObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>ソース ファイル\FieldObject</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ExampleGameScene.h">
+      <Filter>ヘッダー ファイル\Scene\game</Filter>
+    </ClInclude>
+    <ClInclude Include="ExampleTitleScene.h">
+      <Filter>ヘッダー ファイル\Scene\title</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldObjectFactory.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Field.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldObject.h">
+      <Filter>ヘッダー ファイル\FieldObject</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldGimmick.h">
+      <Filter>ヘッダー ファイル\FieldObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>ヘッダー ファイル\FieldObject</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldItem.h">
+      <Filter>ヘッダー ファイル\FieldObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>ヘッダー ファイル\FieldObject</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
