@@ -5,6 +5,7 @@
 #include "HierarchyPanel.h"
 
 #include "GameObject.h"
+
 #include "FieldObjectFactory.h"
 #include "PostEffectManager.h"
 
@@ -36,9 +37,10 @@ void Field::Init()
 
 
 	// factoryら 初期化
+	EnemyFactory::Initialize();
 	FieldObjectFactory::Initialize();
 	FieldGimmickFactory::Initialize();
-	DemoItemFactory::Initialize();
+	FieldItemFactory::Initialize();
 
 	/* 増やした / 消されたときのラムダ関数を登録しておく */
 	CreateFunctionRegion();
@@ -48,6 +50,9 @@ void Field::Init()
 		使う（ヒエラルキーを取得する）レイヤーを宣言
 	*/
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("stage");
+
+	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("enemy");
+
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("block");
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("gimmick");
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("item");
@@ -85,11 +90,20 @@ void Field::Update(Input * input)
 	camera_.Update();
 
 
-	/* 更新 */
+	/* 
+		敵 更新
+	*/
+	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+		enemy->Update();
+	}
+
+
+	/* ブロック - 更新 */
 	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
 		obj->Update();
 	}
 
+	/* ギミック - 更新 */
 	for (const std::unique_ptr<FieldGimmick>& gmk : gimmicks_) {
 
 		gmk->Update();
@@ -99,6 +113,7 @@ void Field::Update(Input * input)
 			FieldObject::Collision(player_.get(), gmk.get());
 	}
 
+	/* アイテム - 更新 */
 	for (const std::unique_ptr<FieldItem>& obj : items_) {
 
 		obj->Update();
@@ -110,6 +125,11 @@ void Field::Update(Input * input)
 
 
 	// もしdeleteフラグがtrueなら削除
+	std::erase_if(
+		enemys_, [](std::unique_ptr<Enemy>& obj) {
+			return obj.get()->IsDelete();
+		}
+	);
 	std::erase_if(
 		blocks_, [](std::unique_ptr<FieldObject>& obj) {
 			return obj.get()->IsDelete();
@@ -169,6 +189,11 @@ void Field::Draw()
 
 
 	/* 描画 */
+	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+		enemy->Draw();
+	}
+
+
 	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
 		obj->Draw();
 	}
@@ -302,9 +327,9 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 
 	switch (type_) {
 
-		//
-		//  * プレイヤー *
-		//
+	//
+	//  * プレイヤー *
+	//
 	case FieldObject::Type::kPlayer:
 
 		/* もうすでにいる場合 */
@@ -325,9 +350,9 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 
 		break;
 
-		//
-		//    ブロック
-		//
+	//
+	//    ブロック
+	//
 	case FieldObject::Type::kBlock:
 
 		blocks_.push_back(
@@ -341,9 +366,9 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 
 		break;
 
-		//
-		//    ギミック
-		//
+	//
+	//    ギミック
+	//
 	case FieldObject::Type::kGimmick:
 
 		gimmicks_.push_back(
@@ -357,14 +382,14 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 
 		break;
 
-		//
-		//    アイテム
-		//
+	//
+	//    アイテム
+	//
 	case FieldObject::Type::kItem:
 
 		items_.push_back(
 			std::move(
-				DemoItemFactory::Create(
+				FieldItemFactory::Create(
 					static_cast<FieldItem::ItemType>(data_.subObjectID), data_, &hierarchy.json_)));
 
 		// ヒエラルキ側にも登録
@@ -372,15 +397,33 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 		object = items_.back().get();
 
 		break;
-	}
 
 	//
-	object->Initialize();
+	//    敵
+	//
+	case FieldObject::Type::kEnemy:
 
+		enemys_.push_back(
+			std::move(
+				EnemyFactory::Create(
+					static_cast<Enemy::EnemyType>(data_.subObjectID), data_, &hierarchy.json_)));
 
-	// 各FieldObjectの、uniqueIDを記録
-	RecordUniqueId(object);
+		// ヒエラルキ側にも登録
+		hierarchy.gameObject_ = enemys_.back().get();
+		object = enemys_.back().get();
 
+		break;
+	}
+
+	// 例えばFieldObjectTypeが１１とかだったりしたらnullなので・・
+	if (object) {
+		//
+		object->Initialize();
+	
+		// 各FieldObjectの、uniqueIDを記録
+		RecordUniqueId(object);
+
+	}
 }
 
 

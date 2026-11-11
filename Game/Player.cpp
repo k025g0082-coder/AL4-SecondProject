@@ -128,9 +128,9 @@ void Player::Update()
 	worldTransform.translation_ += move;
 	worldTransform.translation_ += velocity_;
 
-	aabb_.UpdatePosition(worldTransform.translation_);
 
-	collisionResult_ = { false, false, false };
+	//　移動に合わせて AABB更新
+	aabb_.UpdatePosition(worldTransform.translation_);
 
 
 	// 押し戻し、各判定
@@ -149,43 +149,6 @@ void Player::Draw()
 	GameObject::Draw();
 
 }
-
-void Player::CollisionToAllBlock()
-{
-
-	auto* layerNames_ = Editor::GetAlignHierarchyLayerNames();
-
-	/* レイヤー名一覧から取得 */
-	for (std::string name : *layerNames_) {
-
-		/* ヒエラルキ内の、シーン内の連携された全てのとAABB */
-		for (auto& hierarchy : Editor::GetHierarchyModelLayer(name)) {
-
-			if (hierarchy->type_ != HierarchyType::kModel)
-				continue;
-
-			auto* model = dynamic_cast<ModelNode*>(hierarchy);
-
-
-			if (model->gameObject_ == nullptr) continue;
-
-				auto type = model->gameObject_->GetId();
-				if (type != (uint32_t)FieldObject::Type::kBlock) continue;// ブロックじゃなければReturn
-
-				// FieldObjectのAABBを取得
-				const AABB& targetAABB = model->gameObject_->GetAABB();
-
-				// AABB同士の衝突判定と押し戻し処理
-				CollisionResult collisionResult = ResolveAABBCollision(aabb_, worldTransform.translation_, targetAABB, true);
-
-				/* 結果を論理和 (OR) で積み重ねてく */
-				collisionResult_.isGrounded |= collisionResult.isGrounded;
-				collisionResult_.hitCeiling |= collisionResult.hitCeiling;
-				collisionResult_.hitWall |= collisionResult.hitWall;
-
-			}
-		}
-	}
 
 void Player::onCollisionToGimmick(FieldGimmick* gimmick,CollisionResult result)
 {

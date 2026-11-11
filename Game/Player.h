@@ -23,9 +23,6 @@ public:
     void Update() override;
     void Draw() override;
 
-    // フィールド上の全部と判定
-    void CollisionToAllBlock();
-
     // ***
     void onCollision(FieldObject* other, CollisionResult result) override {
 
@@ -40,11 +37,6 @@ public:
     void ImGuiView() override;
 
 private:
-
-    Vector3 velocity_;// 移動量
-
-	CollisionResult collisionResult_;// 衝突判定
-
 
     // 重力加速度(下方向)
     static inline float kGravityAcceleration = 0.014f;

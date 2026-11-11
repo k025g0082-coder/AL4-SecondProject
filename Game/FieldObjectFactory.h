@@ -1,6 +1,8 @@
 #pragma once
 #include "BaseFactory.h"
 
+#include "Enemy.h"
+
 #include "FieldObject.h"
 #include "FieldGimmick.h"
 #include "FieldItem.h"
@@ -8,6 +10,15 @@
 /*
 	フィールド上の登録関数
 */
+
+// 敵
+class EnemyFactory : public BaseFactory < Enemy::EnemyType, Enemy, const GameObjectData&, nlohmann::json* >
+{
+public:
+	// 初期登録
+	static void Initialize();
+
+};
 
 // ブロック等
 class FieldObjectFactory : public BaseFactory < FieldObject::BlockType, FieldObject, const GameObjectData&, nlohmann::json* >
@@ -31,7 +42,7 @@ public:
 
 
 // アイテム
-class DemoItemFactory : public BaseFactory<FieldItem::ItemType, FieldItem, const GameObjectData&, nlohmann::json* >
+class FieldItemFactory : public BaseFactory<FieldItem::ItemType, FieldItem, const GameObjectData&, nlohmann::json* >
 {
 public:
 	// 初期登録

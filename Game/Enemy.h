@@ -2,15 +2,9 @@
 
 #include "GameObject.h"
 #include "FieldObject.h"
-#include "FieldItem.h"
-
-#include "HierarchyPanel.h"
 
 #include "Collision.h"
 
-#include "Particle.h"
-
-#include <vector>
 
 class Enemy : public FieldObject
 {
@@ -34,9 +28,6 @@ public:
     virtual void Update() = 0;
     virtual void Draw() = 0;
 
-    // フィールド上の全部と判定
-    void CollisionToAllBlock();
-
 
     // ***
     void onCollision(FieldObject* other, CollisionResult result) override {
@@ -45,6 +36,12 @@ public:
         other->onCollisionToEnemy(this, result);
 
     }
+
+    /*
+           重力
+    */
+    void EnemyUpdate();
+
 
     virtual void ImGuiView() = 0;
 
@@ -60,15 +57,13 @@ public:
     static const char* GetEnemyTypeName(EnemyType type) {
         return EnemyTypeName[(int)type];
     }
+
+
+
 private:
 
     // 敵の種類名
     static const char* EnemyTypeName[(int)EnemyType::count];
-
-
-    Vector3 velocity_;// 移動量
-
-    CollisionResult collisionResult_;// 衝突判定
 
 
     // 重力加速度(下方向)

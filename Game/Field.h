@@ -27,6 +27,7 @@
 #include "FieldItem.h"
 
 #include "Player.h"
+#include "Enemy.h"
 
 #include "HierarchyNode.h"
 
@@ -88,6 +89,8 @@ private:
     static std::unordered_map<uint32_t, FieldObject*> uniqueIdMap_;
 
     
+    // 敵リスト
+    std::vector<std::unique_ptr<Enemy>> enemys_;
 
 
     // ブロック等のリスト

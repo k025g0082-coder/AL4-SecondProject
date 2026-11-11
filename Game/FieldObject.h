@@ -106,9 +106,12 @@ public:
     virtual void onCollisionToGimmick(FieldGimmick* gimmick, CollisionResult result) { /* ギミックに当たった時. */ };
     virtual void onCollisionToItem(FieldItem* gimmick, CollisionResult result) { /* アイテムに当たった時. */ };
 
-    //
-    
-    //virtual void onCollisionToFieldObject(DemoFieldObject* other)  { /* フィールドブロックに当たった時 */ };
+
+    /*
+        オブジェクトのAABBから、フィールド上のBlockヒエラルキすべてと判定して押し戻す処理
+    */
+    void CollisionToAllBlock();
+
 
     // GameObject) これももちろん
     virtual void ImGuiView() = 0;
@@ -141,6 +144,11 @@ protected:
     static const char* fieldObjectTypeName[(int)Type::count];
 
 
+    // 移動量や、重力
+    Vector3 velocity_;
+
+    // 衝突判定
+    CollisionResult collisionResult_;
 
     // ブロックのように当たり判定の際押し戻すか
     bool isCollisionBlock_ = true;

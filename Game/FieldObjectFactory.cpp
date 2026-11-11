@@ -5,6 +5,18 @@
 #include "Player.h"
 #include "Model.h"
 
+
+void EnemyFactory::Initialize()
+{
+	/* 事前に必要な処理を登録 */
+
+	Register(Enemy::EnemyType::kRedEnemy, [](const GameObjectData& data, nlohmann::json* json) {
+		return std::make_unique<  RedEnemy  >(data.model, Scene::GetSceneCamera(), data, json);
+		});
+
+}
+
+
 void FieldObjectFactory::Initialize()
 {
 	/* 事前に必要な処理を登録 */
@@ -32,7 +44,7 @@ void FieldGimmickFactory::Initialize()
 	});
 }
 
-void DemoItemFactory::Initialize()
+void FieldItemFactory::Initialize()
 {
 	/* 事前に必要な処理を登録 */
 

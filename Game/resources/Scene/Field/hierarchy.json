@@ -46,6 +46,11 @@
                 "isView": true,
                 "name": "stage",
                 "type": 0
+            },
+            {
+                "isView": true,
+                "name": "enemy",
+                "type": 0
             }
         ],
         "ModelProperties": [
@@ -198,7 +203,7 @@
                 "layerName": "gimmick",
                 "name": "greenCube",
                 "propaties": {
-                    "objectType": 11,
+                    "objectType": 1,
                     "subObjectType": 0,
                     "uniqueID": 4
                 },
@@ -217,6 +222,49 @@
                         -3.4826197624206543,
                         -0.34906208515167236,
                         -9.022842407226563
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        0.5,
+                        5.24553108215332,
+                        4.8850321769714355
+                    ],
+                    "min": [
+                        -0.5,
+                        4.24553108215332,
+                        3.8850321769714355
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "name": "redCube",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 3
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        4.74553108215332,
+                        4.3850321769714355
                     ]
                 },
                 "type": 0

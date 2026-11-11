@@ -9,6 +9,8 @@
 
 #include "Collision.h"
 
+#include "Editor.h"
+
 
 // フィールドの種類名
 const char* FieldObject::fieldObjectTypeName[(int)Type::count] = {
@@ -57,6 +59,47 @@ void FieldObject::Collision(FieldObject* a, FieldObject* b)
 		b->onCollision(a, result);
 	}
 
+}
+
+void FieldObject::CollisionToAllBlock()
+{
+	//
+	collisionResult_ = { false, false, false, false };
+
+
+	auto* layerNames_ = Editor::GetAlignHierarchyLayerNames();
+
+	/* レイヤー名一覧から取得 */
+	for (std::string name : *layerNames_) {
+
+		/* ヒエラルキ内の、シーン内の連携された全てのとAABB */
+		for (auto& hierarchy : Editor::GetHierarchyModelLayer(name)) {
+
+			if (hierarchy->type_ != HierarchyType::kModel)
+				continue;
+
+			auto* model = dynamic_cast<ModelNode*>(hierarchy);
+
+			if (model->gameObject_ == nullptr) continue;
+			if (model->gameObject_ == this) continue;//
+
+
+			auto type = model->gameObject_->GetId();
+			if (type != (uint32_t)FieldObject::Type::kBlock) continue;// ブロックじゃなければReturn
+
+			// FieldObjectのAABBを取得
+			const AABB& targetAABB = model->gameObject_->GetAABB();
+
+			// AABB同士の衝突判定と押し戻し処理
+			CollisionResult collisionResult = ResolveAABBCollision(aabb_, worldTransform.translation_, targetAABB, true);
+
+			/* 結果を論理和 (OR) で積み重ねてく */
+			collisionResult_.isGrounded |= collisionResult.isGrounded;
+			collisionResult_.hitCeiling |= collisionResult.hitCeiling;
+			collisionResult_.hitWall |= collisionResult.hitWall;
+
+		}
+	}
 }
 
 void FieldObject::ImGuiView()
