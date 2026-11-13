@@ -78,6 +78,8 @@ void Field::Init()
 	FieldLoad();
 
 
+	// 敵クラスに壁（障害物）のリストを登録
+	Enemy::SetWalls(&blocks_);
 
 }
 
@@ -118,7 +120,12 @@ void Field::Update(Input * input)
 		敵 更新
 	*/
 	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+
 		enemy->Update();
+
+		// プレイヤーの索敵処理
+		SearchPlayer(enemy.get());
+
 	}
 
 
@@ -210,8 +217,10 @@ void Field::Update(Input * input)
 
 	if (ImGui::Button("Reload")) {
 
+		enemys_.clear();
 		blocks_.clear();
 		gimmicks_.clear();
+		items_.clear();
 
 		FieldLoad();
 
@@ -394,8 +403,13 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 			Vector3{ 0.580f,-0.042f,-0.000f }
 		);
 
+		// 敵にも登録
+		Enemy::SetPlayer(player_.get());
+
+
 		/* bloomテスト */
 		///PostEffectManager::GetInstance()->AddBloomModel(playerModel_, &player_->GetWorldTransform());
+
 
 		// ヒエラルキ側にも登録
 		hierarchy.gameObject_ = player_.get();
@@ -531,6 +545,71 @@ void Field::RecordUniqueId(FieldObject* object)
 
 }
 
+/*
+	プレイヤーとの索敵処理
+*/
+void Field::SearchPlayer(Enemy* enemy)
+{
+	if (enemy->IsFindPlayer()) return;// もう見つかってたらreturn
+
+
+	// ＊ﾌｨﾙﾀｰ１.. もしプレイヤー座標が、敵の詮索外なら早期returnする
+	if (Distance(player_->GetWorldTransform().translation_, enemy->GetWorldTransform().translation_) > Enemy::kSearchPlayerRange) {
+		return;
+	}
+
+	// 判定用のSphere
+	Sphere sphere = {
+		.center = enemy->GetWorldTransform().translation_,
+		.radius = Enemy::kSearchPlayerRange
+	};
+
+	/* 
+		1) 全てのブロックとのRay判定
+	*/
+	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
+
+		/*
+			＊ﾌｨﾙﾀｰ２.. 敵を中心とした球体の詮索範囲に接触していないAABBは、レイを飛ばすのに値しないのでcontinue
+		*/
+		// 玉とAABBの判定
+		if (!IsCollision(sphere, obj->GetAABB())) continue;
+
+		/*
+			2) 敵とプレイヤーとの方向ベクトルからRayをつくる
+		*/
+		Vector3& playerPos = player_->GetWorldTransform().translation_;
+		Vector3& enemyPos  = enemy->GetWorldTransform().translation_;
+
+
+		Ray ray = {
+			.origin = enemy->GetWorldTransform().translation_,// 敵からRayを飛ばす
+			.direction = Normalize(playerPos - enemyPos)// プレイヤー座標 - 敵の座標
+		};
+
+		/*
+			3) 敵からRayを飛ばして、当たったら帰る（障害物にさえぎられているので）
+		*/
+		float distance = 0.0f;// ?
+		if (IntersectRayAABB(ray, obj->GetAABB(), distance)) {
+
+			// 敵からRayを飛ばして、プレイヤーより手前の障害物なら遮蔽
+			if (distance < Distance(enemyPos, playerPos)) {
+				return;
+			}
+
+		}
+
+	}
+
+
+	/* ここまでたどりついたら誰にもあたっていない */
+
+
+	// 発見処理！！
+	enemy->FindPlayer();
+}
+
 
 void Field::ToCollisionAllCharactor(Bullet& bullet)
 {
@@ -551,6 +630,15 @@ void Field::ToCollisionAllCharactor(Bullet& bullet)
 		}
 	}
 }
+
+
+
+
+
+
+
+
+
 
 //
 //std::unique_ptr<GameObject> FieldExample::ConvertHierarchyToGameObject(std::string hierarchyLayerName,Hierarchy<Model> hierarchy)

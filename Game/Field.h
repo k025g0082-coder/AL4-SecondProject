@@ -62,6 +62,7 @@ public:
     void CreateFunctionRegion();
     void DeleteFunctionRegion();
 
+
     /// <summary>
     /// 弾登録
     /// </summary>
@@ -106,6 +107,9 @@ private:
     
     // 敵リスト
     std::vector<std::unique_ptr<Enemy>> enemys_;
+
+    // プレイヤーとの索敵処理
+    void SearchPlayer(Enemy* enemy);
 
 
     // ブロック等のリスト
