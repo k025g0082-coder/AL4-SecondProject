@@ -14,6 +14,8 @@
 
 #include "timer.h"
 
+#include "Field.h"
+
 
 void Player::Initialize()
 {
@@ -119,6 +121,37 @@ void Player::Update()
 		}
 	}
 
+
+	/* 
+		ゲームパッドの左スティックの運動量をゲット
+	*/
+	leftStickVelocity = Input::GetInstance()->GetLeftStick();
+
+	// 入力の大きさ
+	float magnitude = std::sqrtf(
+		leftStickVelocity.x * leftStickVelocity.x +
+		leftStickVelocity.y * leftStickVelocity.y
+	);
+	if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
+
+	// Ｙ軸基準
+	float radian = std::atan2f(
+		leftStickVelocity.x,
+		leftStickVelocity.y
+	);
+
+	// XZ軸の平面
+	Vector3 directionZ = {
+		std::sinf(radian),
+		0.0f,
+		std::cosf(radian)
+	};
+
+	/* 移動 */
+	worldTransform.translation_ += directionZ * (speed * magnitude);
+
+
+
 	// 空中
 	if (!collisionResult_.isGrounded) {
 		velocity_.y -= kGravityAcceleration;	
@@ -182,6 +215,14 @@ void Player::onCollisionToItem(FieldItem* item, CollisionResult result)
 		break;
 
 	}
+}
+
+/*
+	弾と当たった
+*/
+void Player::CollisionBullet()
+{
+	//
 }
 
 void Player::ImGuiView()

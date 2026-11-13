@@ -26,6 +26,8 @@
 #include "FieldGimmick.h"
 #include "FieldItem.h"
 
+#include "Bullet.h"
+
 #include "Player.h"
 #include "Enemy.h"
 
@@ -34,6 +36,7 @@
 #include <vector>
 #include <algorithm>
 #include <unordered_map>
+#include "Vector.h"
 
 class Field :
     public Scene
@@ -59,6 +62,14 @@ public:
     void CreateFunctionRegion();
     void DeleteFunctionRegion();
 
+    /// <summary>
+    /// 弾登録
+    /// </summary>
+    /// <param name="type">誰が撃ったかというタイプ</param>
+    /// <param name="position">座標</param>
+    /// <param name="velocity">運動量</param>
+    static void AddBullet(Bullet::OwnerType type, Vector3 position, Vector3 velocity);
+
 
     // 対応したFieldObjectをゲット
     static FieldObject* GetUniqueIdToFieldObject(uint32_t uniqueId) {
@@ -77,6 +88,10 @@ private:
     Model* playerModel_ = nullptr;
     Model* itemModel_ = nullptr;
     Model* blockModel_ = nullptr;
+
+
+    static Model* bulletModel_;
+
 
     // プレイヤー
     std::unique_ptr <Player> player_;
@@ -103,28 +118,14 @@ private:
     std::vector<std::unique_ptr<FieldItem>> items_;
 
 
-    // リスト削除用のテンプレート
-    //template <typename T>
-    //bool DeleteObject(
-    //    std::vector<std::unique_ptr<T>>& objects,
-    //    const Hierarchy<Model>& hierarchy) {
+    // 弾リスト
+    static std::vector<Bullet> bullets_;
 
-    //    auto it = std::find_if(
-    //        objects.begin(),
-    //        objects.end(),
-    //        [&hierarchy](const std::unique_ptr<T>& obj) {
-    //            return obj->GetHierarchy() == &hierarchy;
-    //        }
-    //    );
+    // 弾をプレイヤー、全ての敵と判定
+    void ToCollisionAllCharactor(Bullet& bullet);
 
-    //    if (it == objects.end()) {
-    //        return false;
-    //    }
 
-    //    objects.erase(it);
-    //    return true;
-    //}
-    
+
     // リスト削除用           
     template<typename T>
     bool DeleteObject(

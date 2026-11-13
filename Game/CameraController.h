@@ -1,0 +1,137 @@
+#pragma once
+
+#include "Vector.h"
+#include "Camera.h"
+
+#include "AABB.h"
+
+// 前方宣言
+class Player;
+
+// カメラ制御
+class CameraController {
+public:
+
+	// ｼﾝｸﾞﾙﾄﾝ
+	static CameraController* GetInstance();
+
+
+	void Initialize();
+	void Update();
+	void Draw();
+
+	// セッター
+	void SetTarget(Player* target) { target_ = target; }
+
+
+	void Reset();
+
+	static Camera& GetCamera() { return camera_; }
+
+
+	/// <summary>
+	/// Follow時のオフセット
+	/// </summary>
+	/// <param name="positionOffset">座標</param>
+	/// <param name="rotateOffset">回転</param>
+	static void SetFollowTargetOffset(Vector3 positionOffset, Vector3 rotateOffset) {
+		targetPositionOffset_ = positionOffset;
+		targetRotateOffset_ = rotateOffset;
+	}
+
+	// カメラモード
+	enum class CameraMode {
+
+		kFollow, // 追従
+		kEvent, // イベント用
+
+	};
+
+	void SetMode(CameraMode mode) {mode_ = mode;}
+	CameraMode GetMode() const { return mode_; }
+
+
+	// ぐらぐら初期化　ベースの回転　グラグラする時間と幅
+	static void CameraShake(Vector3 baseRot, float time, float amplitude, float freq = 1.0f);
+
+private:
+
+
+	
+	// モード設定
+	CameraMode mode_ = CameraMode::kFollow;
+
+
+	// 　カメラ
+	static Camera camera_;
+
+	// 追従ターゲット
+	Player* target_ = nullptr;
+
+	// 追従対象とカメラの座標の差(オフセット）
+	static Vector3 targetPositionOffset_;
+	static Vector3 targetRotateOffset_;
+
+
+	// カメラの目標座標
+	Vector3 targetPosition_ = {};
+
+
+	// 座標補完割合
+	static inline float interpolationRate_ = 3.5f;
+
+	// 速度掛け算
+	static inline const float kVelocityBias = 1.0f;
+
+
+	/* シェイク */
+	void ShakeUpdate();
+
+	
+	/* シェイクをまとめた */
+	struct shake {
+
+		float elapsedTimer_ = 0.0f;
+
+		float shakeTime = 1.0f;
+		float freq_ = 0.0f;	     // 揺れる速さ
+		float amplitude_ = 0.0f; // 揺れ幅
+
+		float sAmplitude_ = 0.0f;
+
+		Vector3 baseRotate_;
+		Vector3 offset_;
+
+
+		bool isShake_ = false;
+
+
+		// 回転X
+		float freqX_;
+		float amplitudeX_;
+
+		// 回転Y
+		float freqY_;
+		float amplitudeY_;
+
+		// 回転Z
+		float freqZ_;
+		float amplitudeZ_;
+
+
+		void Shake(Vector3 v, float t, float f, float amp);
+
+		void Update();
+
+		/* 最終的nano */
+		Vector3 GetShakeOffsetRotation() { return baseRotate_ + offset_; }
+		//void ImGuiView(const char* name);
+
+	};
+	static shake shake_;
+
+	float shTime = 1.0f;
+	float shAmp = 0.3f;
+	float shFreq = 2.0f;
+
+};

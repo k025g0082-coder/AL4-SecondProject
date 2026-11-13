@@ -1,0 +1,285 @@
+#define NOMINMAX
+#include "CameraController.h"
+#include "Player.h"
+
+#include "Easing.h"
+
+#include "AABB.h"
+#include "DebugLine.h"
+
+#include "Input.h"
+
+#include "PostEffectManager.h"
+
+#include "Matrix.h"
+
+#include "Camera.h"
+
+//#include "Event.h"
+
+#include "Timer.h"
+
+
+#include <algorithm>
+
+
+#include <random>
+
+// クラスのメンバ
+std::mt19937 randomEngine_{ std::random_device{}() };
+
+// min ～ max の乱数を返す
+float Random(float min, float max) {
+	std::uniform_real_distribution<float> dist(min, max);
+	return dist(randomEngine_);
+}
+
+
+CameraController::shake CameraController::shake_;
+Camera CameraController::camera_;
+
+
+
+Vector3 CameraController::targetPositionOffset_ = { 0, 3.9f, -9.0f };
+Vector3 CameraController::targetRotateOffset_ = { 0,0,0 };
+
+// ｼﾝｸﾞﾙﾄﾝ
+CameraController* CameraController::GetInstance()
+{
+	static CameraController instance;
+	return &instance;
+}
+
+void CameraController::Initialize() {
+	
+	camera_.Initialize();
+
+	//shake_.Init();
+};
+void CameraController::Update() {
+
+	// モード別の通常処理
+
+	switch (mode_) {
+
+	case CameraMode::kFollow:
+
+		// プレイヤーの状態に応じた補完率の設定
+				/*
+		if (target_->IsElecting()) {
+			interpolationRate_ = interpolationElectRate;
+			Vector3 midPoint = (targetWorldTransform.translation_ + target_->GetElectEndPosition()) * 0.5f;
+			targetPos = midPoint;
+		}
+		else if (target_->GetBehavior() == Player::Behavior::kRespownHalfTime) {
+			interpolationRate_ = interpolationResopownFollowRate;
+		}
+		else {
+			interpolationRate_ = interpolationNormalRate;
+		}
+		*/
+		
+		if (!target_) break;
+
+
+		camera_.SphericalCameraUpdate(target_->GetWorldTransform().translation_,9.0f);
+
+
+		// 追従目標座標の計算
+		//targetPosition_.x = target_->GetWorldTransform().translation_.x + targetPositionOffset_.x;
+		//targetPosition_.y = target_->GetWorldTransform().translation_.y + targetPositionOffset_.y;
+		//targetPosition_.z = target_->GetWorldTransform().translation_.z + targetPositionOffset_.z;
+
+		// カメラ座標のFollow補間追従
+		/*camera_.GetWorldTransform().translation_.x = Follow(camera_.GetWorldTransform().translation_.x, targetPosition_.x, interpolationRate_, Timer::GetDeltaTime());
+		camera_.GetWorldTransform().translation_.y = Follow(camera_.GetWorldTransform().translation_.y, targetPosition_.y, interpolationRate_, Timer::GetDeltaTime());
+		camera_.GetWorldTransform().translation_.z = Follow(camera_.GetWorldTransform().translation_.z, targetPosition_.z, interpolationRate_, Timer::GetDeltaTime());*/
+
+
+		//// 回転（なし
+		//camera_.GetWorldTransform().rotation_ = targetRotateOffset_;
+
+		break;
+
+	case CameraMode::kEvent:
+		//camera_.SetCamera(Event::GetCamera());
+		break;
+
+	}
+
+	
+	shake_.Update();
+
+	if (shake_.isShake_) {
+		camera_.GetWorldTransform().rotation_ = shake_.GetShakeOffsetRotation();
+	}
+
+	// 行列更新
+	if (mode_ != CameraMode::kEvent) {
+		camera_.UpdateMatrix();
+	}
+
+
+#ifdef USE_IMGUI
+
+	if (target_) {
+		ImGui::DragFloat3("targetPlayerPos", &target_->GetWorldTransform().translation_.x, 0.1f);
+	}
+
+	ImGui::DragFloat3("cameraPlayerOffset", &targetPositionOffset_.x, 0.1f);
+
+	camera_.SphericalImGuiView();
+	
+
+	ImGui::DragFloat3(
+		"DebugCamera",
+		&camera_.GetWorldTransform().translation_.x,
+		0.1f
+	);
+
+	ImGui::DragFloat("look_kInterpolationRate", &interpolationRate_, 0.1f);
+
+	ImGui::Separator();
+
+	if (ImGui::Button("shake")) {
+		shake_.Shake(camera_.GetWorldTransform().rotation_, shTime, shFreq, shAmp);
+	}
+
+	ImGui::DragFloat("shTim", &shTime, 0.1f);
+	ImGui::DragFloat("shAmp", &shAmp, 0.1f);
+	ImGui::DragFloat("shFreq", &shFreq, 0.1f);
+
+#endif
+
+}
+
+void CameraController::Draw() {
+
+
+	DebugLine::SetCamera(&camera_);
+
+
+	// あれば
+}
+
+
+
+
+void CameraController::Reset() {
+
+	mode_ = CameraMode::kFollow;
+
+	//　追従体調のワールド作成
+	const WorldTransform& targetWorldTransform = target_->GetWorldTransform();
+	
+	// 追従対象とオフセットからのカメラの座標計算
+	camera_.GetWorldTransform().translation_.x = targetWorldTransform.translation_.x + targetPositionOffset_.x;
+	camera_.GetWorldTransform().translation_.y = targetWorldTransform.translation_.y + targetPositionOffset_.y;
+	camera_.GetWorldTransform().translation_.z = targetWorldTransform.translation_.z + targetPositionOffset_.z;
+}
+
+void CameraController::ShakeUpdate()
+{
+	shake_.Update();
+}
+
+void CameraController::CameraShake(
+	Vector3 baseRot,
+	float time,
+	float amplitude,
+	float freq)
+{
+	shake_.Shake(baseRot, time, freq, amplitude);
+}
+void CameraController::shake::Shake(Vector3 v, float t, float f, float amp)
+{
+
+	isShake_ = true;
+	elapsedTimer_ = 0.0f;
+	baseRotate_ = v;
+
+	shakeTime = t;
+	freq_ = f;
+	amplitude_ = amp;
+	sAmplitude_ = amp;
+
+	// 回転X
+	freqX_ = Random(8.0f, 20.0f);
+	amplitudeX_ = Random(0.02f, 0.12f);
+
+	// 回転Y
+	freqY_ = Random(8.0f, 20.0f);
+	amplitudeY_ = Random(0.02f, 0.12f);
+
+	// 回転Z
+	freqZ_ = Random(8.0f, 20.0f);
+	amplitudeZ_ = Random(0.02f, 0.12f);
+
+}
+void CameraController::shake::Update() {
+
+
+	elapsedTimer_ += Timer::GetDeltaTime();
+	
+	if (elapsedTimer_ > shakeTime) {
+		isShake_ = false;
+		elapsedTimer_ = 0;
+
+	}
+
+
+	const float decay = 5.0f;
+
+	// 時間が経つにつれ値が徐々に小さくなる
+	float decayFactor = std::exp(-decay * elapsedTimer_);
+
+	//    減衰付きサイン波シェイク
+	///*  sin(時間 × 周波数 + Base) * 振れ幅
+
+	float x = std::sin(elapsedTimer_ * freqX_ + baseRotate_.x) * amplitudeX_ * decayFactor;
+	float y = std::sin(elapsedTimer_ * freqY_ + baseRotate_.y) * amplitudeY_ * decayFactor;
+	float z = std::sin(elapsedTimer_ * freqZ_ + baseRotate_.z) * amplitudeZ_ * decayFactor;
+
+	offset_ = { x, y, z };
+}
+
+// パーリンノイズをつかったシェイク（挫折）
+
+//
+//void CameraController::shake::Update()
+//{
+//	if (!isShake_) return;
+//
+//	elapsedTimer_ += Timer::GetDeltaTime();
+//
+//
+//	//// 0.0～1.0 のノイズを -1.0～1.0 に変換する補助ラムダ
+//	auto GetNormalizedNoise = [&](float x, float y) {
+//		float n = static_cast<float>(perlin_.noise2D(x, y));
+//		return n * 2.0f - 1.0f; // -1.0 〜 1.0 にマッピング
+//		};
+//
+//
+//	//// -1～1 のノイズ生成 (１００とかは、適当なオフセットの値)
+//	float noiseX = GetNormalizedNoise(elapsedTimer_ * freq_,0);
+//	float noiseY = GetNormalizedNoise(elapsedTimer_ * freq_,100.0f);
+//	float noiseZ = GetNormalizedNoise(elapsedTimer_ * freq_,200.0f);
+//
+//	// 揺れ幅は減算していく
+//	float t = std::clamp(elapsedTimer_ / shakeTime, 0.0f, 1.0f); // 1.0を超えないようclamp
+//	amplitude_ = lerp(sAmplitude_, 0, t);
+//
+//	/* 計算 */
+//	result_ = {
+//		 noiseX * amplitude_,
+//		 noiseY * amplitude_,
+//		 noiseZ * amplitude_,
+//	};
+//
+//	// もし規定時間なら
+//	if (elapsedTimer_ >= shakeTime) {
+//		isShake_ = false;
+//		elapsedTimer_ = 0;
+//	}
+//
+//}

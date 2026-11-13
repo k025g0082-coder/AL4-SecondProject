@@ -113,6 +113,12 @@ public:
     void CollisionToAllBlock();
 
 
+    /*
+        弾と当たった時の挙動
+    */
+    virtual void CollisionBullet() {};
+
+
     // GameObject) これももちろん
     virtual void ImGuiView() = 0;
 

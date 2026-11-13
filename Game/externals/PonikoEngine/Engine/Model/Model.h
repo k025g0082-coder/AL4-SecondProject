@@ -17,6 +17,7 @@
 #include "Bone.h"
 #include "Animation.h"
 
+#include <vector>
 #include <string>
 #include <d3d12.h>
 
@@ -117,14 +118,7 @@ public:
 	}
 
 	// アニメ番号変更
-	void ChangeAnimeIndex(int index,bool isloop = true) {
-		
-		if (index < modelData.animations.size()) {
-			animationIndex_ = index;
-			animationTime_ = 0;
-			isLoop_ = isloop;
-		};
-	}
+	void ChangeAnimeIndex(int index, bool isloop = true);
 
 	// アニメ一時停止か
 	void AnimationStop() { isAnimation_ = false; }
@@ -142,6 +136,7 @@ public:
 		animationSpeed = s;
 	}
 
+	Vector4& GetModelColor() { return materialData->color; }
 	void ModelColor(Vector4 rgba) {
 		materialData->color = { rgba.x,rgba.y,rgba.z,rgba.w };
 	};
@@ -204,6 +199,18 @@ private:
 	bool isAnimation_ = true;
 	
 	bool isLoop_ = true;
+
+
+	/*
+		次のポーズへの切り替え用。
+		切り替え時に前状態の全ボーンTransform情報をセットし、Blendフラグ中に、最終結果と補完させる。
+	*/
+	std::vector<BoneTransform> previousPose_;  // 前のポーズのボーン情報
+	std::vector<BoneTransform> currentPose_;   // 今のポーズのボーン情報
+
+	bool isBlending_ = false;
+
+	float blendTimer_ = 0.0f;
 
 
 	std::vector<Matrix4x4> boneMatrices_;

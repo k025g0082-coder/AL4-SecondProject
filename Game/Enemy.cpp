@@ -5,6 +5,11 @@ const char* Enemy::EnemyTypeName[(int)EnemyType::count] = {
 	"RedEnemy"
 };
 
+void Enemy::CollisionBullet()
+{
+	//	死んだときの挙動
+}
+
 void Enemy::EnemyUpdate()
 {
 	// 空中
@@ -41,6 +46,10 @@ void Enemy::EnemyUpdate()
 void RedEnemy::Initialize()
 {
 	// 赤い敵　初期化
+
+	hpMax = 5;
+	hp = hpMax;
+
 }
 
 void RedEnemy::Update()

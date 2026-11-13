@@ -34,6 +34,14 @@ public:
     void onCollisionToGimmick(FieldGimmick* gimmick, CollisionResult result) override;
     void onCollisionToItem(FieldItem* gimmick, CollisionResult result) override;
 
+
+    /*
+      弾と当たった時の挙動
+    */
+    void CollisionBullet() override;
+
+
+
     void ImGuiView() override;
 
 private:
@@ -47,6 +55,13 @@ private:
 
     float emitDistance = 0.05f; // 間隔？
     float emitElapsedTimer = 0.0f;
+
+    /* 右スティック */
+    Vector2 rightStickVelocity;
+
+    /* 左スティック */
+    Vector2 leftStickVelocity;
+
 
     // 動いた時の煙
     ParticleParam moveEmitParam;

@@ -6,16 +6,24 @@
 
 #include "GameObject.h"
 
+#include "CameraController.h"
+
 #include "FieldObjectFactory.h"
 #include "PostEffectManager.h"
 
 #include "ImGuiManager.h"
 #include "UIManager.h"
 
+#include "Collision.h"
+
+std::vector<Bullet> Field::bullets_;
+
 #include <utility>
 #include <algorithm>
 
 std::unordered_map<uint32_t, FieldObject*> Field::uniqueIdMap_;
+
+Model* Field::bulletModel_ = nullptr;
 
 /*
 	シーンを登録する
@@ -34,6 +42,15 @@ void Field::Init()
 
 	// 赤
 	playerModel_->ModelColor({ 1.0f,0,0,1.0f });
+
+
+	/* 弾 */
+	bulletModel_ = Model::CreateOBJ("resources/Models/cube/cube.obj");
+
+
+	// カメラコントローラー初期化
+	CameraController::GetInstance()->Initialize();
+
 
 
 	// factoryら 初期化
@@ -71,15 +88,14 @@ void Field::Update(Input * input)
 	if (player_) {
 
 		// カメラ
-		Vector3 targetPosition = player_->GetWorldTransform().translation_;
-		Vector3 targetRotation = player_->GetWorldTransform().rotation_;
+		//Vector3 targetPosition = player_->GetWorldTransform().translation_;
+		//Vector3 targetRotation = player_->GetWorldTransform().rotation_;
 
-		Vector3 targetOffsetPos = { -6.487f,9.148f,-24.729f };
-		Vector3 targetOffsetRot = { 0.300f,0.171f,-0.000f };
+		
 
-		// プレイヤーに追跡
-		camera_.GetWorldTransform().translation_ = targetPosition + targetOffsetPos;
-		camera_.GetWorldTransform().rotation_ = targetRotation + targetOffsetRot;
+		//// プレイヤーに追跡
+		//camera_.GetWorldTransform().translation_ = targetPosition + targetOffsetPos;
+		//camera_.GetWorldTransform().rotation_ = targetRotation + targetOffsetRot;
 
 		/* 
 			プレイヤー更新
@@ -87,8 +103,16 @@ void Field::Update(Input * input)
 		player_->Update();
 	}
 
-	camera_.Update();
 
+	// アプデ
+	CameraController::GetInstance()->Update();
+
+	/*
+		カメラは、カメラコントローラーからコピー
+	*/
+	if (!Editor::IsEditorMode())
+		camera_.SetCamera(CameraController::GetInstance()->GetCamera());
+	
 
 	/* 
 		敵 更新
@@ -123,6 +147,17 @@ void Field::Update(Input * input)
 			FieldObject::Collision(player_.get(), obj.get());
 	}
 
+	/* 
+		弾 - 更新
+	*/
+	for (Bullet& bullet : bullets_) {
+
+		bullet.Update();
+
+		// 敵、プレイヤ等　AABB接触判定
+		ToCollisionAllCharactor(bullet);
+	}
+
 
 	// もしdeleteフラグがtrueなら削除
 	std::erase_if(
@@ -143,6 +178,11 @@ void Field::Update(Input * input)
 	std::erase_if(
 		items_, [](std::unique_ptr<FieldItem>& obj) {
 			return obj.get()->IsDelete();
+		}
+	);
+	std::erase_if(
+		bullets_, [](Bullet& b) {
+			return b.IsDelete();
 		}
 	);
 
@@ -184,15 +224,18 @@ void Field::Update(Input * input)
 
 void Field::Draw()
 {
+	
+	// 描画 
 	if (player_)
 		player_->Draw();
 
 
-	/* 描画 */
 	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
 		enemy->Draw();
 	}
-
+	for (Bullet& bullet : bullets_) {
+		bullet.Draw();
+	}
 
 	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
 		obj->Draw();
@@ -205,6 +248,8 @@ void Field::Draw()
 	for (const std::unique_ptr<FieldItem>& itm : items_) {
 		itm->Draw();
 	}
+
+
 }
 void Field::FieldLoad() {
 
@@ -341,6 +386,14 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 		player_->Initialize();
 
 
+		// Followするターゲット登録
+		CameraController::GetInstance()->SetTarget(player_.get());
+
+		CameraController::GetInstance()->SetFollowTargetOffset(
+			Vector3{ 0.038f,6.141f,-9.066f },
+			Vector3{ 0.580f,-0.042f,-0.000f }
+		);
+
 		/* bloomテスト */
 		///PostEffectManager::GetInstance()->AddBloomModel(playerModel_, &player_->GetWorldTransform());
 
@@ -462,11 +515,41 @@ void Field::DeleteFunctionRegion()
 
 }
 
+void Field::AddBullet(Bullet::OwnerType type, Vector3 position, Vector3 velocity)
+{
+	auto& bullet = bullets_.emplace_back();
+
+	// 初期化
+	bullet.Initialize(bulletModel_,type,position,velocity);
+
+}
+
 void Field::RecordUniqueId(FieldObject* object)
 {
 	// UniqueIDを取り出して記録
 	uniqueIdMap_[object->GetUniqueID()] = object;
 
+}
+
+
+void Field::ToCollisionAllCharactor(Bullet& bullet)
+{
+	// プレイヤー
+	if (IsCollision(player_->GetAABB(), bullet.GetAABB())) {
+
+		player_->CollisionBullet();
+		bullet.CollisionCharactor();
+
+	}
+
+	// 全敵
+	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+
+		if (IsCollision(enemy->GetAABB(), bullet.GetAABB())) {
+			enemy->CollisionBullet();
+			bullet.CollisionCharactor();
+		}
+	}
 }
 
 //

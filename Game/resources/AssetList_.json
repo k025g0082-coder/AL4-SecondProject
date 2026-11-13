@@ -19,6 +19,11 @@
                 "folderName": "Main",
                 "isView": true,
                 "pathId": "resources/Models/cube/greenCube.obj"
+            },
+            {
+                "folderName": "Test",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/barrel.obj"
             }
         ]
     },

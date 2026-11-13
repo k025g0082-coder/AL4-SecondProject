@@ -38,6 +38,12 @@ public:
     }
 
     /*
+        弾と当たった時の挙動(共通)
+    */
+    void CollisionBullet() override;
+
+
+    /*
            重力
     */
     void EnemyUpdate();
@@ -58,7 +64,11 @@ public:
         return EnemyTypeName[(int)type];
     }
 
+protected:
 
+    // 体力
+    int hpMax;
+    int hp;
 
 private:
 
