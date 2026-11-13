@@ -16,6 +16,8 @@
 
 #include "Field.h"
 
+#include "CameraController.h"
+
 
 void Player::Initialize()
 {
@@ -36,6 +38,10 @@ void Player::Initialize()
 		// ※注　ポインタ
 		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();
 
+
+
+
+		// パーティクル
 		loder->BeginGroup("particle");
 
 		loder->Property("playerMoveEmit", moveEmitParam);
@@ -53,7 +59,7 @@ void Player::Update()
 	// 共通
 	FieldObject::Update();
 
-	float speed = 0.2f;
+	float speed = 0.07f;
 	Vector3 move{ 0,0,0 };
 
 	/* 左右 */
@@ -80,9 +86,9 @@ void Player::Update()
 		/* エフェクト用のプレイヤーの下ら辺を設定 */
 
 		// 大きさはスケール基準
-		float w = 1.0f;
-		float h = 1.0f;
-		float d = 1.0f;
+		float w = worldTransform.scale_.x;
+		float h = worldTransform.scale_.y;
+		float d = worldTransform.scale_.z;
 
 
 		float footY = worldTransform.translation_.y - worldTransform.scale_.y / 2.0f;
@@ -101,6 +107,12 @@ void Player::Update()
 			footY + h,
 			worldTransform.translation_.z + d / 2.0f
 		};
+
+		float effectHeight = 0.1f;
+
+		frontAABB.min.y = footY;
+		frontAABB.max.y = footY + effectHeight;
+
 
 		//
 		emitElapsedTimer += Timer::GetDeltaTime();
@@ -123,7 +135,7 @@ void Player::Update()
 
 
 	/* 
-		ゲームパッドの左スティックの運動量をゲット
+		ゲームパッドの左 - 移動
 	*/
 	leftStickVelocity = Input::GetInstance()->GetLeftStick();
 
@@ -134,22 +146,30 @@ void Player::Update()
 	);
 	if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
 
-	// Ｙ軸基準
-	float radian = std::atan2f(
-		leftStickVelocity.x,
-		leftStickVelocity.y
-	);
 
-	// XZ軸の平面
-	Vector3 directionZ = {
-		std::sinf(radian),
+	/*
+		カメラから見て、指定されたターゲットの前方向を取る（　XZ(地面？) 基準　）
+	*/
+	Vector3 forward = CameraController::GetCamera().GetForward(worldTransform.translation_,Camera::ProjectionPlane::XZ);
+
+	Vector3 right = {
+		forward.z,
 		0.0f,
-		std::cosf(radian)
+		-forward.x
 	};
 
-	/* 移動 */
-	worldTransform.translation_ += directionZ * (speed * magnitude);
+	// 移動方向を合成
+	Vector3 direction =
+		right * leftStickVelocity.x +
+		forward * leftStickVelocity.y;
 
+	/* 移動 */
+	worldTransform.translation_ += direction * (speed * magnitude);
+
+
+	/*
+	*    右スティックの視点操作は CameraControllerに書いているよ
+	*/
 
 
 	// 空中
@@ -228,12 +248,9 @@ void Player::CollisionBullet()
 void Player::ImGuiView()
 {
 
-	//moveEmitParam.ImGuiView();
-	getEmitParam.ImGuiView();
-	if (ImGui::Button("getVfx")) {
-		//Particle::GetInstance()->MakeNewParticle("plane", "symbol_02", worldTransform.translation_, 6, getEmitParam);
-		EffectManager::AddEffect(new ExampleEffect, worldTransform.translation_);
-	}
+	moveEmitParam.ImGuiView();
+	//getEmitParam.ImGuiView();
+
 	if (ImGui::Button("Save")) {
 
 		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();

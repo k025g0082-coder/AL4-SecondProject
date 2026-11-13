@@ -20,6 +20,9 @@
 #include "Timer.h"
 
 
+#include "SceneComponentLoader.h"
+
+
 #include <algorithm>
 
 
@@ -54,50 +57,66 @@ void CameraController::Initialize() {
 	
 	camera_.Initialize();
 
-	//shake_.Init();
+	// フィールド - データ読込
+	if (SceneComponentLoader::GetInstance()->Load("resources/Scene/Field/field.json")) {
+
+		// ※注　ポインタ
+		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();
+
+		// ===
+		loder->BeginGroup("Camera");
+
+		loder->Property("spherical-radius", camera_.GetSpherical().radius);
+		loder->Property("spherical-phi", camera_.GetSpherical().phi);
+		loder->Property("spherical-theta", camera_.GetSpherical().theta);
+
+		loder->EndGroup();
+
+		/* 読込 */
+		loder->LoadGroup("Camera");
+	}
 };
 void CameraController::Update() {
 
-	// モード別の通常処理
+	static Vector2 rightStickVelocity;
+	float magnitude;
+	
+	// 右スティックの加減(小さいほど弱くなる)
+	float kAdjust = 0.035f;
 
+
+	// モード別の通常処理
 	switch (mode_) {
 
 	case CameraMode::kFollow:
-
-		// プレイヤーの状態に応じた補完率の設定
-				/*
-		if (target_->IsElecting()) {
-			interpolationRate_ = interpolationElectRate;
-			Vector3 midPoint = (targetWorldTransform.translation_ + target_->GetElectEndPosition()) * 0.5f;
-			targetPos = midPoint;
-		}
-		else if (target_->GetBehavior() == Player::Behavior::kRespownHalfTime) {
-			interpolationRate_ = interpolationResopownFollowRate;
-		}
-		else {
-			interpolationRate_ = interpolationNormalRate;
-		}
-		*/
 		
 		if (!target_) break;
 
+		targetPosition_ = target_->GetWorldTransform().translation_;
 
-		camera_.SphericalCameraUpdate(target_->GetWorldTransform().translation_,9.0f);
+		cameraPosition_.x = Follow(cameraPosition_.x, targetPosition_.x, interpolationRate_, Timer::GetDeltaTime());
+		cameraPosition_.y = Follow(cameraPosition_.y, targetPosition_.y, interpolationRate_, Timer::GetDeltaTime());
+		cameraPosition_.z = Follow(cameraPosition_.z, targetPosition_.z, interpolationRate_, Timer::GetDeltaTime());
 
-
-		// 追従目標座標の計算
-		//targetPosition_.x = target_->GetWorldTransform().translation_.x + targetPositionOffset_.x;
-		//targetPosition_.y = target_->GetWorldTransform().translation_.y + targetPositionOffset_.y;
-		//targetPosition_.z = target_->GetWorldTransform().translation_.z + targetPositionOffset_.z;
-
-		// カメラ座標のFollow補間追従
-		/*camera_.GetWorldTransform().translation_.x = Follow(camera_.GetWorldTransform().translation_.x, targetPosition_.x, interpolationRate_, Timer::GetDeltaTime());
-		camera_.GetWorldTransform().translation_.y = Follow(camera_.GetWorldTransform().translation_.y, targetPosition_.y, interpolationRate_, Timer::GetDeltaTime());
-		camera_.GetWorldTransform().translation_.z = Follow(camera_.GetWorldTransform().translation_.z, targetPosition_.z, interpolationRate_, Timer::GetDeltaTime());*/
+		camera_.SphericalCameraUpdate(cameraPosition_,9.0f);
 
 
-		//// 回転（なし
-		//camera_.GetWorldTransform().rotation_ = targetRotateOffset_;
+		/*
+			ゲームパッドの右 - 視点を回転
+		*/
+		rightStickVelocity = Input::GetInstance()->GetRightStick();
+
+		// 入力の大きさ
+		magnitude = std::sqrtf(
+			rightStickVelocity.x * rightStickVelocity.x +
+			rightStickVelocity.y * rightStickVelocity.y
+		);
+		if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
+
+
+		// ｘの大きさによってphi変更
+		camera_.GetSpherical().phi += (-rightStickVelocity.x * magnitude)* kAdjust;
+
 
 		break;
 
@@ -116,7 +135,7 @@ void CameraController::Update() {
 
 	// 行列更新
 	if (mode_ != CameraMode::kEvent) {
-		camera_.UpdateMatrix();
+		//camera_.UpdateMatrix();
 	}
 
 
@@ -128,8 +147,23 @@ void CameraController::Update() {
 
 	ImGui::DragFloat3("cameraPlayerOffset", &targetPositionOffset_.x, 0.1f);
 
+
 	camera_.SphericalImGuiView();
-	
+
+
+	if (ImGui::Button("save")) {
+
+		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();
+
+		// jsonに
+		if (loder->SaveSwitchJson("resources/Scene/Field/field.json")) {
+
+			loder->SaveGroup("Camera");
+
+			// JSONファイルに保存する
+			loder->Save("resources/Scene/Field/field.json");
+		}
+	}
 
 	ImGui::DragFloat3(
 		"DebugCamera",

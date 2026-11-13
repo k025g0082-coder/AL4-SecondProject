@@ -30,7 +30,7 @@ public:
 
 
 	/// <summary>
-	/// Follow時のオフセット
+	/// ターゲットとのFollowの設定
 	/// </summary>
 	/// <param name="positionOffset">座標</param>
 	/// <param name="rotateOffset">回転</param>
@@ -38,6 +38,19 @@ public:
 		targetPositionOffset_ = positionOffset;
 		targetRotateOffset_ = rotateOffset;
 	}
+
+	/// <summary>
+	/// ターゲットとのFollowの設定(Spherical時)
+	/// </summary>
+	/// <param name="radius">距離</param>
+	/// <param name="phi">方位角</param>
+	/// <param name="theta">仰角</param>
+	static void SetFollowTargetSpherical(float radius,float phi,float theta) {
+		camera_.GetSpherical().radius = radius;
+		camera_.GetSpherical().phi = phi;
+		camera_.GetSpherical().theta = theta;
+	}
+
 
 	// カメラモード
 	enum class CameraMode {
@@ -72,13 +85,16 @@ private:
 	static Vector3 targetPositionOffset_;
 	static Vector3 targetRotateOffset_;
 
+	// カメラ座標
+	Vector3 cameraPosition_ = {};
 
 	// カメラの目標座標
 	Vector3 targetPosition_ = {};
 
 
+
 	// 座標補完割合
-	static inline float interpolationRate_ = 3.5f;
+	static inline float interpolationRate_ = 4.5f;
 
 	// 速度掛け算
 	static inline const float kVelocityBias = 1.0f;

@@ -75,6 +75,24 @@ public:
 		return Normalize(forward);
 	}
 
+	/*
+		投影タイプ
+	*/
+	enum class ProjectionPlane {
+		XY,// 水平
+		XZ,// 地面など
+		YZ // カメラに対して縦
+	};
+
+	/// <summary>
+	/// ある座標をもとに前方向を作る
+	/// </summary>
+	/// <param name="target">ターゲットの座標</param>
+	/// <param name="plane">投影タイプ</param>
+	/// <returns></returns>
+	Vector3 GetForward(Vector3 target, ProjectionPlane plane = ProjectionPlane::XY) const;
+
+
 	/// <summary>
 	/// ある原点中心にカメラ回す. camera.Updateはよばない
 	/// </summary>

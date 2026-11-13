@@ -77,6 +77,12 @@
                 },
                 "id": "resources/Models/block/cube.obj",
                 "layerName": "block",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "cube",
                 "propaties": {
                     "objectType": 2,
@@ -125,6 +131,12 @@
                 },
                 "id": "resources/Models/block/cube.obj",
                 "layerName": "stage",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "cube",
                 "propaties": {
                     "objectType": 1,
@@ -173,6 +185,12 @@
                 },
                 "id": "resources/Models/cube/greenCube.obj",
                 "layerName": "gimmick",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "greenCube",
                 "propaties": {
                     "objectType": 3,
@@ -221,6 +239,12 @@
                 },
                 "id": "resources/Models/cube/greenCube.obj",
                 "layerName": "gimmick",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "greenCube",
                 "propaties": {
                     "objectType": 1,
@@ -269,6 +293,12 @@
                 },
                 "id": "resources/Models/cube/redCube.obj",
                 "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "redCube",
                 "propaties": {
                     "objectType": 5,
@@ -317,6 +347,12 @@
                 },
                 "id": "resources/Models/kenney_platformer-kit/barrel.obj",
                 "layerName": "block",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "name": "barrel",
                 "propaties": {
                     "objectType": 2,
