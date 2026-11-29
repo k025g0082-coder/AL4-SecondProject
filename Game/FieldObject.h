@@ -133,6 +133,13 @@ public:
     void UpdateObjectTypeJson();
 
 
+    //
+    static void SetPause(bool b) {
+        isPause_ = b;
+    }
+    static const bool& GetPause() { return isPause_; }
+
+
     const bool& IsDelete()  const { return isDelete; }
 
 
@@ -181,6 +188,12 @@ protected:
 
 
 private:
+
+    /*
+        一時停止中か
+    */
+    static bool isPause_;
+
     bool showImGuiView = false;
 };
 

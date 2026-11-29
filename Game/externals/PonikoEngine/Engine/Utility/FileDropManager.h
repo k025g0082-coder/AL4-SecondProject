@@ -11,6 +11,7 @@ enum class FileType {
 	kModel,
 	kSprite,
 	kJson,
+	kSound,
 
 	kTypeCount
 };

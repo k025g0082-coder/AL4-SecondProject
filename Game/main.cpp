@@ -7,9 +7,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 
 	// 初期Gameシーンの登録
 	//Game::GetInstance()->StartGameScene("ExampleTitleScene");
-	Game::GetInstance()->StartGameScene("Field");
+	//Game::GetInstance()->StartGameScene("Field", "resources/Scene/Field/stage/stage1.json");
 	//Game::GetInstance()->StartGameScene("ExampleGameScene");
-
+	Game::GetInstance()->StartGameScene("FieldSelectScene");
+	//Scene::RequestChange("Field", "resources/Scene/Field/stage/stage1.json");
 
 	while (!WinApp::GetInstance()->ProcessMessage())
 	{

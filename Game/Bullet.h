@@ -15,7 +15,7 @@ public:
 	// 誰がうったかのタイプ
 	enum class OwnerType {
 		kPlayer,
-		kBullet
+		kEnemy
 	};
 
 
@@ -43,6 +43,14 @@ public:
 	//
 	const OwnerType& GetOwerType() { return ownerType_; }
 
+
+	//
+	static void SetPause(bool b) {
+		isPause_ = b;
+	}
+	static const bool& GetPause() { return isPause_; }
+
+
 private:
 
 	OwnerType ownerType_;// 誰がうったか
@@ -59,5 +67,11 @@ private:
 
 	bool isDelete_;
 
+	/*
+		一時停止中か
+	*/
+	static bool isPause_;
+	
+	float timer_ = 0.0f;
 };
 

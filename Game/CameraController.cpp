@@ -84,6 +84,10 @@ void CameraController::Update() {
 	// 右スティックの加減(小さいほど弱くなる)
 	float kAdjust = 0.035f;
 
+	// キーの加減
+	float kKeyAdjust = 0.65f;
+
+	float move = 0.0f;
 
 	// モード別の通常処理
 	switch (mode_) {
@@ -101,6 +105,12 @@ void CameraController::Update() {
 		camera_.SphericalCameraUpdate(cameraPosition_,9.0f);
 
 
+		move = 0.0f;
+
+		// キーの場合 - J,Kキー
+		if (Input::GetInstance()->PushKey(DIK_J)) move = kKeyAdjust;
+		if (Input::GetInstance()->PushKey(DIK_K)) move = -kKeyAdjust;
+
 		/*
 			ゲームパッドの右 - 視点を回転
 		*/
@@ -113,10 +123,21 @@ void CameraController::Update() {
 		);
 		if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
 
+		// スティックの場合
+		if (magnitude > 0.0f) {
+			move = (-rightStickVelocity.x * magnitude);
+		}
 
-		// ｘの大きさによってphi変更
-		camera_.GetSpherical().phi += (-rightStickVelocity.x * magnitude)* kAdjust;
+		/* 
+			動いてたら
+		*/
+		if (move != 0.0f) {
+			
+			movingTimer_ += Timer::GetDeltaTime();
 
+			// ｘの大きさによってphi変更
+			camera_.GetSpherical().phi +=  move * kAdjust;
+		}
 
 		break;
 

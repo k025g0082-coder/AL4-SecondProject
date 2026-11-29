@@ -27,6 +27,9 @@
             }
         ]
     },
+    "Sound": {
+        "SoundResources": []
+    },
     "Texture": {
         "TextureResources": [
             {
@@ -44,6 +47,62 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Engine/uvChecker.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/window1.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/keyboard_s.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/keyboard_w.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/xbox_lb.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/xbox_stick_l.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/keyboard_a.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/keyboard_d.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/keyboard_e.png"
+            }
+        ]
+    },
+    "UIElement": {
+        "UIElementResources": [
+            {
+                "folderName": "Main",
+                "name": "window",
+                "pathId": "resources/Prefab/UI/window.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "text",
+                "pathId": "resources/Prefab/UI/text.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "tagWindow",
+                "pathId": "resources/Prefab/UI/tagWindow.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "startPopWIndow",
+                "pathId": "resources/Prefab/UI/startPopWIndow.json"
             }
         ]
     }

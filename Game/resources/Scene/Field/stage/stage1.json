@@ -1,0 +1,507 @@
+{
+    "DirectionalLights": {
+        "count": 0
+    },
+    "Grid": {
+        "gridDepth": 1.0,
+        "gridHeight": 1.0,
+        "gridWidth": 1.0,
+        "horizontal": 10,
+        "isSnap": false,
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "translation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "vertical": 10
+    },
+    "Hierarchy": {
+        "Layers": [
+            {
+                "isView": true,
+                "name": "main",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "block",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "gimmick",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "item",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "stage",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "enemy",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "UI",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "BaseUI",
+                "type": 1
+            }
+        ],
+        "ModelProperties": [
+            {
+                "aabb": {
+                    "depth": 25.700000762939453,
+                    "height": 1.0,
+                    "max": [
+                        11.949999809265137,
+                        -0.9657522439956665,
+                        12.234127044677734
+                    ],
+                    "min": [
+                        -11.949999809265137,
+                        -1.9657522439956665,
+                        -13.465873718261719
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 23.899999618530273
+                },
+                "id": "resources/Models/block/cube.obj",
+                "layerName": "block",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "cube",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 1
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        23.42826271057129,
+                        1.0946484804153442,
+                        26.22536849975586
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.4657522439956665,
+                        -0.6158736944198608
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        1.6558009386062622,
+                        6.371692180633545,
+                        0.5
+                    ],
+                    "min": [
+                        0.6558009386062622,
+                        5.371692180633545,
+                        -0.5
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/block/cube.obj",
+                "layerName": "stage",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "cube",
+                "propaties": {
+                    "objectType": 1,
+                    "subObjectType": 0,
+                    "uniqueID": 2
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        1.1558009386062622,
+                        5.871692180633545,
+                        0.0
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        7.735653877258301,
+                        0.36603105068206787,
+                        7.591174125671387
+                    ],
+                    "min": [
+                        6.735653877258301,
+                        -0.6339689493179321,
+                        6.591174125671387
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/greenCube.obj",
+                "layerName": "gimmick",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "greenCube",
+                "propaties": {
+                    "objectType": 3,
+                    "subObjectType": 2,
+                    "uniqueID": 3
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        2.112799882888794,
+                        2.112799882888794,
+                        2.112799882888794
+                    ],
+                    "translation": [
+                        7.235653877258301,
+                        -0.13396894931793213,
+                        7.091174125671387
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        -2.9826197624206543,
+                        0.15093791484832764,
+                        -8.522842407226563
+                    ],
+                    "min": [
+                        -3.9826197624206543,
+                        -0.8490620851516724,
+                        -9.522842407226563
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/greenCube.obj",
+                "layerName": "gimmick",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "greenCube",
+                "propaties": {
+                    "objectType": 1,
+                    "subObjectType": 0,
+                    "uniqueID": 4
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -3.4826197624206543,
+                        -0.34906208515167236,
+                        -9.022842407226563
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        -3.1725001335144043,
+                        4.682347297668457,
+                        4.8850321769714355
+                    ],
+                    "min": [
+                        -4.172500133514404,
+                        3.682347297668457,
+                        3.8850321769714355
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 3
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -3.6725001335144043,
+                        4.182347297668457,
+                        4.3850321769714355
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 2.4000000953674316,
+                    "height": 3.5,
+                    "max": [
+                        1.2037029266357422,
+                        2.2151644229888916,
+                        1.1993534564971924
+                    ],
+                    "min": [
+                        -1.2962970733642578,
+                        -1.2848354578018188,
+                        -1.2006466388702393
+                    ],
+                    "offset": [
+                        0.0,
+                        1.399999976158142,
+                        0.0
+                    ],
+                    "width": 2.5
+                },
+                "id": "resources/Models/kenney_platformer-kit/barrel.obj",
+                "layerName": "block",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "barrel",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 5
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        6.075499534606934,
+                        6.075499534606934,
+                        6.075499534606934
+                    ],
+                    "translation": [
+                        -0.04629701375961304,
+                        -0.9348355531692505,
+                        -0.0006465911865234375
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        9.831570625305176,
+                        2.1999192237854004,
+                        11.298810005187988
+                    ],
+                    "min": [
+                        8.831570625305176,
+                        1.1999191045761108,
+                        10.298810005187988
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube_Copy",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 6
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        9.331570625305176,
+                        1.6999191045761108,
+                        10.798810005187988
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        8.832376480102539,
+                        5.353020191192627,
+                        -9.771610260009766
+                    ],
+                    "min": [
+                        7.832376480102539,
+                        4.353020191192627,
+                        -10.771610260009766
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube_Copy_Copy",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 7
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        8.332376480102539,
+                        4.853020191192627,
+                        -10.271610260009766
+                    ]
+                },
+                "type": 0
+            }
+        ]
+    },
+    "PointLights": {
+        "count": 0
+    },
+    "SpotLights": {
+        "count": 0
+    }
+}

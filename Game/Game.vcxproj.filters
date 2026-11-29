@@ -19,18 +19,6 @@
     <Filter Include="ソース ファイル\Scene">
       <UniqueIdentifier>{d314f5ad-ad88-465f-81d4-45360709c6ea}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Scene\title">
-      <UniqueIdentifier>{471fdc14-c502-446e-b046-2b0c34bcdfcb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Scene\game">
-      <UniqueIdentifier>{9f3a541f-dd1d-40bc-b83a-9f4309ab25b9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Scene\title">
-      <UniqueIdentifier>{365b598e-af0a-4f8d-abb0-95120c631402}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Scene\game">
-      <UniqueIdentifier>{a6380953-6121-4350-b97c-e261cc906016}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\FieldObject">
       <UniqueIdentifier>{36924071-31b7-43b2-9cc8-5092eb9689ed}</UniqueIdentifier>
     </Filter>
@@ -39,12 +27,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ExampleTitleScene.cpp">
-      <Filter>ソース ファイル\Scene\title</Filter>
-    </ClCompile>
-    <ClCompile Include="ExampleGameScene.cpp">
-      <Filter>ソース ファイル\Scene\game</Filter>
-    </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="FieldObjectFactory.cpp">
       <Filter>ソース ファイル</Filter>
@@ -73,14 +55,17 @@
     <ClCompile Include="CameraController.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="ExampleTitleScene.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="ExampleGameScene.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="FieldSelectScene.cpp">
+      <Filter>ソース ファイル\Scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ExampleGameScene.h">
-      <Filter>ヘッダー ファイル\Scene\game</Filter>
-    </ClInclude>
-    <ClInclude Include="ExampleTitleScene.h">
-      <Filter>ヘッダー ファイル\Scene\title</Filter>
-    </ClInclude>
     <ClInclude Include="FieldObjectFactory.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
@@ -107,6 +92,15 @@
     </ClInclude>
     <ClInclude Include="CameraController.h">
       <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ExampleGameScene.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="ExampleTitleScene.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldSelectScene.h">
+      <Filter>ヘッダー ファイル\Scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

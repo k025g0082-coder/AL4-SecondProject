@@ -12,6 +12,20 @@
             }
         ]
     },
+    "Sound": {
+        "SoundResources": [
+            {
+                "folderName": "BGM",
+                "name": "title",
+                "pathId": "resources/Sound/title.mp3"
+            },
+            {
+                "folderName": "BGM",
+                "name": "rock",
+                "pathId": "resources/Sound/rock.wav"
+            }
+        ]
+    },
     "Texture": {
         "TextureResources": [
             {
@@ -25,6 +39,25 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Engine/uvChecker.png"
+            }
+        ]
+    },
+    "UIElement": {
+        "UIElementResources": [
+            {
+                "folderName": "Main",
+                "name": "element_1",
+                "pathId": "resources/Prefab/UI/element_1.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "element_2",
+                "pathId": "resources/Prefab/UI/element_2.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "window",
+                "pathId": "resources/Prefab/UI/window.json"
             }
         ]
     }

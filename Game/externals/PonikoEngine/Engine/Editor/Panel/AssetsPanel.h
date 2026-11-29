@@ -1,12 +1,14 @@
 #pragma once
 #include "SceneViewport.h"
-#include "Texture.h"
 
 #include <unordered_map>
-
+#include <memory>
 
 class HierarchyPanel;
 
+#include "Model.h"
+#include "Texture.h"
+#include "UIElement.h"
 
 /* 
 	モデルのパスやidなどのリソース情報
@@ -15,7 +17,7 @@ struct ModelResource {
 
 	std::string pathId_;     // パスおよびIDの意味を持つ
 
-	Model* model_ = nullptr; // モデルの実体
+	std::unique_ptr <Model> model_; // モデルの実体
 	std::string name_;		 // 名前表示用
 
 	bool isView_ = true;	 // 表示非表示
@@ -34,7 +36,7 @@ struct TextureResource {
 
 	std::string pathId_;     // パスおよびIDの意味を持つ
 
-	Texture* texture_ = nullptr; // 実体
+	std::unique_ptr <Texture> texture_; // 実体
 	std::string name_;		 // 名前表示用
 
 
@@ -46,9 +48,51 @@ struct TextureResource {
 // DragDropPayload用。　なんか２つ以上登録できないらしいので仕方ない
 struct DragTextureResource {
 	int index;
+	char name[256];			// name。構造体とかstd::stringはわたせないらしい。
 	char pathId[256];		// pathID。構造体とかstd::stringはわたせないらしい。
 };
 
+/*
+	Soundのパスやidなどのリソース情報
+*/
+struct SoundResource {
+
+	std::string name_;		 // 名前
+	std::string pathId_;     // 音声のファイルパス
+
+	// パネルの所属フォルダ
+	std::string folderName_ = "Main";
+
+};
+
+// DragDropPayload用。　なんか２つ以上登録できないらしいので仕方ない
+struct DragSoundResource {
+	int index;
+	char name[256];			// name。構造体とかstd::stringはわたせないらしい。
+};
+
+
+/*
+	UIPrefabのパスやidなどのリソース情報
+*/
+struct UIElementResource {
+
+	std::string pathId_;     // パスおよびIDの意味を持つ
+
+	std::unique_ptr < UIElement > element_; // 実体
+	std::string name_;		       // エレメント名
+
+
+	// パネルの所属フォルダ
+	std::string folderName_ = "Main";
+
+};
+
+// DragDropPayload用。　なんか２つ以上登録できないらしいので仕方ない
+struct DragUIElementResource {
+	int index;
+	char name[256];		// prefabの名前。構造体とかstd::stringはわたせないらしい。
+};
 
 /* エディタのアセット管理パネル */
 class AssetsPanel
@@ -77,12 +121,14 @@ public:
 	
 	std::vector<ModelResource>& GetHierarchyModelResources() { return hierarchyModelResouces_; }
 	std::vector<TextureResource>& GetHierarchyTextureResources() { return hierarchyTextureResouces_; }
+	//std::vector<SoundResource>& GetHierarchySoundResources() { return hierarchyTextureResouces_; }
+	std::vector<UIElementResource>& GetHierarchyUIElementResources() { return hierarchyUIElementResouces_; }
 
 	
 	// モデルリソース - 追加	
 	void AddModelResource(ModelResource& r) {
-		hierarchyModelResouces_.push_back(r);
-		hierarchyModelResourceList_[r.pathId_] = r.model_;
+		hierarchyModelResourceList_[r.pathId_] = r.model_.get();// アドレス
+		hierarchyModelResouces_.push_back(std::move(r));// 構造体内にunique_ptrがあるためコピー不可。moveする
 	}
 
 	// モデルリソース - 削除
@@ -94,8 +140,8 @@ public:
 
 	// Textureリソース - 追加
 	void AddTextureResource(TextureResource& r) {
-		hierarchyTextureResouces_.push_back(r);
-		hierarchyTextureResourceList_[r.pathId_] = r.texture_;
+		hierarchyTextureResourceList_[r.pathId_] = r.texture_.get();// アドレス
+		hierarchyTextureResouces_.push_back(std::move(r));// 構造体内にunique_ptrがあるためコピー不可。moveする
 	}
 
 	// Textureリソース - 削除
@@ -103,6 +149,14 @@ public:
 		hierarchyTextureResourceList_.erase(hierarchyTextureResouces_.at(index).pathId_);
 		hierarchyTextureResouces_.erase(hierarchyTextureResouces_.begin() + index);
 	}
+
+
+	// UIElementリソース - 追加	
+	void AddUIElementResource(UIElementResource& e) {
+		hierarchyUIElementResourceList_[e.pathId_] = e.element_.get();// アドレス
+		hierarchyUIElementResouces_.push_back(std::move(e));// 構造体内にunique_ptrがあるためコピー不可。moveする
+	}
+
 
 	// ヒエラルキパネルのアドレスをセット
 	void SetHierarchyPanel(HierarchyPanel* h) { hierarchyPanel_ = h; }
@@ -124,6 +178,8 @@ private:
 	// 画面上にドロップされたpngスプライトの読み取り,Assetsの素材として追加
 	void AddDropSprite();
 
+	// 画面上にドロップされたSoundの読み取り,Assetsの素材として追加
+	void AddDropSound();
 
 	// モデル一覧
 	void ViewModelTreeNode();
@@ -131,9 +187,13 @@ private:
 
 	// テキスチャ一覧
 	void ViewTextureTreeNode();
-
-
 	void AddModelLayerPopupWindow();
+
+	// UIプレふぁぶ一覧
+	void ViewUIPrefabTreeNode();
+
+	// 音楽系一覧
+	void ViewSoundTreeNode();
 
 
 
@@ -157,10 +217,13 @@ private:
 	//* 各モデルのパスやIDをまとめたもの
 	std::vector<ModelResource> hierarchyModelResouces_;
 	std::vector<TextureResource> hierarchyTextureResouces_;
+	std::vector<SoundResource> hierarchySoundResouces_;
+	std::vector<UIElementResource> hierarchyUIElementResouces_;
 
-	//* 上のオブジェクトをパス名で登録しておく
+	//* 上のオブジェクトをパス名->実体へのポインタ
 	std::unordered_map<std::string, Model*> hierarchyModelResourceList_;
 	std::unordered_map<std::string, Texture*> hierarchyTextureResourceList_;
+	std::unordered_map<std::string, UIElement*> hierarchyUIElementResourceList_;
 	
 	std::vector<std::string> modelFolderNames_ = {
 		"Main",
@@ -175,6 +238,17 @@ private:
 		"Effect",
 	};
 
+	std::vector<std::string> UIElementFolderNames_ = {
+		"Main",
+		"Title",
+		"Field",
+		"Other",
+	};
+	std::vector<std::string> soundFolderNames_ = {
+		"Main",
+		"BGM",
+		"SE",
+	};
 
 	/* よみこむJSONのパス */
 	std::string jsonPath;

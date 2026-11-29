@@ -38,6 +38,8 @@
 #include <unordered_map>
 #include "Vector.h"
 
+#include "UIElement.h"
+
 class Field :
     public Scene
 {
@@ -52,6 +54,17 @@ public:
     void FieldLoad();
 
     void FieldLayerLoad(std::string layerName);
+
+    /*
+        各フェーズ
+    */
+    enum class Phase {
+        kNone,
+        kStart,     // 開始
+        kGame,      // プレイ中
+        kClear,     // クリア
+        kGameover   // ゲームオーバー
+    };
 
 
     /* 　オブジェクトの生成　 */
@@ -84,12 +97,67 @@ public:
 
 private:
 
+    Phase phase_;
+    Phase phaseRequest_ = Phase::kStart;// 最初はStartフェーズから
+
+    void Reset();
+
+    // 一時停止
+    void SetPause(bool b);
+
+
+    // チュートリアルの各フェーズ
+    enum class TutorialPhase {
+        kWalk,
+        kCameraMove,
+        kAttack,
+    };
+    // 現在のフェーズ番号
+    int tutorialPhaseIndex_ = 0;
+
+    void TutorialUpdate();//
+
+
+
+    // 各フェーズ初期化
+    void ChangePhaseInitialize();
+
+    // フェーズ切り替え
+    void ChangePhaseRequest(Phase phase);
+
+    // 各フェーズの更新
+    void PhaseStartUpdate();
+    void PhaseGameUpdate();
+    void PhaseClearUpdate();
+    void PhaseGameoverUpdate();
+
+    /* 
+        全フェーズ共通タイマー
+    */
+    float phaseTimer_ = 0; 
+
+
+    //float phaseSectionTimer_ = 0;
+
+    // フェーズ内セクションの共通ステップ。進行度の管理とかにつかう
+    int   phaseSectionStep_ = 0;    
+
+
+    //
+    UIElement* startUIElement_ = nullptr;
+
+    UIElement* clearUIElement_ = nullptr;
+
+
+
     Camera camera_;
 
     Model* playerModel_ = nullptr;
+    Model* gunModel_ = nullptr;
     Model* itemModel_ = nullptr;
     Model* blockModel_ = nullptr;
 
+ 
 
     static Model* bulletModel_;
 
@@ -107,6 +175,9 @@ private:
     
     // 敵リスト
     std::vector<std::unique_ptr<Enemy>> enemys_;
+    int enemyCount_ = 0;
+    int preEnemyCount_ = 0;
+
 
     // プレイヤーとの索敵処理
     void SearchPlayer(Enemy* enemy);
@@ -122,12 +193,32 @@ private:
     std::vector<std::unique_ptr<FieldItem>> items_;
 
 
+    // 制限時間(秒
+    float remainingSecondTime_;
+    float remainingSecondTimeMax_ = 10.0f;
+
+    /*
+        画面上のUI
+    */
+    Sprite UIEnemyViewBack_;
+    Text UIRemainingTimeText_;
+    Vector2 UIRemainingTimeTextPosition_;
+
+    std::vector<std::unique_ptr<Sprite>> UIEnemyIcons_;
+
+    Vector2 UIEnemyViewBackOffsetPosition_ = {18.0f,18.0f};
+    Vector2 UIEnemyIconOffsetPosition_ = { 180.0f,-12.0f };
+
+    float UIEnemyIconMargin_ = 72.0f;
+
+    
+
+
     // 弾リスト
     static std::vector<Bullet> bullets_;
 
     // 弾をプレイヤー、全ての敵と判定
-    void ToCollisionAllCharactor(Bullet& bullet);
-
+    void ToBulletCollisionAllCharactor(Bullet& bullet);
 
 
     // リスト削除用           

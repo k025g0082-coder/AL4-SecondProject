@@ -1,0 +1,284 @@
+{
+    "Events": {
+        "CommandEvents": [
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_stick_l.png",
+                        "elementChildName": "buttonIcon",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 2
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "msg": "左スティックで移動",
+                            "subMsg": "WASDキーでも移動"
+                        },
+                        "otherEventName": "ウインドウ",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "next",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 0
+                    },
+                    {
+                        "TriggerName": "nextPhase",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_lb.png",
+                        "elementChildName": "buttonIcon",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 2
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "msg": "右スティックで視点変更",
+                            "subMsg": "JKキーでも視点変更"
+                        },
+                        "otherEventName": "ウインドウ",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "next",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 0
+                    },
+                    {
+                        "TriggerName": "nextPhase",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_lb.png",
+                        "elementChildName": "buttonIcon",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 2
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "msg": "Lで射撃",
+                            "subMsg": "Eキーでも射撃"
+                        },
+                        "otherEventName": "ウインドウ",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "next",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 0
+                    },
+                    {
+                        "TriggerName": "nextPhase",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "msg": "フィールド上の敵をすべて倒そう！",
+                            "subMsg": ""
+                        },
+                        "otherEventName": "ウインドウ",
+                        "playSoundName": "",
+                        "type": 5
+                    }
+                ],
+                "eventName": "チュートリアル"
+            },
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "open",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "fieldPause",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "{msg}",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "msgText",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 3
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "{subMsg}",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "subMsgText",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 3
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "msgText",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "button",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 0
+                    },
+                    {
+                        "TriggerName": "fieldPlay",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "close",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    }
+                ],
+                "eventName": "ウインドウ"
+            },
+            {
+                "commands": [],
+                "eventName": "NewEvent"
+            }
+        ]
+    }
+}

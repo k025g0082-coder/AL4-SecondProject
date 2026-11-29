@@ -67,6 +67,8 @@ public:
 	// ぐらぐら初期化　ベースの回転　グラグラする時間と幅
 	static void CameraShake(Vector3 baseRot, float time, float amplitude, float freq = 1.0f);
 
+
+	const float& GetMovingTimer() const { return movingTimer_; }
 private:
 
 
@@ -91,6 +93,7 @@ private:
 	// カメラの目標座標
 	Vector3 targetPosition_ = {};
 
+	float movingTimer_ = 0.0f;
 
 
 	// 座標補完割合

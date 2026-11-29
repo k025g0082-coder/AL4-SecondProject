@@ -5,13 +5,19 @@
 #include "Player.h"
 #include "Model.h"
 
+Model* EnemyFactory::enemyModelA_ = nullptr;
+Model* EnemyFactory::gunModel_ = nullptr;
 
 void EnemyFactory::Initialize()
 {
 	/* 事前に必要な処理を登録 */
+	
+	gunModel_ = Model::CreateOBJ("resources/Models/gun/gun.obj");// test
+
+	enemyModelA_ = Model::CreateOBJ("resources/Models/enemy/enemy.fbx");// test
 
 	Register(Enemy::EnemyType::kRedEnemy, [](const GameObjectData& data, nlohmann::json* json) {
-		return std::make_unique<  RedEnemy  >(data.model, Scene::GetSceneCamera(), data, json);
+		return std::make_unique<  RedEnemy  >(enemyModelA_->Clone(), gunModel_, Scene::GetSceneCamera(), data, json);// モデルはクローン
 		});
 
 }

@@ -13,8 +13,9 @@
 
 
 
-/* ここに必要な構造体があります */
-#include "UIData.h"
+#include "UIElement.h"// UIElement
+
+#include "UIElementAnimation.h"// UIElementのアニメーション
 
 
 #include "Vector.h"
@@ -52,11 +53,20 @@ public:
 	static UIManager* GetInstance();
 
 	/// <summary>
-	/// テキスチャからUIElementをつくる
+	/// UIElementをつくる(タイプ指定版)
 	/// </summary>
+	/// <param name="UIType">タイプ。テキスチャとかテキストとか</param>
 	/// <param name="canvasLayerName">現在選択されているLayerName</param>
 	/// <param name="texturePathId">TextureResourceのpathId</param>
-	void AddUIElement(std::string canvasLayerName,std::string pathId);
+	void AddUIElement(UIType type,std::string canvasLayerName,std::string pathId = "");
+
+	/// <summary>
+	/// Assetsマネージャーに登録されているPrefab一覧のなかから、新しくUIElementをつくる.
+	/// </summary>
+	/// <param name="canvasLayerName">生成するLayerName</param>
+	/// <param name="prefabJsonPath">prefab名</param>
+	/// <returns>UIElementのアドレス</returns>
+	static UIElement* AddUIElement(std::string canvasLayerName,std::string prefabName = "");
 
 
 	// 初期化
@@ -68,6 +78,10 @@ public:
 
 	// Elementセーブ
 	void SaveElementData();
+
+	// prefabファイルとして外部ファイル保存
+	void SaveElementPrefabData();
+
 
 	/// <summary>
 	/// シーン切り替えの際に
@@ -83,6 +97,13 @@ public:
 	// UIの描画。- PonikoEngine.cppの方にかいてる（Spriteの描画順の都合上20261105）
 	void DrawElements();
 
+
+	/// <summary>
+	/// 削除
+	/// </summary>
+	/// <param name="layerName">レイヤー名</param>
+	/// <param name="element">削除するエレメントのあどれす</param>
+	void DeleteUIElement(std::string layerName, UIElement* element);
 
 	
 	// アニメーション補間
@@ -114,9 +135,9 @@ public:
 
 
 	/* 
-		現在のシーンのUIデータ一覧リストのアドレスのを返す
+		現在のシーンのUIデータ一覧リストのアドレス
 	*/
-	const std::vector<UIData>* const GetCurrentSceneUIData() { 
+	std::vector<UIData>* GetCurrentSceneUIData() { 
 		return &currentSceneUIData_->elementDatas_;
 	}
 
@@ -147,27 +168,46 @@ private:
 	// 親エレメントを選択するかウインドウ
 	void ParentSelectPopupWindow();
 
-
 	// 選択しているエレメントを移動
 	void MoveSelectElement();
 
 
+	// 消す際の消すエレメントを親子階層をもとに再帰で全部リストアップする
+	void CorrectDeleteUIElementList(UIElement* e, std::vector<UIElement*>& elements);
+
+
+	// 名前変更時のウインドウ
+	void ElementNamePopupWindow();
+	bool isShowNameWindow_ = false;
+
+	// 名前がない場合の名づけ
+	std::string EmptyNameRegister();
+
+
+	// 再帰で自分と子孫をすべてJSON配列に詰めるローカル関数
+	void SerializeElementRecursive(UIElement* element, nlohmann::json& outArray);
+
+	// 再帰で「親 → 子 → 孫」の順にリストへ詰める関数
+	void CollectDrawOrder(UIElement* element, std::vector<UIElement*>& outList);
+
+	// キャンバス全体の描画順リストを取得
+	std::vector<UIElement*> GetOrderedElements(UIData& data);
+
+
 
 	// 現在選択されているエレメントのアニメーションのタグ名
-	std::string currentSelectAnimationTag;
+	static std::string currentSelectAnimationTag;
 
 
 	// 選択中のエレメント
-	UIElement* selectedElemet_ = nullptr;
+	static UIElement* selectedElemet_;
 
 
 	// Ctrl時の、親子選択の対象ウインドウ
 	bool isShowParentWindow_ = false;
 
-	UIElement* selectedParentElemet_ = nullptr;
-	UIElement* selectedChildElemet_ = nullptr;
-
-
+	static UIElement* selectedParentElemet_;
+	static UIElement* selectedChildElemet_;
 
 	// 選択中のをドラッグ中か
 	bool isDragSelectedElement_ = false;
@@ -185,7 +225,7 @@ private:
 	bool inside = false;
 
 
-	HierarchyPanel* hierarchyPanel_ = nullptr;
+	static HierarchyPanel* hierarchyPanel_;
 
 };
 

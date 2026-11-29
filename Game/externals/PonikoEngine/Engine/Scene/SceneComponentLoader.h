@@ -16,6 +16,8 @@
 #include "HierarchyPanel.h"
 #include "AssetsPanel.h"
 
+#include "EventCommand.h"
+
 #include "UISequencer.h"
 
 #include <vector>
@@ -28,20 +30,26 @@
 
 #include "UIManager.h"
 
+
 #include "HierarchyNode.h"
 
 
 using json = nlohmann::json;
 
 
-// Vector3->Jsonの形式に変換
+// VectorXX->Jsonの形式に変換
+json Vector2ToJson(const Vector2& value);
 json Vector3ToJson(const Vector3& value);
 json Vector4ToJson(const Vector4& value);
 
-// Json->Vector3の形式に変換
+// Json->VectorXXの形式に変換
+Vector2 JsonToVector2(const json& value);
 Vector3 JsonToVector3(const json& value);
 Vector4 JsonToVector4(const json& value);
 
+// Json <-> TextDatas
+TextDatas JsonToTextDatas(const json& value);
+json TextDatasToJson(const TextDatas& data);
 
 class SceneComponentLoader
 {
@@ -52,9 +60,20 @@ public:
 	// JSON読み込み
 	bool Load(const std::string& filePath);
 
-	// JSONセーブ
-	bool Save(const std::string& filePath);
+	/// <summary>
+	/// JSONセーブ（ダイレクトバージョン）
+	/// </summary>
+	/// <param name="value">jsonData</param>
+	/// <param name="filePath">ファイルパス</param>
 
+	/// <returns></returns>
+	bool Save(const json& value,const std::string& filePath);
+
+	/// <summary>
+	/// JSONセーブ ダイレクトバージョン
+	/// </summary>
+	/// <param name="filePath">ファイルパス</param>
+	bool Save(const std::string& filePath);
 
 	// ワールドトランスフォーム読み取り
 	WorldTransform GetWorldTransformData(std::string tag) {
@@ -166,6 +185,7 @@ public:
 	}
 
 	// 特殊な型なので、これらはそれぞれオーバーライド
+	void Property(const std::string& name, Vector2& value);
 	void Property(const std::string& name, Vector3& value);
 	void Property(const std::string& name, AABB& value);
 	void Property(const std::string& name, WorldTransform& value);
@@ -188,6 +208,9 @@ public:
 	//* モデルのIDやパスの登録
 	void Property(const std::string& name, std::vector< ModelResource >& value);
 	void Property(const std::string& name, std::vector< TextureResource >& value);
+	void Property(const std::string& name, std::vector< UIElementResource >& value);
+	void Property(const std::string& name, std::vector< SoundResource >& value);
+
 
 	// レイヤー設定
 	void Property(const std::string& name, std::vector< HierarchyLayer >& value);
@@ -195,6 +218,10 @@ public:
 	// UIデータ
 	void Property(const std::string& name, std::vector< UIData >& value);
 
+	// イベント
+	void Property(const std::string& name, std::vector< EventCommandAsset >& value);
+
+	
 
 	/// <summary>
 	/// セーブ前のJsonデータの切り替え
@@ -219,21 +246,12 @@ public:
 	// WorldTransform->Jsonの形式に変換
 	static json ScreenToJson(const ScreenTransform& screen);
 
+
+	json& GetCurrentJson() { return JsonDatas_[currentJsonPath_].jsonData_; }
+
 private:
 
 	//json jsonData_;
-
-	
-
-
-
-
-	// Json <-> TextDatas
-	TextDatas JsonToTextDatas(const json& value);
-	json TextDatasToJson(const TextDatas& data);
-
-	
-
 
 	/* ラムダ式。 */
 
@@ -274,7 +292,7 @@ private:
 	// .Jsonのファイルパス名から上の情報を得る
 	std::unordered_map<std::string, JsonData> JsonDatas_;
 
-	json& GetCurrentJson() { return JsonDatas_[currentJsonPath_].jsonData_; }
+
 	
 
 	/* 今開いているJsonのパス */

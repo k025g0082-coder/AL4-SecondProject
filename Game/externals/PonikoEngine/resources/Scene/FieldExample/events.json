@@ -1,0 +1,130 @@
+{
+    "Events": {
+        "CommandEvents": [
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "text",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "{MsgText}",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "text",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 3
+                    },
+                    {
+                        "TriggerName": "button",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 0
+                    }
+                ],
+                "eventName": "window"
+            },
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "open",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "MsgText": "テキスト１"
+                        },
+                        "otherEventName": "window",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "MsgText": "お前やりますねぇスギィ"
+                        },
+                        "otherEventName": "window",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {
+                            "MsgText": "テキスト2"
+                        },
+                        "otherEventName": "window",
+                        "playSoundName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "close",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "elementAnimationName": "close",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "window",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "type": 6
+                    }
+                ],
+                "eventName": "tutorial"
+            }
+        ]
+    }
+}

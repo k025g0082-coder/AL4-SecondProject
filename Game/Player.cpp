@@ -21,8 +21,11 @@
 
 void Player::Initialize()
 {
-	// 赤
-	model_->ModelColor({ 1.0f,1.0f,0,1.0f });
+	model_->ChangeAnimeIndex((int)animePhase_);
+
+	gunWorld_.Initialize();
+	gunWorld_.parent_ = &worldTransform;// 回転時も同期させたいので親設定
+	gunPositionOffset_ = { 0,0,0.35f };
 
 
 	// パーチクル用 - テキスチャ読込
@@ -59,8 +62,34 @@ void Player::Update()
 	// 共通
 	FieldObject::Update();
 
+	gunWorld_.UpdateMatrix();
+	gunWorld_.translation_ = gunPositionOffset_;
+
+	//model_->Update();
+
+	/*
+		もしPause中なら重力更新だけして帰る
+	*/
+	if (FieldObject::GetPause()) {
+
+		// 空中
+		if (!collisionResult_.isGrounded) {
+			velocity_.y -= kGravityAcceleration;
+		}
+
+		// 移動
+		worldTransform.translation_ += velocity_;
+
+		// 押し戻し、各判定
+		CollisionToAllBlock();
+
+		return;
+	}
+
+
 	float speed = 0.07f;
-	Vector3 move{ 0,0,0 };
+
+	Vector3 move = { 0,0,0 };
 
 	/* 左右 */
 	if (Input::GetInstance()->PushKey(DIK_A)) {
@@ -79,53 +108,43 @@ void Player::Update()
 	}
 
 	/*
-		動いた
+		動いたらエフェクト出す
 	*/
 	if (move.x != 0.0f || move.z != 0.0f) {
 
-		/* エフェクト用のプレイヤーの下ら辺を設定 */
-
-		// 大きさはスケール基準
-		float w = worldTransform.scale_.x;
-		float h = worldTransform.scale_.y;
-		float d = worldTransform.scale_.z;
-
-
-		float footY = worldTransform.translation_.y - worldTransform.scale_.y / 2.0f;
-
-
-		AABB frontAABB;
-
-		frontAABB.min = {
-				worldTransform.translation_.x - w / 2.0f,
-				footY,
-				worldTransform.translation_.z - d / 2.0f
-		};
-
-		frontAABB.max = {
-			worldTransform.translation_.x + w / 2.0f,
-			footY + h,
-			worldTransform.translation_.z + d / 2.0f
-		};
-
-		float effectHeight = 0.1f;
-
-		frontAABB.min.y = footY;
-		frontAABB.max.y = footY + effectHeight;
-
-
-		//
-		emitElapsedTimer += Timer::GetDeltaTime();
-
-		/*  動いたら一定間隔エミット */
-		if (emitElapsedTimer >= emitDistance) {
-			Particle::GetInstance()->MakeNewParticle("plane", "smoke", frontAABB, 1, moveEmitParam);
-			emitElapsedTimer -= emitDistance;
-		}
+		MoveVfxEmit();
 
 	}
-	// ジャンプ
-	if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
+
+	
+
+
+	/*
+		おしてる間だけ、銃構え - 左SHIFT
+	*/
+	if (Input::GetInstance()->PushKey(DIK_LSHIFT)) {
+
+		// 銃出す＆正面固定
+		phase_ = Phase::kAim;
+	}
+	else {
+		phase_ = Phase::kStill;
+	}
+
+	//
+	if (phase_ == Phase::kAim) {
+		
+	}
+	
+
+
+
+	/*
+		ゲームパッドのA - ジャンプ
+	*/
+	if (Input::GetInstance()->TriggerKey(DIK_SPACE) ||
+		Input::GetInstance()->TriggerButton(XINPUT_GAMEPAD_A)// ゲームパッドはA
+		) {
 
 		// 地面のとき
 		if (collisionResult_.isGrounded) {
@@ -144,13 +163,22 @@ void Player::Update()
 		leftStickVelocity.x * leftStickVelocity.x +
 		leftStickVelocity.y * leftStickVelocity.y
 	);
-	if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
 
+	// 1. 無条件でデッドゾーン処理（スティックに触っていなければ確実に 0 にする）
+	if (magnitude < 0.1f) {
+		magnitude = 0.0f;
+	}
+
+	// 2. スティックが0.1以上倒れていたらキー入力を上書き
+	if (magnitude > 0.0f) {
+		move.x = leftStickVelocity.x * speed;
+		move.z = leftStickVelocity.y * speed;
+	}
 
 	/*
 		カメラから見て、指定されたターゲットの前方向を取る（　XZ(地面？) 基準　）
 	*/
-	Vector3 forward = CameraController::GetCamera().GetForward(worldTransform.translation_,Camera::ProjectionPlane::XZ);
+	Vector3 forward = CameraController::GetCamera().GetForward(worldTransform.translation_, Camera::ProjectionPlane::XZ);
 
 	Vector3 right = {
 		forward.z,
@@ -160,11 +188,41 @@ void Player::Update()
 
 	// 移動方向を合成
 	Vector3 direction =
-		right * leftStickVelocity.x +
-		forward * leftStickVelocity.y;
+		right * move.x +
+		forward * move.z;
+
+
+	// キーか、スティックが入ってたら
+	bool isMoving = (move.x != 0.0f || move.z != 0.0f) || (magnitude > 0.1f);
+
+	// アニメ切り替え
+	if (isMoving) {
+		
+		walkTimer_ += Timer::GetDeltaTime();// ( チュートリアルの確認用に総時間をはかる )
+
+		// 動いている
+		if (animePhase_ != AnimePhase::kRun) {
+			animePhase_ = AnimePhase::kRun;
+			model_->ChangeAnimeIndex((int)AnimePhase::kRun);
+		}
+
+		// 運動量によって向き変え
+		float angle = std::atan2(direction.x, direction.z);
+
+		worldTransform.rotation_.y = angle + std::numbers::pi_v<float> / 2.0f;
+
+	}
+	else {
+
+		// 動いてない
+		if (animePhase_ != AnimePhase::kAim) {
+			animePhase_ = AnimePhase::kAim;
+			model_->ChangeAnimeIndex((int)AnimePhase::kAim);
+		}
+	}
 
 	/* 移動 */
-	worldTransform.translation_ += direction * (speed * magnitude);
+	worldTransform.translation_ += direction;
 
 
 	/*
@@ -178,7 +236,7 @@ void Player::Update()
 	}
 
 	// 移動
-	worldTransform.translation_ += move;
+	//worldTransform.translation_ += move;
 	worldTransform.translation_ += velocity_;
 
 
@@ -194,12 +252,49 @@ void Player::Update()
 	if (collisionResult_.isGrounded) {
 		velocity_.y = 0.0f;
 	}
+
+
+	/*
+		カメラの回転に合わせて自機回転(Follow)
+	*/
+	/*worldTransform.rotation_.y = Follow( worldTransform.rotation_.y,
+		-CameraController::GetCamera().GetSpherical().phi, 2.5f, Timer::GetDeltaTime());*/
+
+
+
+	/*
+		正面に弾発射
+	*/
+	if (Input::GetInstance()->PushKey(DIK_E) ||
+		Input::GetInstance()->PushButton(XINPUT_GAMEPAD_RIGHT_SHOULDER)// ゲームパッドはR
+		) {
+
+		//
+		bulletElapsedTimer += Timer::GetDeltaTime();
+
+		/*  
+			もし規定の間隔があいていたら珠放射 
+		*/
+		if (bulletElapsedTimer >= emitDistance) {
+
+			Bullet();//
+
+			bulletElapsedTimer -= emitDistance;
+		}
+
+		
+	}
 }
 
 void Player::Draw()
 {
 	// 共通
 	GameObject::Draw();
+
+	// 構え時だけ銃を描画
+	if (phase_ == Phase::kAim) {
+		gunModel_->Draw(gunWorld_, *Scene::GetSceneCamera());
+	}
 
 }
 
@@ -247,9 +342,17 @@ void Player::CollisionBullet()
 
 void Player::ImGuiView()
 {
+#ifdef USE_IMGUI
 
 	moveEmitParam.ImGuiView();
 	//getEmitParam.ImGuiView();
+
+	static int anmIndex;
+
+	if (ImGui::DragInt("modelAnime", &anmIndex, 0)) {
+		model_->ChangeAnimeIndex(anmIndex);
+	}
+	ImGui::DragFloat3("GunModelPositionOffset", &gunPositionOffset_.x, 0.1f);
 
 	if (ImGui::Button("Save")) {
 
@@ -267,4 +370,80 @@ void Player::ImGuiView()
 	}
 	//
 	//DemoFieldObject::ImGuiView();
+#endif
+}
+
+
+
+/* 
+	弾発射
+*/
+void Player::Bullet()
+{
+	// プレイヤーY軸回転から正面の方向ベクトルを取る
+	Vector3 direction = {
+		-std::cos(worldTransform.rotation_.y),
+		0.0f,
+		std::sin(worldTransform.rotation_.y)
+	};
+
+
+	float kFront = 1.0f;
+
+	// 放出位置　プレイヤーよりすこし前
+	Vector3 bulletPos = worldTransform.translation_ + direction * kFront;
+
+	// 発射
+	Field::AddBullet(
+		Bullet::OwnerType::kPlayer,
+		bulletPos,
+		direction * kBulletSpeed
+	);
+
+}
+
+/*
+	ｴﾌｪｸﾄ錬成
+*/
+void Player::MoveVfxEmit()
+{
+	/* エフェクト用のプレイヤーの下ら辺を設定 */
+
+		// 大きさはスケール基準
+	float w = worldTransform.scale_.x;
+	float h = worldTransform.scale_.y;
+	float d = worldTransform.scale_.z;
+
+
+	float footY = worldTransform.translation_.y - worldTransform.scale_.y / 2.0f;
+
+
+	AABB frontAABB;
+
+	frontAABB.min = {
+			worldTransform.translation_.x - w / 2.0f,
+			footY,
+			worldTransform.translation_.z - d / 2.0f
+	};
+
+	frontAABB.max = {
+		worldTransform.translation_.x + w / 2.0f,
+		footY + h,
+		worldTransform.translation_.z + d / 2.0f
+	};
+
+	float effectHeight = 0.1f;
+
+	frontAABB.min.y = footY;
+	frontAABB.max.y = footY + effectHeight;
+
+
+	//
+	emitElapsedTimer += Timer::GetDeltaTime();
+
+	/*  動いたら一定間隔エミット */
+	if (emitElapsedTimer >= emitDistance) {
+		Particle::GetInstance()->MakeNewParticle("plane", "smoke", frontAABB, 1, moveEmitParam);
+		emitElapsedTimer -= emitDistance;
+	}
 }

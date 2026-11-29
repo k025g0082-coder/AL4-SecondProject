@@ -9,15 +9,12 @@ using namespace Microsoft::WRL;
 
 #include <string>
 
-// テクスチャの頂点データ。要はVS.hlslに送るレイアウト
-struct SpriteVertexData {
-	Vector4 position;
-	Vector2 texcoord;
-};
-
 class Texture
 {
 public:
+	Texture() {};
+	~Texture() {};
+
 	void Initialize(std::string texturePath);
 
 	void Initialize(unsigned char* image, int width, int height);

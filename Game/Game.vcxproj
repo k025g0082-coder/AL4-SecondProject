@@ -144,6 +144,7 @@ copy /Y "$(ProjectDir)externals\zlib\bin\zd.dll" "$(OutDir)"</Command>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(ProjectDir)externals\PonikoEngine;$(ProjectDir)externals\PonikoEngine\externals;$(ProjectDir)externals\PonikoEngine\externals\DirectXTex;$(ProjectDir)externals\PonikoEngine\externals\imgui;$(ProjectDir)externals\PonikoEngine\externals\freeType\include;$(ProjectDir)externals\PonikoEngine\externals\effekseer\src;$(ProjectDir)externals\PonikoEngine\externals\effekseer\include;$(ProjectDir)externals\PonikoEngine\externals\assimp;$(ProjectDir)externals\PonikoEngine\externals\imGuizmo;%(AdditionalIncludeDirectories);$(ProjectDir)externals\PonikoEngine\Engine\Animation;$(ProjectDir)externals\PonikoEngine\Engine\Core;$(ProjectDir)externals\PonikoEngine\Engine\Demo;$(ProjectDir)externals\PonikoEngine\Engine\DebugLine;$(ProjectDir)externals\PonikoEngine\Engine\Editor;$(ProjectDir)externals\PonikoEngine\Engine\ExtarnalManager;$(ProjectDir)externals\PonikoEngine\Engine\Game;$(ProjectDir)externals\PonikoEngine\Engine\Lighting;$(ProjectDir)externals\PonikoEngine\Engine\Model;$(ProjectDir)externals\PonikoEngine\Engine\Scene;$(ProjectDir)externals\PonikoEngine\Engine\Shapes;$(ProjectDir)externals\PonikoEngine\Engine\Texture;$(ProjectDir)externals\PonikoEngine\Engine\UI;$(ProjectDir)externals\PonikoEngine\Engine\Utility;$(ProjectDir)externals\PonikoEngine\Engine\Vfx;$(ProjectDir)externals;$(ProjectDir)externals\PonikoEngine\Engine\Editor\Panel</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -172,6 +173,7 @@ copy /Y "$(ProjectDir)externals\zlib\bin\zd.dll" "$(OutDir)"</Command>
     <ClCompile Include="FieldObject.cpp" />
     <ClCompile Include="FieldObjectFactory.cpp" />
     <ClCompile Include="FieldGimmick.cpp" />
+    <ClCompile Include="FieldSelectScene.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="ExampleGameScene.cpp" />
     <ClCompile Include="ExampleTitleScene.cpp" />
@@ -186,6 +188,7 @@ copy /Y "$(ProjectDir)externals\zlib\bin\zd.dll" "$(OutDir)"</Command>
     <ClInclude Include="FieldObject.h" />
     <ClInclude Include="FieldObjectFactory.h" />
     <ClInclude Include="FieldGimmick.h" />
+    <ClInclude Include="FieldSelectScene.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="ExampleGameScene.h" />
     <ClInclude Include="ExampleTitleScene.h" />

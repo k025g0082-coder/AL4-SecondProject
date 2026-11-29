@@ -25,6 +25,7 @@ const char* FieldObject::fieldObjectTypeName[(int)Type::count] = {
 
 };
 
+bool  FieldObject::isPause_ = false;
 
 //
 void FieldObject::Initialize()

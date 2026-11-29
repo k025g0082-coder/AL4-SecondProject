@@ -13,8 +13,16 @@
 
 #include "ImGuiManager.h"
 #include "UIManager.h"
+#include "SceneComponentLoader.h"
+
+#include "EventPanel.h"
+#include "HierarchyPanel.h"
 
 #include "Collision.h"
+
+#include "Game.h"
+
+#include "timer.h"
 
 std::vector<Bullet> Field::bullets_;
 
@@ -32,25 +40,61 @@ REGISTER_SCENE(Field);
 
 void Field::Init()
 {
+
+	// フィールド - データ読込
+	if (SceneComponentLoader::GetInstance()->Load("resources/Scene/Field/field.json")) {
+
+		// ※注　ポインタ
+		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();
+
+
+		// ===
+		loder->BeginGroup("UI");
+
+		loder->Property("UIRemainingTimeText", UIRemainingTimeText_);
+
+		loder->Property("UIRemainingTimeTextPosition", UIRemainingTimeTextPosition_);
+
+		loder->Property("UIEnemyViewBackOffsetPosition", UIEnemyViewBackOffsetPosition_);
+		loder->Property("UIEnemyIconOffsetPosition", UIEnemyIconOffsetPosition_);
+		loder->Property("UIEnemyIconMargin" , UIEnemyIconMargin_);
+
+		loder->EndGroup();
+
+		/* 読込 */
+		loder->LoadGroup("UI");
+	}
+
+
+	/*
+		再読み込み時のためにリセット
+	*/
+	Reset();
+
+
 	camera_.Initialize();
 
 	// カメラセット
 	Scene::SetSceneCamera(&camera_);
 
 	/* モデル */
-	playerModel_ = Model::CreateOBJ("resources/Models/cube/redCube.obj");
+	//playerModel_ = Model::CreateOBJ("resources/Models/cube/redCube.obj");
 
+	playerModel_ = Model::CreateOBJ("resources/Models/player/player.fbx");
+	gunModel_    = Model::CreateOBJ("resources/Models/gun/gun.obj");
+
+	//playerModel_ = Model::CreateOBJ("resources/Models/cube/redCube.obj");
 	// 赤
-	playerModel_->ModelColor({ 1.0f,0,0,1.0f });
+	//playerModel_->ModelColor({ 1.0f,0,0,1.0f });
+
 
 
 	/* 弾 */
-	bulletModel_ = Model::CreateOBJ("resources/Models/cube/cube.obj");
+	bulletModel_ = Model::CreateOBJ("resources/Models/bullet/bullet.obj");
 
 
 	// カメラコントローラー初期化
 	CameraController::GetInstance()->Initialize();
-
 
 
 	// factoryら 初期化
@@ -77,27 +121,116 @@ void Field::Init()
 	// ロード
 	FieldLoad();
 
-
 	// 敵クラスに壁（障害物）のリストを登録
 	Enemy::SetWalls(&blocks_);
+
+
+	/*
+		画面上のUIの準備
+	*/
+	UIRemainingTimeText_.Init();
+	UIRemainingTimeText_.setFont("default");// 一旦ね？
+	
+
+	UIEnemyViewBack_.Initialize("resources/Textures/field-back.png");
+
+	float iconW = 72.5f;
+	float iconH = 72.0f;
+
+	for (int i = 0; i < static_cast<int>(enemys_.size()); i++)
+	{
+		// タイプ取得
+		int type = static_cast<int>(enemys_.at(i)->GetType());
+
+		// 
+		UIEnemyIcons_.emplace_back(std::make_unique<Sprite>());
+
+		auto& sprite = UIEnemyIcons_.back();
+		sprite->Initialize("resources/Textures/enemyIcon.png");
+		sprite->SetTextureRect((float)type * iconW, 0, iconW, iconH);// タイプに合わせて、対象のを切り取る
+		sprite->SetColorRGBA(Vector4{ 1.0f,1.0f,1.0f,1.0f });
+
+	}
+
+
+	/*
+		指定のキャンバス内にUIElementを生成
+	*/
+	if (!startUIElement_)
+		startUIElement_ = UIManager::AddUIElement("UI", "startPopWIndow");
+
+	if (!clearUIElement_)
+		clearUIElement_ = UIManager::AddUIElement("UI", "tagWindow");
 
 }
 
 void Field::Update(Input * input)
 {
 	input;
+
+	/*
+		各フェーズの初期化
+	*/
+	if (phaseRequest_ != Phase::kNone) {
+		ChangePhaseInitialize();
+	}
+
+
+	/*
+		各フェーズの更新
+	*/
+	switch (phase_)
+	{
+		case Phase::kStart:
+			PhaseStartUpdate();
+			break;
+		case Phase::kGame:
+			PhaseGameUpdate();
+			break;
+		case Phase::kClear:
+			PhaseClearUpdate();
+			break;
+		case Phase::kGameover:
+			PhaseGameoverUpdate();
+			break;
+	}
+
+	// 計測
+	phaseTimer_ += Timer::GetDeltaTime();
+
+
+	/*
 	
+	
+		こっから共通処理
+
+	
+	*/
+
+	// UI更新
+	remainingSecondTime_ -= Timer::GetDeltaTime();
+	if (remainingSecondTime_ <= 0.0f) { remainingSecondTime_ = 0.0f; }
+
+	UIEnemyViewBack_.GetScreenTransform().translation_ = { UIEnemyViewBackOffsetPosition_.x,UIEnemyViewBackOffsetPosition_.y };
+	UIEnemyViewBack_.UpdateScreenTransform();
+
+	for (int i = 0; i < (int)UIEnemyIcons_.size(); i++)
+	{
+
+		// 座標設定. 後ろのUIの座標を原点としている
+		UIEnemyIcons_[i]->GetScreenTransform().translation_ = {
+			.x = UIEnemyViewBackOffsetPosition_.x + UIEnemyIconOffsetPosition_.x + i * UIEnemyIconMargin_,
+			.y = UIEnemyViewBackOffsetPosition_.y + UIEnemyIconOffsetPosition_.y,
+		};
+
+		//
+		UIEnemyIcons_[i]->UpdateScreenTransform();
+
+	}
+
+
+
 	if (player_) {
-
-		// カメラ
-		//Vector3 targetPosition = player_->GetWorldTransform().translation_;
-		//Vector3 targetRotation = player_->GetWorldTransform().rotation_;
-
-		
-
-		//// プレイヤーに追跡
-		//camera_.GetWorldTransform().translation_ = targetPosition + targetOffsetPos;
-		//camera_.GetWorldTransform().rotation_ = targetRotation + targetOffsetRot;
 
 		/* 
 			プレイヤー更新
@@ -116,9 +249,12 @@ void Field::Update(Input * input)
 		camera_.SetCamera(CameraController::GetInstance()->GetCamera());
 	
 
+	enemyCount_ = 0;
+
 	/* 
 		敵 更新
 	*/
+
 	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
 
 		enemy->Update();
@@ -126,7 +262,26 @@ void Field::Update(Input * input)
 		// プレイヤーの索敵処理
 		SearchPlayer(enemy.get());
 
+		// 生きてる数だけカウント
+		if (!enemy->IsDelete()) {
+			enemyCount_++;
+		}
 	}
+
+	// 減ってたら
+	if (preEnemyCount_ > enemyCount_) {
+
+		/*
+			クリア判定 - もし敵全員いなくなったら
+		*/
+		if (enemyCount_ == 0 && phase_ == Phase::kGame) {
+
+			ChangePhaseRequest(Phase::kClear);
+
+		}
+
+	}
+	preEnemyCount_ = enemyCount_;
 
 
 	/* ブロック - 更新 */
@@ -162,16 +317,23 @@ void Field::Update(Input * input)
 		bullet.Update();
 
 		// 敵、プレイヤ等　AABB接触判定
-		ToCollisionAllCharactor(bullet);
+		ToBulletCollisionAllCharactor(bullet);
 	}
 
 
 	// もしdeleteフラグがtrueなら削除
-	std::erase_if(
-		enemys_, [](std::unique_ptr<Enemy>& obj) {
-			return obj.get()->IsDelete();
-		}
-	);
+	//std::erase_if(
+	//	enemys_, [](std::unique_ptr<Enemy>& obj) {
+
+	//		if (auto it = obj.get()->IsDelete()) {
+
+	//			// 連携元のヒエラルキを消す
+	//			//Editor::GetInstance()->GetCurrentSceneData()->hierarchyPanel_->DeleteHierarchyNode(obj->GetHierarchy());
+
+	//			return it;
+	//		}
+	//	}
+	//);
 	std::erase_if(
 		blocks_, [](std::unique_ptr<FieldObject>& obj) {
 			return obj.get()->IsDelete();
@@ -200,19 +362,71 @@ void Field::Update(Input * input)
 	if (player_)
 		player_->ImGuiView();
 
-
-
 	/*
-		てすとUI あにめ
+		一時停止
 	*/
-	if (ImGui::Button("アニメ")) {
 
-		UIManager::PlayAnimationElement(
-			"Canvas",
-			"element_1",
-			"NewAnimetest"
-		);
+	if (ImGui::Button("一時停止")) {
+
+		SetPause(true);
+
 	};
+	if (ImGui::Button("一時停止解除")) {
+
+		SetPause(false);
+
+	};
+
+
+	if (ImGui::Button("イベント")) {
+		EventPanel::GetInstance()->PlayEvent("チュートリアル");
+	}
+
+	static std::string triggerTag;
+
+	ImGui::Text("トリガー名：");
+	ImGui::SameLine();
+
+	char buf[256];
+	strcpy_s(buf, triggerTag.c_str());
+
+	ImGui::PushID("tr");
+	if (ImGui::InputText("", buf, sizeof(buf))) {
+		triggerTag = buf;
+	}
+	ImGui::PopID();
+
+	if (ImGui::Button("イベントにトリガー発行")) {
+
+
+		EventPanel::GetInstance()->NotifyTrigger(triggerTag);
+	}
+
+	ImGui::SeparatorText("UI");
+
+
+	ImGui::DragFloat2("EnemyViewBackOffsetPosition", &UIEnemyViewBackOffsetPosition_.x, 0.1f);
+	ImGui::DragFloat2("UIEnemyIconOffsetPosition", &UIEnemyIconOffsetPosition_.x, 0.1f);
+	ImGui::DragFloat("UIEnemyIconMargin", &UIEnemyIconMargin_, 0.1f);
+
+	ImGui::DragFloat2("TextPosition", &UIRemainingTimeTextPosition_.x, 0.1f);
+	UIRemainingTimeText_.ImGuiView();
+
+	if (ImGui::Button("save")) {
+
+		SceneComponentLoader* loder = SceneComponentLoader::GetInstance();
+
+		// jsonに
+		if (loder->SaveSwitchJson("resources/Scene/Field/field.json")) {
+
+			loder->SaveGroup("UI");
+
+			// JSONファイルに保存する
+			loder->Save("resources/Scene/Field/field.json");
+		}
+	}
+
+	ImGui::Separator();
 
 
 	if (ImGui::Button("Reload")) {
@@ -225,30 +439,365 @@ void Field::Update(Input * input)
 		FieldLoad();
 
 	}
+	ImGui::Text("敵共通");
+	Enemy::BaseImGuiView();
 
 	ImGui::End();
 #endif
 
 }
 
+void Field::Reset()
+{
+	// どうせかえるだろうけど
+	remainingSecondTime_ = remainingSecondTimeMax_;
+
+	tutorialPhaseIndex_ = 0;
+	UIEnemyIcons_.clear();
+
+	//
+	player_.release();
+
+	enemys_.clear();
+	blocks_.clear();
+	gimmicks_.clear();
+	items_.clear();
+
+	bullets_.clear();
+
+	FieldObject::SetPause(false);
+	Bullet::SetPause(false);
+
+	// UIもリセット
+	if (startUIElement_)
+		startUIElement_->Reset();
+
+	if (clearUIElement_)
+		clearUIElement_->Reset();
+
+	phaseRequest_ = Phase::kStart;// 最初はStartフェーズから
+
+
+}
+
+void Field::SetPause(bool b)
+{
+	// FieldObject継承してるクラスはすべて停止フラグを立てる
+	FieldObject::SetPause(b);
+
+	// 弾
+	Bullet::SetPause(b);
+}
+
+
+/*
+	チュートリアルイベの更新
+*/
+void Field::TutorialUpdate()
+{
+
+	// ウインドウの閉じるボタンのトリガー発行
+	if (Input::GetInstance()->PushKey(DIK_SPACE) ||
+		Input::GetInstance()->PushButton(XINPUT_GAMEPAD_A)) {// ゲームパッドはA
+
+		EventPanel::GetInstance()->NotifyTrigger("button");
+
+	}
+
+
+	/* 
+		イベント側からのトリガーチェック
+	*/
+
+	// イベントの進行具合は、イベント側から通知を受け取る
+	if (EventPanel::GetInstance()->IsTriggeredByEvent("nextPhase")) {
+
+		tutorialPhaseIndex_++;//
+
+	}
+
+	// 一時停止
+	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPlay")) {
+		SetPause(false);
+	}
+	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPause")) {
+		SetPause(true);
+	}
+
+
+	/* 
+		各条件
+	*/
+	switch ((TutorialPhase)tutorialPhaseIndex_)
+	{
+		/*
+			だいたい歩いてたら次へ
+		*/
+		case TutorialPhase::kWalk:
+
+			if (player_->GetWalkTimer() > 1.5f) {
+				EventPanel::GetInstance()->NotifyTrigger("next");
+			}
+
+			break;
+
+		/*
+			だいたいカメラ動かしてたら次へ
+		*/
+		case TutorialPhase::kCameraMove:
+
+			if (CameraController::GetInstance()->GetMovingTimer() > 1.5f) {
+				EventPanel::GetInstance()->NotifyTrigger("next");
+			}
+
+			break;
+
+		/*
+			撃ったらたら次へ
+		*/
+		case TutorialPhase::kAttack:
+
+			if (Input::GetInstance()->PushKey(DIK_E) ||
+				Input::GetInstance()->PushButton(XINPUT_GAMEPAD_RIGHT_SHOULDER)// ゲームパッドはR
+				) {
+				EventPanel::GetInstance()->NotifyTrigger("next");
+			}
+
+			break;
+
+	}
+}
+
+void Field::ChangePhaseInitialize()
+{
+	//
+	phase_ = phaseRequest_;
+
+	/*
+		各フェーズ切り替え時の初期化
+	*/
+	switch (phase_)
+	{
+	case Phase::kStart:
+
+		// 一時停止
+		SetPause(true);
+
+		break;
+	case Phase::kGame:
+
+		// 解除
+		SetPause(false);
+
+		break;
+	case Phase::kClear:
+
+		// 一時停止
+		SetPause(true);
+
+		// 中の子要素（テキスト）を取得して文字を動的に書き換える
+		if (auto* elem = startUIElement_->FindChild("text")) {
+			elem->SetText("Clear!!");
+		}
+
+		// 
+		startUIElement_->PlayAnimation("open");
+
+		break;
+	case Phase::kGameover:
+
+
+
+		break;
+	}
+
+	// タイマーリセット
+	phaseTimer_ = 0.0f;
+
+	// フェーズのステップも０
+	phaseSectionStep_ = 0;
+
+
+	//
+	phaseRequest_ = Phase::kNone;
+
+}
+
+void Field::ChangePhaseRequest(Phase phase)
+{
+	phaseRequest_ = phase;
+
+}
+
+/*
+	開始時
+	player落ちるー＞スタートポップ
+*/
+void Field::PhaseStartUpdate()
+{
+	//
+	enum class StartPhase {
+		kFallPlayer,
+		kUIPop,
+		kStart
+	};
+
+	const float kFallTime  = 1.0f;
+	const float kPopBreakTime = 1.0f;
+
+
+	// 
+	switch ((StartPhase)phaseSectionStep_) {
+
+	case  StartPhase::kFallPlayer:
+
+		
+
+		// 一定時間
+		if (phaseTimer_ >= kFallTime) {
+			phaseSectionStep_ = (int)StartPhase::kUIPop;
+			phaseTimer_ = 0.0f;//
+
+
+			// 中の子要素（テキスト）を取得して文字を動的に書き換える
+			if (auto* elem = startUIElement_->FindChild("text")) {
+				elem->SetText("Start");
+			}
+			// 表示
+			startUIElement_->PlayAnimation("open");
+
+		}
+
+		break;
+	case  StartPhase::kUIPop:
+
+		
+		// 一定時間
+		if (phaseTimer_ >= kPopBreakTime) {
+			phaseSectionStep_ = (int)StartPhase::kStart;
+			phaseTimer_ = 0.0f;//
+		}
+		break;
+	case  StartPhase::kStart:
+
+		// UI閉じる開始
+		startUIElement_->PlayAnimation("close");
+
+		// ゲームへ
+		ChangePhaseRequest(Phase::kGame);
+
+		break;
+	}
+
+}
+
+/*
+	ゲーム中
+*/
+void Field::PhaseGameUpdate()
+{	
+	// チュートリアルの更新
+	TutorialUpdate();
+	
+}
+
+/*
+	くりあ
+*/
+void Field::PhaseClearUpdate()
+{
+
+	//
+	enum class ClearPhase {
+		kUIPop,		// clarテロップ
+		kUISelect   // リトライか選ぶ
+	};
+
+	const float kBreakTime = 1.0f;
+
+	// 
+	switch ((ClearPhase)phaseSectionStep_) {
+
+	case  ClearPhase::kUIPop:
+
+		// 一定時間
+		if (phaseTimer_ >= kBreakTime) {
+			phaseSectionStep_ = (int)ClearPhase::kUISelect;
+			phaseTimer_ = 0.0f;//
+
+			//
+			startUIElement_->PlayAnimation("close");
+
+
+			// 中の子要素（テキスト）を取得して文字を動的に書き換える
+			if (auto* elem = clearUIElement_->FindChild("text")) {
+				elem->SetText("Spaceでタイトル戻る");
+			}
+			clearUIElement_->PlayAnimation("pop");
+
+
+		}
+
+		break;
+	case  ClearPhase::kUISelect:
+
+		
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
+
+			// フェード開始
+			//Game::GetFade().Start(Fade::Status::FadeOut, 1.0f);
+
+			// ステージ選択へ
+			Scene::RequestChange("FieldSelectScene");
+			
+
+		}
+		
+		
+
+
+		break;
+	}
+}
+
+/*
+	ゲームオーバー
+*/
+void Field::PhaseGameoverUpdate()
+{
+	// ゲームおーば
+}
+
+
+
+
+
+
+
 void Field::Draw()
 {
-	
+	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
+		obj->Draw();
+	}
+
 	// 描画 
 	if (player_)
 		player_->Draw();
 
 
 	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
-		enemy->Draw();
+
+		// もし死んでたら描画しない
+		if (!enemy->IsDelete()) {
+			enemy->Draw();
+		}
+
 	}
 	for (Bullet& bullet : bullets_) {
 		bullet.Draw();
 	}
 
-	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
-		obj->Draw();
-	}
+
 
 	for (const std::unique_ptr<FieldGimmick>& gmk : gimmicks_) {
 		gmk->Draw();
@@ -258,6 +807,35 @@ void Field::Draw()
 		itm->Draw();
 	}
 
+
+	// UI描画
+	UIEnemyViewBack_.Draw();
+
+
+	// ※小数点以下切り捨て（キャスト）
+	int minutes = static_cast<int>(remainingSecondTime_) / 60;
+	int seconds = static_cast<int>(remainingSecondTime_) % 60;
+
+	// 秒が1桁のときは前に "0" をつけて 2桁にする（例: 9 -> "09"）
+	std::string secStr = (seconds < 10 ? "0" : "") + std::to_string(seconds);
+
+	// 分と足して描画！！
+	UIRemainingTimeText_.drawString(std::to_string(minutes) + ":" + secStr, UIRemainingTimeTextPosition_);
+
+
+	//
+	for (int i = 0; i < enemys_.size(); i++)
+	{
+
+		// 死んでたら暗くする
+		if (enemys_[i]->IsDelete()) {
+			UIEnemyIcons_[i]->SetColorRGBA(Vector4{0.2f,0.2f,0.2f,1.0f});
+		}
+
+		// 描画
+		UIEnemyIcons_[i]->Draw();
+
+	}
 
 }
 void Field::FieldLoad() {
@@ -393,7 +971,7 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 
 		player_ = std::make_unique<Player>(playerModel_, &camera_, data_, &hierarchy.json_);
 		player_->Initialize();
-
+		player_->SetGunModel(gunModel_);
 
 		// Followするターゲット登録
 		CameraController::GetInstance()->SetTarget(player_.get());
@@ -538,6 +1116,7 @@ void Field::AddBullet(Bullet::OwnerType type, Vector3 position, Vector3 velocity
 
 }
 
+
 void Field::RecordUniqueId(FieldObject* object)
 {
 	// UniqueIDを取り出して記録
@@ -550,7 +1129,7 @@ void Field::RecordUniqueId(FieldObject* object)
 */
 void Field::SearchPlayer(Enemy* enemy)
 {
-	if (enemy->IsFindPlayer()) return;// もう見つかってたらreturn
+	if ( enemy->GetPhase() == Enemy::Phase::kFinded ) return;// もう見つかってたらreturn
 
 
 	// ＊ﾌｨﾙﾀｰ１.. もしプレイヤー座標が、敵の詮索外なら早期returnする
@@ -611,35 +1190,42 @@ void Field::SearchPlayer(Enemy* enemy)
 }
 
 
-void Field::ToCollisionAllCharactor(Bullet& bullet)
+void Field::ToBulletCollisionAllCharactor(Bullet& bullet)
 {
 	// プレイヤー
-	if (IsCollision(player_->GetAABB(), bullet.GetAABB())) {
+	if (bullet.GetOwerType() != Bullet::OwnerType::kPlayer) {
 
-		player_->CollisionBullet();
-		bullet.CollisionCharactor();
+		if (IsCollision(player_->GetAABB(), bullet.GetAABB())) {
 
+			player_->CollisionBullet();
+			bullet.CollisionCharactor();
+
+		}
 	}
 
 	// 全敵
-	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+	if (bullet.GetOwerType() != Bullet::OwnerType::kEnemy) {
 
-		if (IsCollision(enemy->GetAABB(), bullet.GetAABB())) {
-			enemy->CollisionBullet();
+		for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+
+			if (enemy->IsDelete()) continue;
+			
+			if (IsCollision(enemy->GetAABB(), bullet.GetAABB())) {
+				enemy->CollisionBullet();
+				bullet.CollisionCharactor();
+			}
+		}
+	}
+
+	// 共通 - オブジェクトにあたると消える
+	for (const std::unique_ptr<FieldObject>& block : blocks_) {
+
+		if (IsCollision(block->GetAABB(), bullet.GetAABB())) {
+			block->CollisionBullet();
 			bullet.CollisionCharactor();
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
 //
 //std::unique_ptr<GameObject> FieldExample::ConvertHierarchyToGameObject(std::string hierarchyLayerName,Hierarchy<Model> hierarchy)
 //{

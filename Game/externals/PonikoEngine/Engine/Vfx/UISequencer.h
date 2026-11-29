@@ -8,7 +8,9 @@
 #include "Easing.h"
 
 //
-#include "UIData.h"
+#include "UIElement.h"
+
+
 #include "SequencerData.h"
 
 
@@ -52,8 +54,17 @@ public:
 
         // アドレス登録
         selectElement = &data;
+
+        // 選択インデックスをリセット
+        currentSelectTrackIndex = 0;
+        currentSelectItemIndex = -1;
+        currentSelectItemKeyIndex = -1;
     }
 
+    UIElement* GetUIElement() {
+        return selectElement;
+    }
+    void SetNullSelectElement() { selectElement = nullptr; }
 
     /// <summary>
     /// 現在のフレームからキーフレームで補間する
@@ -102,7 +113,12 @@ private:
 	int32_t startFrame = 0;
 	int32_t endFrame = 64;
 
-    
+
+    // 名前へんこうじ
+    void AnimationNamePopupWindow();
+    bool isShowNameWindow_ = false;
+
+
     UIElement* selectElement = nullptr;
 
 

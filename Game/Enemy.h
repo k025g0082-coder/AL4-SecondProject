@@ -6,6 +6,8 @@
 #include "Collision.h"
 
 
+#include "Sprite.h"
+
 #include "Player.h"
 
 #include <vector>
@@ -17,9 +19,12 @@ class Enemy : public FieldObject
 public:
 
     // FieldObjectの引数をリレーする
-    Enemy(Model* model, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
+    Enemy(Model* model, Model* gunModel, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
         : FieldObject(model, camera, data_, json)
     {
+        //
+        gunModel_ = gunModel;
+
         // タイプを設定
         type_ = static_cast<Type>(data_.objectID);
         subType_ = data_.subObjectID;
@@ -33,6 +38,25 @@ public:
     virtual void Initialize() = 0;
     virtual void Update() = 0;
     virtual void Draw() = 0;
+
+    /* 
+        敵フェーズ
+    */
+    enum class Phase {
+
+        kNone,
+
+        kFind,      // 索敵
+        kFinded,    // 発見後
+        kDeath      // 死
+
+    };
+
+    // 各フェーズ初期化
+    void ChangePhaseInitialize();
+
+    // フェーズ切り替え
+    void ChangePhaseRequest(Phase phase);
 
 
     // ***
@@ -50,7 +74,14 @@ public:
 
 
     // 移動、重力などメインとなる処理
-    void EnemyUpdate();
+    void BasePhaseUpdate();
+
+    /// <summary>
+    /// プレイヤーに向けて定期的に弾発射
+    /// </summary>
+    /// <param name="bulletDistance">連射の間隔</param>
+    /// <param name="ulletSpeed">珠速さ</param>
+    void BulletToPlayer(float bulletDistance ,float bulletSpeed = 0.4f);
 
 
     /*
@@ -64,29 +95,21 @@ public:
 
     virtual void ImGuiView() = 0;
 
-    /* 敵種類 */
-    enum class EnemyType {
 
-        kRedEnemy,
+    static void BaseImGuiView();
 
-        count
-    };
-
-    /* ギミック種類名を取得 */
-    static const char* GetEnemyTypeName(EnemyType type) {
-        return EnemyTypeName[(int)type];
-    }
 
     /*
         索敵(プレイヤー)用　範囲
     */
     static float kSearchPlayerRange;
 
+
     // 見つけた際の処理
     void FindPlayer();
 
 
-    const bool& IsFindPlayer() const { return isFindPlayer_; }
+    const Phase& GetPhase() const { return phase_; }
 
 
     // プレイヤーアドレスをセット
@@ -98,6 +121,21 @@ public:
         walls_ = walls;
     }
 
+  
+
+    /* 敵種類 */
+    enum class EnemyType {
+
+        kRedEnemy,
+
+        count
+    };
+    const EnemyType& GetType() const{ return enemyType_; }
+
+    /* 敵の種類名を取得 */
+    static const char* GetEnemyTypeName(EnemyType type) {
+        return EnemyTypeName[(int)type];
+    }
 
     // プレイヤーのアドレス
     static Player* player_;
@@ -105,22 +143,66 @@ public:
     // 壁リストのアドレス
     static std::vector<std::unique_ptr<FieldObject>>* walls_;
 
+    /*
+        アニメ
+    */
+    enum class AnimePhase {
+
+        kNone,       //
+        kDeath,      // 死
+        kStill,     // 棒立ち
+        kRun,       // 走る
+    };
+
+
+    // 敵共通のオフセット
+    static Vector3 kEnemyGunPositionOffset_;
+
+    // 体力バー位置のオフセット
+    static Vector2 kEnemyHpBarPositionOffset_;
+
+
 protected:
+
+    EnemyType enemyType_;
+
+    Phase phase_;
+    Phase phaseRequest_ = Phase::kFind;
+
+    AnimePhase animePhase_ = AnimePhase::kStill;
+
+    /*
+        全フェーズ共通タイマー
+    */
+    float phaseTimer_ = 0;
+
 
     // 発見時プレイヤーに近寄るか
     bool isFindApporoach_ = true;
 
     // 近寄る速度
-    float speed = 0.02f;
+    float speed = 0.04f;
 
     // 体力
     int hpMax;
     int hp;
 
 
-    // プレイヤーを見つけた
-    bool isFindPlayer_ = false;
+    // 銃モデル
+    Model* gunModel_ = nullptr;
+    WorldTransform gunWorld_;
+
+    // 体力バー
+    Sprite hpBarFront_;
+    Sprite hpBarBack_;
+
+
+    // 弾発射時の間隔タイマー
+    float bulletElapsedTimer = 0.0f;
+
 private:
+    void Bullet(float bulletSpeed);
+
 
     // 敵の種類名
     static const char* EnemyTypeName[(int)EnemyType::count];
@@ -177,8 +259,10 @@ public:
     //void onCollisionToPlayer(Player* player, CollisionResult result);
 
 
-    void ImGuiView() { FieldObject::ImGuiView(); };
+    void ImGuiView() { Enemy::ImGuiView(); };
 
 private:
+
+ 
 
 };

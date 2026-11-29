@@ -7,8 +7,12 @@ using namespace Microsoft::WRL;
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
-#include "Sprite.h"
+class Sprite;
 
+#include "Vector.h"
+#include "ScreenTransform.h"
+
+#include <memory>
 #include <string>
 #include <map>
 
@@ -69,13 +73,15 @@ struct TextDatas {
 	std::string text;     // 文字
 	std::string fontName; // 使用するフォント名
 	fontLayout textLayout;// レイアウト
-	Vector2 position_;    // 座標
 	TextAnchor anchor_;   // アンカー
 
 };
 
 class Text {
 public:
+
+	Text();   // 
+	~Text();  // 
 
 	// 使うフォント名
 	void Init();
@@ -128,16 +134,15 @@ public:
 	// ImGui
 	void ImGuiView();
 
-	Vector2 GetPosition() { return position_; }
-	void SetPosition(Vector2 p) { position_ = p; }
+	// あー
+	ScreenTransform& GetScreenTransform();
 
 	// JSON用
-	TextDatas GetTextDatas() {
+	TextDatas GetTextDatas() const{
 		TextDatas data = {
 			.text = previousText_,
 			.fontName = textLayout.fontName,
 			.textLayout = textLayout,
-			.position_ = position_,
 			.anchor_ = anchor_,
 		};
 		return data;
@@ -147,7 +152,6 @@ public:
 		textLayout = data.textLayout;
 		textLayout.fontName = data.textLayout.fontName;
 		anchor_ = data.anchor_;
-		position_ = data.position_;
 	}
 
 private:
@@ -160,7 +164,7 @@ private:
 	};
 	static std::map<std::string, FontData> fonts;  /* フォントたち */
 
-	unsigned char* image;
+	unsigned char* image = nullptr;
 
 	// 描画開始位置などを設定
 	void CursorSet();
@@ -174,7 +178,7 @@ private:
 	FontData* font = nullptr;
 
 	// 描画用
-	Sprite sprite;
+	std::unique_ptr<Sprite> sprite;
 
 	int width;
 	int height;
@@ -184,7 +188,6 @@ private:
 	fontLayout previewTextLayout_;
 
 	std::u32string u32text_;
-	Vector2 position_;
 	TextAnchor anchor_;
 
 	int curPosX = 0;

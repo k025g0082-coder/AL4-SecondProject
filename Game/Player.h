@@ -40,11 +40,44 @@ public:
     */
     void CollisionBullet() override;
 
-
-
     void ImGuiView() override;
 
+
+    // 銃モデルセット
+    void SetGunModel(Model* model) { gunModel_ = model; }
+
+    /*
+       フェーズ
+    */
+    enum class Phase {
+        kStill,     // 棒立ち
+        kRun,       // 走る
+        kAim,       // 構え
+    };
+
+    Phase phase_ = Phase::kStill;
+
+    /*
+        アニメ
+    */
+    enum class AnimePhase {
+        kRun,       // 走る
+        kAim,       // 構え
+        kStill,     // 棒立ち
+    };
+
+    AnimePhase animePhase_ = AnimePhase::kAim;
+
+
+    const float& GetWalkTimer() const { return walkTimer_; }
+
 private:
+
+    Model* gunModel_ = nullptr;
+    WorldTransform gunWorld_;
+
+    Vector3 gunPositionOffset_;
+
 
     // 重力加速度(下方向)
     static inline float kGravityAcceleration = 0.014f;
@@ -52,6 +85,18 @@ private:
     // ジャンプ初速(上方向)
     static inline float kJumpAcceleration = 0.3f;
 
+
+    void Bullet();
+
+    // 弾発射時のスピード
+    float kBulletSpeed = 1.0f;
+
+    // 連射時の
+    float bulletDistance = 1.0f; // 間隔
+    float bulletElapsedTimer = 0.0f;
+
+
+    void MoveVfxEmit();
 
     float emitDistance = 0.05f; // 間隔？
     float emitElapsedTimer = 0.0f;
@@ -61,6 +106,10 @@ private:
 
     /* 左スティック */
     Vector2 leftStickVelocity;
+
+    //
+    float walkTimer_ = 0.0f;
+
 
 
     // 動いた時の煙

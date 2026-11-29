@@ -2,6 +2,7 @@
 #include "BaseFactory.h"
 
 #include "Enemy.h"
+#include "Model.h"
 
 #include "FieldObject.h"
 #include "FieldGimmick.h"
@@ -17,6 +18,11 @@ class EnemyFactory : public BaseFactory < Enemy::EnemyType, Enemy, const GameObj
 public:
 	// 初期登録
 	static void Initialize();
+
+private:
+
+	static Model* enemyModelA_;
+	static Model* gunModel_;
 
 };
 
