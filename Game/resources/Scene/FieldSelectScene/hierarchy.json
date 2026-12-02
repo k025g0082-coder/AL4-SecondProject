@@ -31,12 +31,25 @@
                 "isView": true,
                 "name": "UI",
                 "type": 1
+            },
+            {
+                "isView": true,
+                "name": "BaseUI",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "SceneUI",
+                "type": 1
             }
         ],
         "ModelProperties": []
     },
     "PointLights": {
         "count": 0
+    },
+    "Property": {
+        "args": {}
     },
     "SpotLights": {
         "count": 0

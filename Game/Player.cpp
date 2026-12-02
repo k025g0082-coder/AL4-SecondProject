@@ -23,6 +23,18 @@ void Player::Initialize()
 {
 	model_->ChangeAnimeIndex((int)animePhase_);
 
+	// 体力
+	hpMax = 100;
+	hp = hpMax;
+
+	// hpバー
+	hpBarFront_.Initialize("resources/Textures/playerHpbar-front.png");
+	hpBarBack_.Initialize("resources/Textures/playerHpbar-back.png");
+
+	hpBarFront_.SetAnchor(Sprite::anchor::leftTop);
+	hpBarBack_.SetAnchor(Sprite::anchor::Center);
+
+
 	gunWorld_.Initialize();
 	gunWorld_.parent_ = &worldTransform;// 回転時も同期させたいので親設定
 	gunPositionOffset_ = { 0,0,0.35f };
@@ -31,9 +43,6 @@ void Player::Initialize()
 	// パーチクル用 - テキスチャ読込
 	Particle::GetInstance()->RegionParticleModel("plane", "resources/Engine/plane.obj");
 	Particle::GetInstance()->RegionParticleTexture("smoke", "resources/EffectTexture/smoke.png");
-
-
-
 
 	//  パーチクル用 -　データ読込
 	if (SceneComponentLoader::GetInstance()->Load("resources/Effect/ParticleProp.json")) {
@@ -62,10 +71,54 @@ void Player::Update()
 	// 共通
 	FieldObject::Update();
 
+	/*
+		死んでた場合すぐ帰る
+	*/
+	if (phase_ == Phase::kDeath)return;
+
+
+	// HPバー位置は、オフセット
+	Vector3 position = {
+		.x = kHpBarPositionOffset_.x,
+		.y = kHpBarPositionOffset_.y
+	};
+
+	//
+	float ratio = static_cast<float>(hp) / static_cast<float>(hpMax);
+
+	// 残り体力によってバー表示の割合を変える
+	float w =
+		static_cast<float>(hpBarFront_.GetImageWidth()) * ratio;
+
+	hpBarFront_.SetTextureRect(0, 0, w, static_cast<float>(hpBarFront_.GetImageHeight()));
+
+	/* 左上原点なぶん、真ん中に調整する */
+	hpBarFront_.GetScreenTransform().translation_ = {
+		position.x - (hpBarBack_.GetImageWidth() * 0.5f),
+		position.y - (hpBarBack_.GetImageHeight() * 0.5f),
+		0.0f
+	};
+	hpBarBack_.GetScreenTransform().translation_ = position;
+
+	hpBarFront_.UpdateScreenTransform();
+	hpBarBack_.UpdateScreenTransform();
+
+
+	//
 	gunWorld_.UpdateMatrix();
 	gunWorld_.translation_ = gunPositionOffset_;
 
-	//model_->Update();
+	// もしクリア時なら常にカメラ見る（めんどいからフェーズ分けん
+	if (isClear_) {
+
+		// かめらの方を向く
+		Vector3 direction = Scene::GetSceneCamera()->GetWorldPosition() - worldTransform.translation_;
+
+		//  方向ベクトル(X, Z)からY軸の回転角度（ラジアン）を求めて代入.
+		//   XZ軸なのは、Y軸を使っているからという超単純な理由
+		worldTransform.rotation_.y = std::atan2(direction.x, direction.z) + std::numbers::pi_v<float> / 2.0f;// 座標系に合わせる
+	}
+
 
 	/*
 		もしPause中なら重力更新だけして帰る
@@ -119,22 +172,22 @@ void Player::Update()
 	
 
 
-	/*
-		おしてる間だけ、銃構え - 左SHIFT
-	*/
-	if (Input::GetInstance()->PushKey(DIK_LSHIFT)) {
+	///*
+	//	おしてる間だけ、銃構え - 左SHIFT
+	//*/
+	//if (Input::GetInstance()->PushKey(DIK_LSHIFT)) {
 
-		// 銃出す＆正面固定
-		phase_ = Phase::kAim;
-	}
-	else {
-		phase_ = Phase::kStill;
-	}
+	//	// 銃出す＆正面固定
+	//	phase_ = Phase::kAim;
+	//}
+	//else {
+	//	phase_ = Phase::kStill;
+	//}
 
-	//
-	if (phase_ == Phase::kAim) {
-		
-	}
+	////
+	//if (phase_ == Phase::kAim) {
+	//	
+	//}
 	
 
 
@@ -215,9 +268,9 @@ void Player::Update()
 	else {
 
 		// 動いてない
-		if (animePhase_ != AnimePhase::kAim) {
-			animePhase_ = AnimePhase::kAim;
-			model_->ChangeAnimeIndex((int)AnimePhase::kAim);
+		if (animePhase_ != AnimePhase::kStill) {
+			animePhase_ = AnimePhase::kStill;
+			model_->ChangeAnimeIndex((int)AnimePhase::kStill);
 		}
 	}
 
@@ -296,6 +349,11 @@ void Player::Draw()
 		gunModel_->Draw(gunWorld_, *Scene::GetSceneCamera());
 	}
 
+	// HPバー
+	if (hp > 0) {
+		hpBarBack_.Draw();
+		hpBarFront_.Draw();
+	}
 }
 
 void Player::onCollisionToGimmick(FieldGimmick* gimmick,CollisionResult result)
@@ -332,12 +390,34 @@ void Player::onCollisionToItem(FieldItem* item, CollisionResult result)
 	}
 }
 
+void Player::ClearPhaseInitialize()
+{
+	// 
+	isClear_ = true;
+
+	// ループしない
+	model_->ChangeAnimeIndex((int)AnimePhase::kClear,false);
+
+	// 操作不能？はFieldObject::Pauseでやる
+}
+
 /*
 	弾と当たった
 */
 void Player::CollisionBullet()
 {
-	//
+	if (isMuteki_) return;
+	if (phase_ == Phase::kDeath) return;
+
+	hp--;
+
+	// もし０以下で死
+	if (hp <= 0) {
+
+		phase_ = Phase::kDeath;
+		model_->ChangeAnimeIndex((int)AnimePhase::kDeath,false);
+
+	}
 }
 
 void Player::ImGuiView()
@@ -349,10 +429,18 @@ void Player::ImGuiView()
 
 	static int anmIndex;
 
+	if (ImGui::Button("無敵")) {
+		isMuteki_ = !isMuteki_;
+	}
+	ImGui::SameLine();
+	ImGui::Text("無敵状態：%s", isMuteki_ ? "ON" : "OFF");
+
 	if (ImGui::DragInt("modelAnime", &anmIndex, 0)) {
 		model_->ChangeAnimeIndex(anmIndex);
 	}
+	ImGui::DragInt("hp", &hp, 1,0,hpMax);
 	ImGui::DragFloat3("GunModelPositionOffset", &gunPositionOffset_.x, 0.1f);
+	ImGui::DragFloat2("kHpBarPositionOffset", &kHpBarPositionOffset_.x, 1.0f);
 
 	if (ImGui::Button("Save")) {
 

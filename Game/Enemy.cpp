@@ -92,6 +92,9 @@ void Enemy::Initialize()
 
 void Enemy::Draw()
 {
+	if (!isRespowned_) return;
+
+
 	FieldObject::Draw();
 
 	// 発見時だけ銃を描画
@@ -155,6 +158,8 @@ void Enemy::CollisionBullet()
 
 void Enemy::BasePhaseUpdate()
 {
+	if (!isRespowned_) return;
+
 	//
 	FieldObject::Update();
 
@@ -364,6 +369,28 @@ bool Enemy::CheckRayHitAnyWall(const Ray& ray, float maxDist)
 void Enemy::ImGuiView()
 {
 	FieldObject::ImGuiView();
+
+#ifdef USE_IMGUI
+
+	int v = static_cast<int>(respownType_);
+
+	const char* typeName[] = {
+		"初期化時",
+		"プレイヤーが近づいたら"
+	};
+	if (ImGui::DragInt("リスポーンタイプ", &v, 0, static_cast<int>(RespownType::count) - 1)) {
+
+		respownType_ = static_cast<RespownType>(v);
+
+		// jsonに記録
+		if (json_) {
+			(*json_)["respownType"] = static_cast<int>(respownType_);
+		}
+
+	}
+	ImGui::Text("%s", typeName[static_cast<int>(respownType_)]);
+		
+#endif
 
 
 }

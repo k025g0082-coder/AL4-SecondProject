@@ -56,6 +56,14 @@ public:
 	void NotifyTrigger(std::string triggerTag);
 	
 	/// <summary>
+	/// コマンドイベント側で扱うカスタムイベントを登録する
+	/// </summary>
+	/// <param name="tagName">タグ名</param>
+	/// <param name="func">発火するイベント（ラムダ式関数）</param>
+	void SetSceneEventCommand(std::string tagName, std::function<void()> func);
+
+
+	/// <summary>
 	/// 指定されたトリガー名がイベント側から発行されているか
 	/// </summary>
 	/// <param name="triggerTag">トリガー名</param>

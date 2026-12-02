@@ -49,7 +49,6 @@ public:
     // スクリーンのトランスフォーム
     virtual ScreenTransform& GetScreenTransform() = 0;
 
-
     // エレメントの大きさ
     virtual Vector2 GetScale() = 0;
 
@@ -92,10 +91,15 @@ public:
 
     UIElementAnimationDatas animationDatas_; // アニメーションのデータ
 
-    // SRT
+    // SRT。
     Vector3 position_;
     Vector3 scale_;
     Vector3 rotation_;
+
+    // ロードした初期のSRT。リセット時はこちらのSRTに戻す
+    Vector3 firstPosition_;
+    Vector3 firstScale_;
+    Vector3 firstRotation_;
 
     /// <summary>
     /// 目的のエレメント名から、ルートから子を再帰的に検索してそのアドレスを返す

@@ -96,13 +96,15 @@ void CameraController::Update() {
 		
 		if (!target_) break;
 
+
 		targetPosition_ = target_->GetWorldTransform().translation_;
 
 		cameraPosition_.x = Follow(cameraPosition_.x, targetPosition_.x, interpolationRate_, Timer::GetDeltaTime());
 		cameraPosition_.y = Follow(cameraPosition_.y, targetPosition_.y, interpolationRate_, Timer::GetDeltaTime());
 		cameraPosition_.z = Follow(cameraPosition_.z, targetPosition_.z, interpolationRate_, Timer::GetDeltaTime());
 
-		camera_.SphericalCameraUpdate(cameraPosition_,9.0f);
+		camera_.SetCameraMode(Camera::Mode::kSpherical);
+		camera_.SetSphericalCamera(cameraPosition_, 9.0f);
 
 
 		move = 0.0f;
@@ -141,13 +143,17 @@ void CameraController::Update() {
 
 		break;
 
-	case CameraMode::kEvent:
-		//camera_.SetCamera(Event::GetCamera());
+	case CameraMode::kOtherCameraTransion:
+		// 
+
 		break;
 
 	}
 
-	
+	//
+	camera_.Update();
+
+
 	shake_.Update();
 
 	if (shake_.isShake_) {
@@ -155,9 +161,9 @@ void CameraController::Update() {
 	}
 
 	// 行列更新
-	if (mode_ != CameraMode::kEvent) {
+	//if (mode_ != CameraMode::kEvent) {
 		//camera_.UpdateMatrix();
-	}
+	//}
 
 
 #ifdef USE_IMGUI
@@ -222,15 +228,20 @@ void CameraController::Draw() {
 
 void CameraController::Reset() {
 
+	// モードはフォロー
 	mode_ = CameraMode::kFollow;
 
-	//　追従体調のワールド作成
-	const WorldTransform& targetWorldTransform = target_->GetWorldTransform();
-	
-	// 追従対象とオフセットからのカメラの座標計算
-	camera_.GetWorldTransform().translation_.x = targetWorldTransform.translation_.x + targetPositionOffset_.x;
-	camera_.GetWorldTransform().translation_.y = targetWorldTransform.translation_.y + targetPositionOffset_.y;
-	camera_.GetWorldTransform().translation_.z = targetWorldTransform.translation_.z + targetPositionOffset_.z;
+	//　球面座標がメインなのでそれへ
+	camera_.SetCameraMode(Camera::Mode::kSpherical);
+
+
+	////　追従体調のワールド作成
+	//const WorldTransform& targetWorldTransform = target_->GetWorldTransform();
+	//
+	//// 追従対象とオフセットからのカメラの座標計算
+	//camera_.GetWorldTransform().translation_.x = targetWorldTransform.translation_.x + targetPositionOffset_.x;
+	//camera_.GetWorldTransform().translation_.y = targetWorldTransform.translation_.y + targetPositionOffset_.y;
+	//camera_.GetWorldTransform().translation_.z = targetWorldTransform.translation_.z + targetPositionOffset_.z;
 }
 
 void CameraController::ShakeUpdate()

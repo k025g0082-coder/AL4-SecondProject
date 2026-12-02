@@ -1,0 +1,42 @@
+{
+    "Camera": {
+        "spherical-phi": -1.559999942779541,
+        "spherical-radius": 10.680000305175781,
+        "spherical-theta": 0.5600000023841858
+    },
+    "UI": {
+        "UIEnemyIconMargin": 72.0,
+        "UIEnemyIconOffsetPosition": [
+            180.0,
+            -12.0
+        ],
+        "UIEnemyViewBackOffsetPosition": [
+            18.0,
+            30.700000762939453
+        ],
+        "UIRemainingTimeText": {
+            "anchor": 0,
+            "fontName": "default",
+            "text": "0:00",
+            "textLayout": {
+                "isOutlineBlur": false,
+                "outlineColor": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "outlineSize": 0,
+                "textColor": [
+                    255.0,
+                    255.0,
+                    255.0
+                ],
+                "textSize": 9
+            }
+        },
+        "UIRemainingTimeTextPosition": [
+            702.5,
+            164.6999969482422
+        ]
+    }
+}

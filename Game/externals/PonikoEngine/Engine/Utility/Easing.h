@@ -1,4 +1,5 @@
 #pragma once
+#include "Vector.h"
 
 #include <cmath>
 #include <algorithm>
@@ -25,6 +26,12 @@ class Easing
 {
 public:
 
+    /// <summary>
+    /// タイプに合ったｔを返す
+    /// </summary>
+    /// <param name="time">現在 / 合計のｔ</param>
+    /// <param name="type">タイプ</param>
+    /// <returns></returns>
     static float Get(float time, EasingType type)
     {
         // 通常のイージングは0～1に制限

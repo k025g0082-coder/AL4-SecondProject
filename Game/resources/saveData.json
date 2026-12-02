@@ -1,0 +1,18 @@
+{
+    "saveData": {
+        "stageList": [
+            {
+                "clearTime": 0.0,
+                "evaluation": 0,
+                "jsonPath": "resources/Scene/Field/stage/stage1.json",
+                "stageName": "stage1"
+            },
+            {
+                "clearTime": 0.0,
+                "evaluation": 0,
+                "jsonPath": "resources/Scene/Field/stage/stage2.json",
+                "stageName": "stage2"
+            }
+        ]
+    }
+}

@@ -6,6 +6,8 @@
 #include <unordered_set>
 #include <unordered_map>
 
+#include <functional>
+
 
 struct EventCallFrame {
 	EventCommandAsset* event = nullptr;          // 現在実行中のイベント
@@ -23,13 +25,28 @@ public:
 
 	void Update();
 
-
+	/// <summary>
+	/// EventPanel内の イベント再生
+	/// </summary>
+	/// <param name="eventName">イベント名</param>
 	void PlayEvent(std::string eventName);
 
-	void RegisterEvent(EventCommandAsset e);
 
+	/// <summary>
+	/// コマンドイベント側に、通知を送る
+	/// </summary>
+	/// <param name="triggerName">トリガー名</param>
 	void NotifyTrigger(const std::string& triggerName);
 
+	/// <summary>
+	/// コマンドイベント側で扱うカスタムイベントを登録する
+	/// </summary>
+	/// <param name="tagName">タグ名</param>
+	/// <param name="func">発火するイベント（ラムダ式関数）</param>
+	void SetSceneEventCommand(std::string tagName, std::function<void()> func);
+
+
+	void RegisterEvent(EventCommandAsset e);
 
 	// イベントリストの参照
 	std::vector<EventCommandAsset>& GetEventList() { return eventList_; }
@@ -68,6 +85,10 @@ private:
 
 	// イベント側から飛ばす通知の一時補完用。　【重要】シーン側でIsTriggered() して受け取った瞬間にClearする
 	std::unordered_set<std::string> triggerSceneEvent_;
+
+
+	// カスタムシーンイベントのタグ名ー＞関数のマップ
+	std::unordered_map<std::string, std::function<void()>> sceneCustomEventMap_;
 
 
 	// イベントリスト

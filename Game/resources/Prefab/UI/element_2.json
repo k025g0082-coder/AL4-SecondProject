@@ -1,0 +1,107 @@
+[
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "pop",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 0,
+                                            "frame": 2,
+                                            "value": {
+                                                "x": 1.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 19,
+                                            "value": {
+                                                "x": 1.0,
+                                                "y": 1.0,
+                                                "z": 1.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "animationName": "exit",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 5,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 1.0,
+                                                "y": 1.0,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 6,
+                                            "frame": 20,
+                                            "value": {
+                                                "x": 1.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "pop"
+        },
+        "groupName": "Main",
+        "name": "element_2",
+        "originalName": "element_2",
+        "pathID": "resources/Textures/スタート.png",
+        "position": [
+            638.4910278320313,
+            369.05670166015625,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            0.0,
+            1.0
+        ],
+        "type": 0
+    }
+]

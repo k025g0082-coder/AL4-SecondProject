@@ -2,7 +2,8 @@
     "Model": {
         "ModelFolerNames": [
             "Main",
-            "Test"
+            "Test",
+            "Ground"
         ],
         "ModelResources": [
             {
@@ -21,9 +22,34 @@
                 "pathId": "resources/Models/cube/greenCube.obj"
             },
             {
-                "folderName": "Test",
+                "folderName": "Ground",
                 "isView": true,
                 "pathId": "resources/Models/kenney_platformer-kit/barrel.obj"
+            },
+            {
+                "folderName": "Ground",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/block-grass-overhang-large-tall.obj"
+            },
+            {
+                "folderName": "Main",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/block-grass-large.obj"
+            },
+            {
+                "folderName": "Ground",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/flowers-tall.obj"
+            },
+            {
+                "folderName": "Ground",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/tree-pine.obj"
+            },
+            {
+                "folderName": "Ground",
+                "isView": true,
+                "pathId": "resources/Models/kenney_platformer-kit/tree-pine-small.obj"
             }
         ]
     },
@@ -79,6 +105,62 @@
             {
                 "folderName": "UI",
                 "pathId": "resources/Textures/buttonIcons/keyboard_e.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/window2.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/buttonIcons/xbox_stick_r.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/Empty.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/stageClear.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/gameOver.png"
+            },
+            {
+                "folderName": "UI",
+                "pathId": "resources/Textures/スタート.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/button_square_header_small_rectangle_screws.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/button_rectangle_depth_line.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/input_outline_square.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/button_square_header_small_rectangle_screws_400x275.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/Base Frame (枠)_360x260.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/star.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/button_rectangle_depth_gloss.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/xbox_button_color_b.png"
             }
         ]
     },
@@ -103,6 +185,26 @@
                 "folderName": "Main",
                 "name": "startPopWIndow",
                 "pathId": "resources/Prefab/UI/startPopWIndow.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "MiniWindow",
+                "pathId": "resources/Prefab/UI/MiniWindow.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "element_2",
+                "pathId": "resources/Prefab/UI/element_2.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "startPopWindow",
+                "pathId": "resources/Prefab/UI/startPopWindow.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "stageWindow",
+                "pathId": "resources/Prefab/UI/stageWindow.json"
             }
         ]
     }

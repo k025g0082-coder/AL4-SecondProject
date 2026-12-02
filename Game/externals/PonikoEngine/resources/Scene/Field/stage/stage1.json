@@ -206,6 +206,9 @@
     "PointLights": {
         "count": 0
     },
+    "Property": {
+        "args": {}
+    },
     "SpotLights": {
         "count": 0
     }

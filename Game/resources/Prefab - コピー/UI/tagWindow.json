@@ -1,0 +1,191 @@
+[
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "pop",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 2,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 1562.2783203125,
+                                                "y": 205.64564514160156,
+                                                "z": 0.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 20,
+                                            "value": {
+                                                "x": 900.4810180664063,
+                                                "y": 211.41140747070313,
+                                                "z": 0.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 26,
+                                            "value": {
+                                                "x": 900.4810180664063,
+                                                "y": 211.41140747070313,
+                                                "z": 0.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {},
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "animationName": "close",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 2,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 900.4810180664063,
+                                                "y": 211.41140747070313,
+                                                "z": 0.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 20,
+                                            "value": {
+                                                "x": 1600.0,
+                                                "y": 211.41140747070313,
+                                                "z": 0.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 26,
+                                            "value": {
+                                                "x": 1600.0,
+                                                "y": 211.41140747070313,
+                                                "z": 0.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {},
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "close"
+        },
+        "groupName": "Main",
+        "name": "tagWindow",
+        "originalName": "tagWindow",
+        "pathID": "resources/Engine/uvChecker.png",
+        "position": [
+            1600.0,
+            211.41140747070313,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            0.5,
+            1.0
+        ],
+        "type": 0
+    },
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "NewAnime",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {},
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "NewAnime"
+        },
+        "groupName": "Main",
+        "name": "text",
+        "originalName": "text",
+        "parent": "tagWindow",
+        "pathID": "",
+        "position": [
+            -0.0005352497100830078,
+            5.765566349029541,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            2.0999999046325684,
+            1.0
+        ],
+        "text": {
+            "anchor": 1,
+            "fontName": "default",
+            "text": "Text",
+            "textLayout": {
+                "isOutlineBlur": false,
+                "outlineColor": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "outlineSize": 0,
+                "textColor": [
+                    255.0,
+                    255.0,
+                    255.0
+                ],
+                "textSize": 10
+            }
+        },
+        "type": 1
+    }
+]

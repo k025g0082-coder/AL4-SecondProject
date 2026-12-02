@@ -40,6 +40,10 @@ REGISTER_SCENE(Field);
 
 void Field::Init()
 {
+	// 引数取り出し
+	Editor::GetSceneArgs("time", remainingSecondTimeMax_);
+	isTutorialMode_ = Editor::GetSceneArgs("isTutorial") == "true" ? true : false;
+
 
 	// フィールド - データ読込
 	if (SceneComponentLoader::GetInstance()->Load("resources/Scene/Field/field.json")) {
@@ -115,6 +119,7 @@ void Field::Init()
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("enemy");
 
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("block");
+	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("fieldObject");
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("gimmick");
 	Editor::GetInstance()->GetHierarchyPanel().SetUseGameObjectLayer("item");
 
@@ -124,6 +129,18 @@ void Field::Init()
 	// 敵クラスに壁（障害物）のリストを登録
 	Enemy::SetWalls(&blocks_);
 
+
+	/*
+		全敵のリスポーン - カスタムイベント登録
+	*/
+	EventPanel::GetInstance()->SetSceneEventCommand("enemyRespown",
+		[this]() {
+
+			for (auto& each : enemys_) {
+				each->Respown();
+			};
+		}
+	);
 
 	/*
 		画面上のUIの準備
@@ -157,10 +174,18 @@ void Field::Init()
 		指定のキャンバス内にUIElementを生成
 	*/
 	if (!startUIElement_)
-		startUIElement_ = UIManager::AddUIElement("UI", "startPopWIndow");
+		startUIElement_ = UIManager::AddUIElement("UI", "startPopWindow");
 
-	if (!clearUIElement_)
-		clearUIElement_ = UIManager::AddUIElement("UI", "tagWindow");
+	// 生成済みのUIElementのアドレスを取得
+	if (!resultReturnUIElement_)
+		resultReturnUIElement_ = UIManager::GetInstance()->FindUIElement("BaseUI", "ClearWindow");
+
+	// 生成済みのUIElementのアドレスを取得
+	if (!clearLogoUIElement_)
+		clearLogoUIElement_ = UIManager::GetInstance()->FindUIElement("PopUI", "ClearLogo");
+
+	if (!gameOverLogoUIElement_)
+		gameOverLogoUIElement_ = UIManager::GetInstance()->FindUIElement("PopUI", "GameOverLogo");
 
 }
 
@@ -207,10 +232,23 @@ void Field::Update(Input * input)
 	
 	*/
 
-	// UI更新
-	remainingSecondTime_ -= Timer::GetDeltaTime();
+	// 時間経過
+	if (phase_ == Phase::kGame) {
+		remainingSecondTime_ -= Timer::GetDeltaTime();
+	}
+	
 	if (remainingSecondTime_ <= 0.0f) { remainingSecondTime_ = 0.0f; }
 
+
+	// 時間切れでゲームオーバー
+	if (!player_->IsMuteki() && remainingSecondTime_ == 0.0f) {
+		ChangePhaseRequest(Phase::kGameover);
+	}
+
+
+	/*
+		UI更新
+	*/
 	UIEnemyViewBack_.GetScreenTransform().translation_ = { UIEnemyViewBackOffsetPosition_.x,UIEnemyViewBackOffsetPosition_.y };
 	UIEnemyViewBack_.UpdateScreenTransform();
 
@@ -236,6 +274,11 @@ void Field::Update(Input * input)
 			プレイヤー更新
 		*/
 		player_->Update();
+
+		// プレイヤー死亡
+		if (player_->IsDeath() && phase_ == Phase::kGame) {
+			ChangePhaseRequest(Phase::kGameover);
+		}
 	}
 
 
@@ -362,6 +405,24 @@ void Field::Update(Input * input)
 	if (player_)
 		player_->ImGuiView();
 
+	ImGui::Separator();
+
+
+	if (ImGui::Button("クリア")) {
+
+		phaseRequest_ = Phase::kClear;
+
+	};
+	if (ImGui::Button("ゲームオーバー")) {
+
+		phaseRequest_ = Phase::kGameover;
+
+	};
+
+	ImGui::DragFloat3("clearTargetCameraPos", &clearTargetCameraPosition_.x, 0.1f);
+	ImGui::DragFloat3("clearTargetCameraRot", &clearTargetCameraRotation_.x, 0.1f);
+
+
 	/*
 		一時停止
 	*/
@@ -449,8 +510,10 @@ void Field::Update(Input * input)
 
 void Field::Reset()
 {
-	// どうせかえるだろうけど
+	//
 	remainingSecondTime_ = remainingSecondTimeMax_;
+
+	CameraController::GetInstance()->Reset();
 
 	tutorialPhaseIndex_ = 0;
 	UIEnemyIcons_.clear();
@@ -472,8 +535,15 @@ void Field::Reset()
 	if (startUIElement_)
 		startUIElement_->Reset();
 
-	if (clearUIElement_)
-		clearUIElement_->Reset();
+	if (resultReturnUIElement_)
+		resultReturnUIElement_->Reset();
+
+	if (clearLogoUIElement_)
+		clearLogoUIElement_->Reset();
+
+	if (gameOverLogoUIElement_)
+		gameOverLogoUIElement_->Reset();
+
 
 	phaseRequest_ = Phase::kStart;// 最初はStartフェーズから
 
@@ -497,7 +567,7 @@ void Field::TutorialUpdate()
 {
 
 	// ウインドウの閉じるボタンのトリガー発行
-	if (Input::GetInstance()->PushKey(DIK_SPACE) ||
+	if (Input::GetInstance()->PushKey(DIK_LSHIFT) ||// 左SHIFT
 		Input::GetInstance()->PushButton(XINPUT_GAMEPAD_A)) {// ゲームパッドはA
 
 		EventPanel::GetInstance()->NotifyTrigger("button");
@@ -536,6 +606,19 @@ void Field::TutorialUpdate()
 		case TutorialPhase::kWalk:
 
 			if (player_->GetWalkTimer() > 1.5f) {
+				EventPanel::GetInstance()->NotifyTrigger("next");
+			}
+
+			break;
+
+		/*
+			ジャンプしたら次へ
+		*/
+		case TutorialPhase::kJump:
+
+			if (Input::GetInstance()->TriggerKey(DIK_SPACE) ||
+				Input::GetInstance()->PushButton(XINPUT_GAMEPAD_B)// ゲームパッドはB
+				) {
 				EventPanel::GetInstance()->NotifyTrigger("next");
 			}
 
@@ -589,23 +672,26 @@ void Field::ChangePhaseInitialize()
 		// 解除
 		SetPause(false);
 
+		// もしチュートリアルモードならここでイベント発火
+		EventPanel::GetInstance()->PlayEvent("チュートリアル");
+
 		break;
 	case Phase::kClear:
 
 		// 一時停止
 		SetPause(true);
 
-		// 中の子要素（テキスト）を取得して文字を動的に書き換える
-		if (auto* elem = startUIElement_->FindChild("text")) {
-			elem->SetText("Clear!!");
-		}
-
-		// 
-		startUIElement_->PlayAnimation("open");
+		//
+		clearLogoUIElement_->PlayAnimation("pop");
 
 		break;
 	case Phase::kGameover:
 
+		// 一時停止
+		SetPause(true);
+
+		//
+		gameOverLogoUIElement_->PlayAnimation("pop");
 
 
 		break;
@@ -660,11 +746,11 @@ void Field::PhaseStartUpdate()
 
 
 			// 中の子要素（テキスト）を取得して文字を動的に書き換える
-			if (auto* elem = startUIElement_->FindChild("text")) {
-				elem->SetText("Start");
-			}
+			//if (auto* elem = startUIElement_->FindChild("text")) {
+			//	elem->SetText("Start");
+			//}
 			// 表示
-			startUIElement_->PlayAnimation("open");
+			startUIElement_->PlayAnimation("pop");
 
 		}
 
@@ -681,7 +767,7 @@ void Field::PhaseStartUpdate()
 	case  StartPhase::kStart:
 
 		// UI閉じる開始
-		startUIElement_->PlayAnimation("close");
+		startUIElement_->PlayAnimation("exit");
 
 		// ゲームへ
 		ChangePhaseRequest(Phase::kGame);
@@ -726,15 +812,29 @@ void Field::PhaseClearUpdate()
 			phaseTimer_ = 0.0f;//
 
 			//
-			startUIElement_->PlayAnimation("close");
+			clearLogoUIElement_->PlayAnimation("move");
+
+			//	プレイヤーClearPhaseの初期化
+			player_->ClearPhaseInitialize();
+
+			//
+			FieldObject::SetPause(true);
+			bullets_.clear();// 弾全削除
 
 
-			// 中の子要素（テキスト）を取得して文字を動的に書き換える
-			if (auto* elem = clearUIElement_->FindChild("text")) {
-				elem->SetText("Spaceでタイトル戻る");
-			}
-			clearUIElement_->PlayAnimation("pop");
+			/*
+				カメラを目標地点にイージング開始。座標はプレイヤー基準
+			*/
+			Vector3& playerPos = player_->GetWorldTransform().translation_;
 
+			CameraController::GetInstance()->SetOtherTransionCamera(
+				clearTargetCameraPosition_ + playerPos,
+				clearTargetCameraRotation_,
+				2.0f,
+				EasingType::InOutSine
+			);
+
+			resultReturnUIElement_->PlayAnimation("pop");
 
 		}
 
@@ -765,7 +865,67 @@ void Field::PhaseClearUpdate()
 */
 void Field::PhaseGameoverUpdate()
 {
-	// ゲームおーば
+
+	//
+	enum class GameOverPhase {
+		kUIPop,		// game overテロップ
+		kUISelect   // リトライか選ぶ
+	};
+
+	const float kBreakTime = 1.0f;
+
+	// 
+	switch ((GameOverPhase)phaseSectionStep_) {
+
+	case  GameOverPhase::kUIPop:
+
+		// 一定時間
+		if (phaseTimer_ >= kBreakTime) {
+			phaseSectionStep_ = (int)GameOverPhase::kUISelect;
+			phaseTimer_ = 0.0f;//
+
+			//
+			gameOverLogoUIElement_->PlayAnimation("move");
+
+			//
+			FieldObject::SetPause(true);
+			bullets_.clear();// 弾全削除
+
+
+			/*
+				カメラを目標地点にイージング開始。座標はプレイヤー基準
+			*/
+			Vector3& playerPos = player_->GetWorldTransform().translation_;
+
+			CameraController::GetInstance()->SetOtherTransionCamera(
+				clearTargetCameraPosition_ + playerPos,
+				clearTargetCameraRotation_,
+				2.0f,
+				EasingType::InOutSine
+			);
+
+			resultReturnUIElement_->PlayAnimation("pop");
+
+		}
+
+		break;
+	case  GameOverPhase::kUISelect:
+
+
+		if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
+
+			// フェード開始
+			//Game::GetFade().Start(Fade::Status::FadeOut, 1.0f);
+
+			// ステージ選択へ
+			Scene::RequestChange("FieldSelectScene");
+
+
+		}
+
+		break;
+	}
+
 }
 
 
@@ -1052,6 +1212,14 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 			std::move(
 				EnemyFactory::Create(
 					static_cast<Enemy::EnemyType>(data_.subObjectID), data_, &hierarchy.json_)));
+
+		// もし生成時にリスポーンであれば - チュートリアルの場合は最初にリスポーンしない.
+		if (enemys_.back()->GetRespownType() == Enemy::RespownType::kInitialize) {
+
+			if (!isTutorialMode_)
+				enemys_.back()->Respown();
+
+		}
 
 		// ヒエラルキ側にも登録
 		hierarchy.gameObject_ = enemys_.back().get();

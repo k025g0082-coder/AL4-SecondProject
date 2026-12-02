@@ -23,6 +23,11 @@ public:
 	void Draw();
 
 private:
+	Vector3 targetPos;
+	Vector3 targetRot;
+
+	float argsNum;
+
 	PointLightParam* p_ = nullptr;;
 	SpotLightParam* s_ = nullptr;
 	DirectionalLightParam* d_ = nullptr;

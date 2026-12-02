@@ -31,6 +31,13 @@ public:
 
         // JSONのアドレスを取得
         json_ = json;
+
+
+        // リスポーンタイプ取得
+		if (json_ && (*json_).contains("respownType"))
+		    respownType_ = static_cast<RespownType>((*json_)["respownType"].get<int>());
+
+
     }
 
     virtual ~Enemy() = default;
@@ -48,7 +55,7 @@ public:
 
         kFind,      // 索敵
         kFinded,    // 発見後
-        kDeath      // 死
+        kDeath,      // 死
 
     };
 
@@ -161,15 +168,35 @@ public:
     // 体力バー位置のオフセット
     static Vector2 kEnemyHpBarPositionOffset_;
 
+    /*
+        リスポーンタイプ
+    */
+    enum class RespownType {
+
+        kInitialize,  // 初期化時にリスポーン
+        kComeNear,    // プレイヤーに一定近づいたらリスポーン
+
+        count
+    };
+
+    // リスポーン（描画・重力など開始）
+    void Respown() {
+		isRespowned_ = true;
+    }
+
+    const RespownType& GetRespownType() const { return respownType_; }
 
 protected:
 
-    EnemyType enemyType_;
+    EnemyType   enemyType_;
+    RespownType respownType_ = RespownType::kInitialize;
 
     Phase phase_;
     Phase phaseRequest_ = Phase::kFind;
 
     AnimePhase animePhase_ = AnimePhase::kStill;
+
+    bool isRespowned_ = false;
 
     /*
         全フェーズ共通タイマー

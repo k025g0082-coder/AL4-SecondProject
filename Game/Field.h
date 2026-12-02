@@ -100,6 +100,9 @@ private:
     Phase phase_;
     Phase phaseRequest_ = Phase::kStart;// 最初はStartフェーズから
 
+    bool isTutorialMode_ = false;
+
+
     void Reset();
 
     // 一時停止
@@ -109,6 +112,7 @@ private:
     // チュートリアルの各フェーズ
     enum class TutorialPhase {
         kWalk,
+        kJump,
         kCameraMove,
         kAttack,
     };
@@ -131,6 +135,12 @@ private:
     void PhaseClearUpdate();
     void PhaseGameoverUpdate();
 
+
+    // クリア時のカメラの画角. プレイヤーを０，０としてみた時の座標
+    Vector3 clearTargetCameraPosition_ = Vector3{ 0.4f,1.119f,-5.515f };
+    Vector3 clearTargetCameraRotation_ = Vector3{ 0.196f,0.211f,0.000f };
+
+
     /* 
         全フェーズ共通タイマー
     */
@@ -146,7 +156,10 @@ private:
     //
     UIElement* startUIElement_ = nullptr;
 
-    UIElement* clearUIElement_ = nullptr;
+    UIElement* resultReturnUIElement_ = nullptr;
+
+    UIElement* clearLogoUIElement_ = nullptr;
+    UIElement* gameOverLogoUIElement_ = nullptr;
 
 
 

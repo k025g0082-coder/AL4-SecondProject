@@ -3,5 +3,9 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="../../PonikoEngine/project/PonikoEngine.vcxproj" Id="aed56af8-0df8-4ff9-80dd-fb130c2a0cf7">
+    <BuildType Solution="Release|*" Project="ReleaseLib" />
+    <Platform Project="x64" />
+  </Project>
   <Project Path="Game/Game.vcxproj" Id="b08e93c4-db14-4f51-94be-37fee7b959da" />
 </Solution>

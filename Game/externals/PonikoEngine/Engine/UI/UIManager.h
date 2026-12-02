@@ -53,6 +53,14 @@ public:
 	static UIManager* GetInstance();
 
 	/// <summary>
+	/// 既にシーンに配置済みのUIElementのアドレスを取得
+	/// </summary>
+	/// <param name="canvasLayerName">レイヤー名</param>
+	/// <param name="elementName">エレメント名</param>
+	/// <returns>アドレス。ない時はNullptr</returns>
+	UIElement* FindUIElement(const std::string& canvasLayerName, const std::string& elementName);
+
+	/// <summary>
 	/// UIElementをつくる(タイプ指定版)
 	/// </summary>
 	/// <param name="UIType">タイプ。テキスチャとかテキストとか</param>
@@ -66,7 +74,7 @@ public:
 	/// <param name="canvasLayerName">生成するLayerName</param>
 	/// <param name="prefabJsonPath">prefab名</param>
 	/// <returns>UIElementのアドレス</returns>
-	static UIElement* AddUIElement(std::string canvasLayerName,std::string prefabName = "");
+	static UIElement* AddUIElement(std::string canvasLayerName,std::string prefabName, bool isSceneCreate = true);
 
 
 	// 初期化

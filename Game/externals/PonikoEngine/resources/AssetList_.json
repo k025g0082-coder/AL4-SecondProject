@@ -39,6 +39,14 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Engine/uvChecker.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/combo.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/comboFont.png"
             }
         ]
     },

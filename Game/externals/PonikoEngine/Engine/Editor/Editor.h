@@ -33,8 +33,12 @@
 #include <string>
 #include <vector>
 
+#include <map>
 #include <memory>
 #include <unordered_map>
+
+#include <charconv>
+#include <type_traits>
 
 /*
 	シーンのデータとそれに基づくヒエラルキーのデータ
@@ -100,6 +104,35 @@ public:
 
 	/* ラッパパパァｯｯ!!!　 */
 
+	/// <summary>
+	/// 読み込んだシーン内の引数の文字列を受け取る
+	/// </summary>
+	/// <param name="keyName">キー名</param>
+	static std::string GetSceneArgs(std::string keyName) {
+		return GetCurrentSceneData()->hierarchyPanel_->GetSceneArgsToTag(keyName);
+	}
+
+	/// <summary>
+	/// 読み込んだシーン内の引数を受け取る(int,double,floatなど柔軟な型も対応)
+	/// </summary>
+	/// <param name="keyName">キー名</param>
+	/// <param name="T">格納する変数</param>
+	template <typename T>
+	static bool GetSceneArgs(const std::string& keyName, T& outValue) {
+
+		// 算術型（整数・浮動小数点）以外が渡されたらコンパイル時に弾く
+		static_assert(std::is_arithmetic_v<T>, "T must be an arithmetic type.");
+
+		std::string str = GetSceneArgs(keyName);
+		if (str.empty()) {
+			return false;
+		}
+
+		auto [ptr, ec] = std::from_chars(str.data(), str.data() + str.size(), outValue);
+
+		// エラーがなく、かつ文字列の最後まで正しく変換できたかを返す
+		return ec == std::errc{} && ptr == str.data() + str.size();
+	}
 
 	/// <summary>
 	/// 連携を宣言したレイヤー名一覧のリストを取得
@@ -117,6 +150,10 @@ public:
 	static std::vector<HierarchyNode*>& GetHierarchyModelLayer(std::string layerName) {
 		return GetCurrentSceneData()->hierarchyPanel_->GetHierarchyModelLayer(layerName);
 	}
+
+	
+
+
 
 	// マウスがメインビューないに触れているか
 	bool IsMainViewInside() {
@@ -230,8 +267,9 @@ private:
 	void FreeMoveCamera();
 
 
-	static EditorGrid grid;
-	
+	// ヒエラルキーパネルからもらう情報
+	EditorGrid* sceneGrid = nullptr;
+	std::map<std::string, std::string>* sceneArgs = nullptr;
 
 	/*
 		メインとなる各操作
@@ -302,6 +340,9 @@ private:
 
 	Vector3 ExtractScale(const Matrix4x4& m);
 	Vector3 ExtractRotation(const Matrix4x4& m, const Vector3& scale);
+
+	//　プロパティー欄の奴
+	void DrawKeyValueMapRow(const char* label, std::map<std::string, std::string>& targetMap);
 
 
 	// カワイイスイッチ

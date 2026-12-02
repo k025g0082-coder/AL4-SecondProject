@@ -18,7 +18,7 @@
             0.0,
             0.0
         ],
-        "vertical": 10
+        "vertical": 25
     },
     "Hierarchy": {
         "Layers": [
@@ -26,12 +26,27 @@
                 "isView": true,
                 "name": "main",
                 "type": 0
+            },
+            {
+                "isView": true,
+                "name": "test",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "a",
+                "type": 1
             }
         ],
         "ModelProperties": []
     },
     "PointLights": {
         "count": 0
+    },
+    "Property": {
+        "args": {
+            "key": "10"
+        }
     },
     "SpotLights": {
         "count": 0

@@ -24,6 +24,8 @@ enum class EventCommandType {
 
 	kDumpTrigger,		    // トリガー発行
 
+	kSceneCustomEvent,	    // シーンカスタムイベント
+
 	Count
 };
 
@@ -47,6 +49,8 @@ struct EventCommand {
 
 	std::string elementChangeTexts_;		  // 指定されたテキストの変更後のテキストｓ
 	std::string elementChangeTexturePathId_;  // 指定されたテキスチャの変更後のPathID
+
+	std::string sceneCustomEventTagName_;  // 指定されたシーンカスタムイベントのタグ名
 
 	std::string playSoundName_;  // 再生される音声名
 

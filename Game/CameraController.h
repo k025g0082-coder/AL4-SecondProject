@@ -56,9 +56,27 @@ public:
 	enum class CameraMode {
 
 		kFollow, // 追従
-		kEvent, // イベント用
+		kOtherCameraTransion, // トランジョン用
 
 	};
+
+	/// <summary>
+	/// 他カメラ補間開始。補間終了後はそのまま何もしないモードになる（ラッパー関数）
+	/// </summary>
+	void SetOtherTransionCamera(const Vector3& targetPos, const Vector3& targetRot, float duration, EasingType type) {
+
+		// 補完用モードに（といっても何もしないモード）
+		mode_ = CameraMode::kOtherCameraTransion;
+
+		//
+		camera_.SetOtherTransionCamera(targetPos, targetRot, duration, type);
+
+	}
+
+	// 他カメラ補間が完了したか。
+	const bool& IsOtherCameraTransitioning() const {
+		return camera_.IsOtherCameraTransitioning();
+	}
 
 	void SetMode(CameraMode mode) {mode_ = mode;}
 	CameraMode GetMode() const { return mode_; }

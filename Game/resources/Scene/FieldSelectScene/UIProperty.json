@@ -7,115 +7,6 @@
                         "animationData": {
                             "animations": [
                                 {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "window",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            590.1253662109375,
-                            336.88702392578125,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "text",
-                        "parent": "window",
-                        "pathID": "",
-                        "position": [
-                            -0.0006849765777587891,
-                            -4.965470790863037,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "text": {
-                            "anchor": 1,
-                            "fontName": "default",
-                            "text": "stage1",
-                            "textLayout": {
-                                "isOutlineBlur": false,
-                                "outlineColor": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "outlineSize": 8,
-                                "textColor": [
-                                    255.0,
-                                    255.0,
-                                    255.0
-                                ],
-                                "textSize": 10
-                            }
-                        },
-                        "type": 1
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
                                     "animationName": "open",
                                     "durationFrames": 60.0,
                                     "tracks": [
@@ -264,6 +155,7 @@
                         },
                         "groupName": "Main",
                         "name": "window_1",
+                        "originalName": "",
                         "pathID": "resources/Engine/uvChecker.png",
                         "position": [
                             586.5599975585938,
@@ -308,6 +200,7 @@
                         },
                         "groupName": "Main",
                         "name": "text_1",
+                        "originalName": "",
                         "parent": "window_1",
                         "pathID": "",
                         "position": [
@@ -349,6 +242,130 @@
                     }
                 ],
                 "name": "UI"
+            },
+            {
+                "elements": [
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "element_1",
+                        "originalName": "element_1",
+                        "pathID": "resources/Textures/button_rectangle_depth_line.png",
+                        "position": [
+                            222.32180786132813,
+                            94.07559204101563,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "element_2",
+                        "originalName": "element_2",
+                        "parent": "element_1",
+                        "pathID": "",
+                        "position": [
+                            -2.264240026473999,
+                            -2.264052152633667,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "text": {
+                            "anchor": 1,
+                            "fontName": "default",
+                            "text": "ステージ選択",
+                            "textLayout": {
+                                "isOutlineBlur": false,
+                                "outlineColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "outlineSize": 0,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "textSize": 10
+                            }
+                        },
+                        "type": 1
+                    }
+                ],
+                "name": "BaseUI"
+            },
+            {
+                "elements": [],
+                "name": "a"
+            },
+            {
+                "elements": [],
+                "name": "SceneUI"
             }
         ]
     }

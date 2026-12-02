@@ -8,6 +8,7 @@
 
 #include "Collision.h"
 
+#include "Sprite.h"
 #include "Particle.h"
 
 #include <vector>
@@ -35,6 +36,10 @@ public:
     void onCollisionToItem(FieldItem* gimmick, CollisionResult result) override;
 
 
+    // クリアの際の初期化
+    void ClearPhaseInitialize();
+    bool isClear_ = false;
+
     /*
       弾と当たった時の挙動
     */
@@ -53,6 +58,7 @@ public:
         kStill,     // 棒立ち
         kRun,       // 走る
         kAim,       // 構え
+        kDeath      // 死
     };
 
     Phase phase_ = Phase::kStill;
@@ -62,16 +68,51 @@ public:
     */
     enum class AnimePhase {
         kRun,       // 走る
-        kAim,       // 構え
+        kDeath,     // 死
         kStill,     // 棒立ち
+        kClear,     // クリア
     };
 
-    AnimePhase animePhase_ = AnimePhase::kAim;
+    AnimePhase animePhase_ = AnimePhase::kStill;
 
 
     const float& GetWalkTimer() const { return walkTimer_; }
 
+
+	// 死亡（デバッグ用）
+    void Dead() {
+        if (phase_ != Phase::kDeath) {
+            phase_ = Phase::kDeath;
+            model_->ChangeAnimeIndex((int)AnimePhase::kDeath, false);
+        }
+    }
+
+    // 死んでるか
+    const bool& IsDeath() const {
+        return phase_ == Phase::kDeath;
+    }
+
+    bool& IsMuteki() { return isMuteki_; }
+
 private:
+
+    // 体力バー
+    Sprite hpBarFront_;
+    Sprite hpBarBack_;
+
+    // 体力
+    int hpMax;
+    int hp;
+    Vector2 kHpBarPositionOffset_ = { 654.0f,602.0f };
+
+    /*
+    bool isDeath_ = false;
+    float deathTimer_ = 0.0f;
+    */
+
+    // ★むてき★
+    bool isMuteki_ = false;
+
 
     Model* gunModel_ = nullptr;
     WorldTransform gunWorld_;
@@ -92,7 +133,7 @@ private:
     float kBulletSpeed = 1.0f;
 
     // 連射時の
-    float bulletDistance = 1.0f; // 間隔
+    float bulletDistance = 2.0f; // 間隔
     float bulletElapsedTimer = 0.0f;
 
 

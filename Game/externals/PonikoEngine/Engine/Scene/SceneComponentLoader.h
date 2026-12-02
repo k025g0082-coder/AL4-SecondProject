@@ -183,7 +183,39 @@ public:
 			}
 		};
 	}
+	
+	/*
+		std::vectorバージョン
+	*/
+	template<typename T>
+	void Property(const std::string& name, std::vector < T >& value) {
 
+		JsonDatas_[currentJsonPath_].properties_[currentGroup_][name] = {
+
+			// save
+			[&value, name](json& group) {
+
+				// 空でも必ず配列として保存
+				group[name] = json::array();
+
+				for (const auto& prop : value) {
+					group[name].push_back(prop);
+				}
+			},
+
+			// load
+			[&value, name](const json& group) {
+				value.clear();
+				if (group.contains(name)) {
+
+					for (const auto& prop : group.at(name)) {
+						value.push_back(prop);
+					}
+				}
+
+			}
+		};
+	}
 	// 特殊な型なので、これらはそれぞれオーバーライド
 	void Property(const std::string& name, Vector2& value);
 	void Property(const std::string& name, Vector3& value);

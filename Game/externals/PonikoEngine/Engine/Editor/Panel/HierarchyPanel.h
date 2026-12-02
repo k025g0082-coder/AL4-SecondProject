@@ -7,11 +7,16 @@
 //
 #include "HierarchyNode.h"
 
+#include "HierarchyNode.h"
+
+#include "EditorGrid.h"
+
 
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>
 
+#include <map>
 #include <memory>
 #include <unordered_map>
 #include <utility>
@@ -92,15 +97,11 @@ struct HierarchyLayer {
 
 };
 
-
-
-class EditorGrid;
-
 class HierarchyPanel
 {
 public:
 
-	void Initialize(const std::string jsonPath ,EditorGrid& g);
+	void Initialize(const std::string jsonPath);
 
 	// 常に更新
 	void Update();
@@ -285,10 +286,36 @@ public:
 	std::string GetSelectedCurrentLayerName() { return selectedCurrentLayer_; }
 	HierarchyLayerType GetSelectedCurrentLayerType() { return selectedCurrentLayerType_; }
 
+
+	/// <summary>
+	/// シーン内の引数を返す
+	/// </summary>
+	/// <param name="tag">タグ名</param>
+	/// <returns></returns>
+	std::string GetSceneArgsToTag(std::string tag) {
+
+		if (sceneArgs.contains(tag)) {
+			return sceneArgs[tag];
+		}
+
+		// ない場合は空
+		return "";
+	}
+
+	std::map<std::string, std::string>& GetSceneArgs(){ return sceneArgs; }
+	EditorGrid& GetEditorGrid() { return grid; }
+
 private:
 
 	// ロードセーブ行うパス
 	std::string jsonPath_;
+
+
+	// エディターのグリッド
+	EditorGrid grid;
+
+	// シーンごとの引数（キーー＞値）
+	std::map<std::string, std::string> sceneArgs;
 
 
 	// レイヤー追加時のウインドウ
@@ -330,10 +357,6 @@ private:
 	HierarchyLayerType selectedCurrentLayerType_; // 現在選択されているレイヤータイプ
 
 	std::string previousLayer_;// 前のレイヤー名
-
-
-	// エディターのグリッド
-	EditorGrid* grid = nullptr;
 
 };
 
