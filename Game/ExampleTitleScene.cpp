@@ -50,7 +50,7 @@ void ExampleTitleScene::Update(Input* input){
 
 }
 
-void ExampleTitleScene::Draw(){
+void ExampleTitleScene::Draw(Camera& camera){
 
 	// 中央
 	Vector2 pos{

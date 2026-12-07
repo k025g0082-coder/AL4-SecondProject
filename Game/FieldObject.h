@@ -45,8 +45,8 @@ public:
     };
 
     // 必要な情報だけGameObjectに渡す
-    FieldObject(Model* model, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
-        : GameObject(model, camera, data_)
+    FieldObject(Model* model, const GameObjectData& data_, nlohmann::json* json)
+        : GameObject(model, data_)
     {
         // タイプを設定
         type_ = static_cast<Type>(data_.objectID);
@@ -83,7 +83,7 @@ public:
 
     virtual void Initialize() = 0;//
     virtual void Update() = 0;
-    virtual void Draw() = 0;
+    virtual void Draw(Camera& camera) = 0;
 
     // 当たったか判定関数
     static void Collision(FieldObject* a, FieldObject* b);
@@ -208,7 +208,7 @@ public:
 
      void Initialize();
      void Update();
-     void Draw();
+     void Draw(Camera& camera);
 
      //
      void onCollision(FieldObject* other, CollisionResult result) override {

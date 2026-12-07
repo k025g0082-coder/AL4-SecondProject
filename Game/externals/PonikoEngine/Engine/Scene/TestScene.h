@@ -20,7 +20,7 @@ public:
 
 	void Init();
 	void Update(Input* input);
-	void Draw();
+	void Draw(Camera& camera);
 
 private:
 	Vector3 targetPos;

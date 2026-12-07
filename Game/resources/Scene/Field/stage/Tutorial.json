@@ -1,0 +1,997 @@
+{
+    "DirectionalLights": {
+        "count": 0
+    },
+    "Grid": {
+        "gridDepth": 1.0,
+        "gridHeight": 1.0,
+        "gridWidth": 1.0,
+        "horizontal": 10,
+        "isSnap": false,
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "translation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "vertical": 10
+    },
+    "Hierarchy": {
+        "Layers": [
+            {
+                "isView": true,
+                "name": "main",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "block",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "gimmick",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "item",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "stage",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "enemy",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "UI",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "BaseUI",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "PopUI",
+                "type": 1
+            },
+            {
+                "isView": true,
+                "name": "fieldObject",
+                "type": 0
+            },
+            {
+                "isView": true,
+                "name": "decoration",
+                "type": 0
+            }
+        ],
+        "ModelProperties": [
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        1.6558009386062622,
+                        6.371692180633545,
+                        0.5
+                    ],
+                    "min": [
+                        0.6558009386062622,
+                        5.371692180633545,
+                        -0.5
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/block/cube.obj",
+                "layerName": "stage",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "cube",
+                "propaties": {
+                    "objectType": 1,
+                    "subObjectType": 0,
+                    "uniqueID": 2
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        1.1558009386062622,
+                        5.871692180633545,
+                        0.0
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        -2.9826197624206543,
+                        0.15093791484832764,
+                        -8.522842407226563
+                    ],
+                    "min": [
+                        -3.9826197624206543,
+                        -0.8490620851516724,
+                        -9.522842407226563
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/greenCube.obj",
+                "layerName": "gimmick",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "greenCube",
+                "propaties": {
+                    "objectType": 1,
+                    "subObjectType": 0,
+                    "uniqueID": 4
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -3.4826197624206543,
+                        -0.34906208515167236,
+                        -9.022842407226563
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        -7.986429214477539,
+                        6.0580244064331055,
+                        10.513026237487793
+                    ],
+                    "min": [
+                        -8.986429214477539,
+                        5.0580244064331055,
+                        9.513026237487793
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 3
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -8.486429214477539,
+                        5.5580244064331055,
+                        10.013026237487793
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        9.831570625305176,
+                        2.1999192237854004,
+                        11.298810005187988
+                    ],
+                    "min": [
+                        8.831570625305176,
+                        1.1999191045761108,
+                        10.298810005187988
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube_Copy",
+                "propaties": {
+                    "objectType": 5,
+                    "subObjectType": 0,
+                    "uniqueID": 6
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        9.331570625305176,
+                        1.6999191045761108,
+                        10.798810005187988
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 1.0,
+                    "max": [
+                        4.750461101531982,
+                        5.353020191192627,
+                        -2.7034435272216797
+                    ],
+                    "min": [
+                        3.7504611015319824,
+                        4.353020191192627,
+                        -3.7034435272216797
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 1.0
+                },
+                "id": "resources/Models/cube/redCube.obj",
+                "layerName": "enemy",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "redCube_Copy_Copy",
+                "propaties": {
+                    "objectType": 5,
+                    "respownType": 0,
+                    "subObjectType": 0,
+                    "uniqueID": 7
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        4.250461101531982,
+                        4.853020191192627,
+                        -3.2034435272216797
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 31.200000762939453,
+                    "height": 4.800000190734863,
+                    "max": [
+                        15.800000190734863,
+                        -0.9994009733200073,
+                        15.700000762939453
+                    ],
+                    "min": [
+                        -15.800000190734863,
+                        -5.79940128326416,
+                        -15.5
+                    ],
+                    "offset": [
+                        0.0,
+                        -0.4000000059604645,
+                        0.10000000149011612
+                    ],
+                    "width": 31.600000381469727
+                },
+                "id": "resources/Models/kenney_platformer-kit/block-grass-overhang-large-tall.obj",
+                "layerName": "block",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "block-grass-overhang-large-tall",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 9
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        15.0,
+                        1.0,
+                        15.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -2.999401092529297,
+                        0.0
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 9.5,
+                    "height": 1.0,
+                    "max": [
+                        14.789011001586914,
+                        0.07678866386413574,
+                        -2.943559169769287
+                    ],
+                    "min": [
+                        1.8890113830566406,
+                        -0.9232113361358643,
+                        -12.443559646606445
+                    ],
+                    "offset": [
+                        0.0,
+                        0.6000000238418579,
+                        0.0
+                    ],
+                    "width": 12.899999618530273
+                },
+                "id": "resources/Models/kenney_platformer-kit/block-grass-large.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "block-grass-large",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 11
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        6.538146018981934,
+                        1.0,
+                        5.34795618057251
+                    ],
+                    "translation": [
+                        8.339011192321777,
+                        -1.0232113599777222,
+                        -7.693559169769287
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 9.5,
+                    "height": 1.0,
+                    "max": [
+                        -0.7002248764038086,
+                        0.05880308151245117,
+                        12.242376327514648
+                    ],
+                    "min": [
+                        -13.600224494934082,
+                        -0.9411969184875488,
+                        2.7423763275146484
+                    ],
+                    "offset": [
+                        0.0,
+                        0.6000000238418579,
+                        0.0
+                    ],
+                    "width": 12.899999618530273
+                },
+                "id": "resources/Models/kenney_platformer-kit/block-grass-large.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "block-grass-large_Copy",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 12
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        6.538146018981934,
+                        1.0,
+                        5.34795618057251
+                    ],
+                    "translation": [
+                        -7.150224685668945,
+                        -1.0411969423294067,
+                        7.492376327514648
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 3.0,
+                    "height": 3.0,
+                    "max": [
+                        -6.147495269775391,
+                        0.14993977546691895,
+                        1.5
+                    ],
+                    "min": [
+                        -9.14749526977539,
+                        -2.850060224533081,
+                        -1.5
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/flowers-tall.obj",
+                "layerName": "decoration",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "flowers-tall",
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translation": [
+                        -7.647495269775391,
+                        -1.350060224533081,
+                        0.0
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 3.0,
+                    "height": 3.0,
+                    "max": [
+                        15.296703338623047,
+                        1.4209518432617188,
+                        -8.177186012268066
+                    ],
+                    "min": [
+                        12.296703338623047,
+                        -1.5790481567382813,
+                        -11.177186012268066
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/flowers-tall.obj",
+                "layerName": "decoration",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "flowers-tall_Copy",
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translation": [
+                        13.796703338623047,
+                        -0.07904809713363647,
+                        -9.677186012268066
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 3.0,
+                    "height": 3.0,
+                    "max": [
+                        5.796807289123535,
+                        1.8077759742736816,
+                        -5.924241065979004
+                    ],
+                    "min": [
+                        2.796807289123535,
+                        -1.1922240257263184,
+                        -8.924241065979004
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/flowers-tall.obj",
+                "layerName": "decoration",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "flowers-tall_Copy_Copy",
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translation": [
+                        4.296807289123535,
+                        0.30777591466903687,
+                        -7.424241065979004
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 3.0,
+                    "height": 3.0,
+                    "max": [
+                        5.796807289123535,
+                        0.32855045795440674,
+                        5.639400005340576
+                    ],
+                    "min": [
+                        2.796807289123535,
+                        -2.671449661254883,
+                        2.639400005340576
+                    ],
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/flowers-tall.obj",
+                "layerName": "decoration",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "flowers-tall_Copy_Copy_Copy",
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translation": [
+                        4.296807289123535,
+                        -1.1714495420455933,
+                        4.139400005340576
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 6.0,
+                    "max": [
+                        -8.954075813293457,
+                        5.803154945373535,
+                        6.587574481964111
+                    ],
+                    "min": [
+                        -11.954075813293457,
+                        -0.19684481620788574,
+                        5.587574481964111
+                    ],
+                    "offset": [
+                        0.0,
+                        3.0999999046325684,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/tree-pine.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "tree-pine",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 14
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        3.0,
+                        3.0,
+                        3.0
+                    ],
+                    "translation": [
+                        -10.454075813293457,
+                        -0.2968447804450989,
+                        6.087574481964111
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 6.0,
+                    "max": [
+                        -8.987508773803711,
+                        5.048768043518066,
+                        -5.215537071228027
+                    ],
+                    "min": [
+                        -11.987508773803711,
+                        -0.9512319564819336,
+                        -6.215537071228027
+                    ],
+                    "offset": [
+                        0.0,
+                        3.0999999046325684,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/tree-pine.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "tree-pine_Copy",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 16
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        3.0,
+                        3.0,
+                        3.0
+                    ],
+                    "translation": [
+                        -10.487508773803711,
+                        -1.051231861114502,
+                        -5.715537071228027
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 6.0,
+                    "max": [
+                        2.2667500972747803,
+                        5.048768043518066,
+                        -5.215537071228027
+                    ],
+                    "min": [
+                        -0.7332499027252197,
+                        -0.9512319564819336,
+                        -6.215537071228027
+                    ],
+                    "offset": [
+                        0.0,
+                        3.0999999046325684,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/tree-pine.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "tree-pine_Copy_Copy",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 17
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        3.0,
+                        3.0,
+                        3.0
+                    ],
+                    "translation": [
+                        0.7667500972747803,
+                        -1.051231861114502,
+                        -5.715537071228027
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 1.0,
+                    "height": 6.0,
+                    "max": [
+                        11.946785926818848,
+                        5.970367431640625,
+                        -5.215537071228027
+                    ],
+                    "min": [
+                        8.946785926818848,
+                        -0.029632568359375,
+                        -6.215537071228027
+                    ],
+                    "offset": [
+                        0.0,
+                        3.0999999046325684,
+                        0.0
+                    ],
+                    "width": 3.0
+                },
+                "id": "resources/Models/kenney_platformer-kit/tree-pine.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "tree-pine_Copy_Copy_Copy",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 18
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        3.0,
+                        3.0,
+                        3.0
+                    ],
+                    "translation": [
+                        10.446785926818848,
+                        -0.1296323537826538,
+                        -5.715537071228027
+                    ]
+                },
+                "type": 0
+            },
+            {
+                "aabb": {
+                    "depth": 3.0,
+                    "height": 3.5,
+                    "max": [
+                        -4.162672519683838,
+                        2.498176097869873,
+                        10.981637954711914
+                    ],
+                    "min": [
+                        -7.362672328948975,
+                        -1.001823902130127,
+                        7.981637954711914
+                    ],
+                    "offset": [
+                        0.0,
+                        0.800000011920929,
+                        0.0
+                    ],
+                    "width": 3.200000047683716
+                },
+                "id": "resources/Models/kenney_platformer-kit/barrel.obj",
+                "layerName": "fieldObject",
+                "modelColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "name": "barrel",
+                "propaties": {
+                    "objectType": 2,
+                    "subObjectType": 0,
+                    "uniqueID": 19
+                },
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        6.399142265319824,
+                        5.68882942199707,
+                        7.656213760375977
+                    ],
+                    "translation": [
+                        -5.762672424316406,
+                        -0.05182391405105591,
+                        9.481637954711914
+                    ]
+                },
+                "type": 0
+            }
+        ]
+    },
+    "PointLights": {
+        "count": 0
+    },
+    "Property": {
+        "args": {
+            "clearMinTime": "60",
+            "isTutorial": "true",
+            "stageName": "Tutorial",
+            "time": "60"
+        }
+    },
+    "SpotLights": {
+        "count": 0
+    }
+}

@@ -36,11 +36,11 @@ class GameObject
 {
 public:
     
-    GameObject( Model* model,Camera* camera, const GameObjectData& data_);
+    GameObject( Model* model, const GameObjectData& data_);
     virtual ~GameObject() = default;
 
     virtual void Update() = 0;
-    virtual void Draw() = 0;
+    virtual void Draw(Camera& camera) = 0;
 
     // ImGuiとして調整できる画面
     virtual void ImGuiView() = 0;
@@ -76,7 +76,6 @@ public:
 protected:
 
     Model* model_ = nullptr;
-    Camera* camera_ = nullptr;
 
     ModelNode* hierarchy = nullptr; // 連携してるヒエラルキのポインタ
 

@@ -4,8 +4,7 @@
 
 using namespace Microsoft::WRL;
 
-#include <ft2build.h>
-#include FT_FREETYPE_H
+#include "FontManager.h"
 
 class Sprite;
 
@@ -125,12 +124,6 @@ public:
 	int GetTextWidth(const std::string& text);
 	int GetTextHeight(const std::string& text);
 
-	// 文字システム初期化
-	static void Initialize();
-
-	// 新規フォント登録
-	static bool RegisterFont(std::string fontName, const char* font_file_name, int char_width, int char_height);
-
 	// ImGui
 	void ImGuiView();
 
@@ -155,14 +148,6 @@ public:
 	}
 
 private:
-
-	static FT_Library library;   /* handle to library     */
-
-	struct FontData {
-		FT_Face face = nullptr;
-		FT_GlyphSlot slot = nullptr;  // グリフへのショートカット
-	};
-	static std::map<std::string, FontData> fonts;  /* フォントたち */
 
 	unsigned char* image = nullptr;
 

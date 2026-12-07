@@ -89,6 +89,9 @@ void CameraController::Update() {
 
 	float move = 0.0f;
 
+	// Y軸の最低の制限
+	float kLimitFallY = -10.0f;
+
 	// モード別の通常処理
 	switch (mode_) {
 
@@ -102,6 +105,10 @@ void CameraController::Update() {
 		cameraPosition_.x = Follow(cameraPosition_.x, targetPosition_.x, interpolationRate_, Timer::GetDeltaTime());
 		cameraPosition_.y = Follow(cameraPosition_.y, targetPosition_.y, interpolationRate_, Timer::GetDeltaTime());
 		cameraPosition_.z = Follow(cameraPosition_.z, targetPosition_.z, interpolationRate_, Timer::GetDeltaTime());
+
+	
+		cameraPosition_.y = std::max(cameraPosition_.y, kLimitFallY);
+
 
 		camera_.SetCameraMode(Camera::Mode::kSpherical);
 		camera_.SetSphericalCamera(cameraPosition_, 9.0f);

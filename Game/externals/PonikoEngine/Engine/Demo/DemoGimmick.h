@@ -11,8 +11,8 @@ class DemoGimmick : public DemoFieldObject {
 public:
 
     // FieldObjectの引数をリレーする
-    DemoGimmick(Model* model, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
-        : DemoFieldObject(model, camera, data_,json)
+    DemoGimmick(Model* model, const GameObjectData& data_, nlohmann::json* json)
+        : DemoFieldObject(model, data_,json)
     {
         // タイプを設定
         type_ = static_cast<Type>(data_.objectID);
@@ -26,7 +26,7 @@ public:
 
     virtual void Initialize() = 0;
     virtual void Update() = 0;
-    virtual void Draw() = 0;
+    virtual void Draw(Camera& camera) = 0;
 
 
     // ギミックが、他のギミックから発火された際に実行される
@@ -78,8 +78,8 @@ class DemoSwitch : public DemoGimmick {
 public:
 
     // FieldObjectの引数をリレーする
-    DemoSwitch(Model* model, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
-        : DemoGimmick(model, camera, data_, json)
+    DemoSwitch(Model* model, const GameObjectData& data_, nlohmann::json* json)
+        : DemoGimmick(model, data_, json)
     {
         // もしなければ新しく作る
         if (!json_->contains("processID")) {
@@ -100,7 +100,7 @@ public:
 
     void Initialize() {};
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
     void ImGuiView();
 
@@ -151,7 +151,7 @@ public:
     /* 基底クラスと同じ処理をしたい場合・・書かなくてよい */
     void Initialize() {};
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
     // ギミックが、他のギミックから発火された際に実行される
     void ByTriggerGimmick(DemoGimmick* gimmick)override;
@@ -178,7 +178,7 @@ public:
     /* 基底クラスと同じ処理をしたい場合・・書かなくてよい */
     void Initialize() {};
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
     void onCollisionToPlayer(DemoPlayer* player);
 

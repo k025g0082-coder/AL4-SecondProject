@@ -98,7 +98,7 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "open"
+                            "currentTag": "close"
                         },
                         "groupName": "Main",
                         "name": "window",
@@ -116,7 +116,7 @@
                         ],
                         "scale": [
                             1.0,
-                            1.0000004768371582,
+                            0.0,
                             1.0
                         ],
                         "type": 0
@@ -472,7 +472,7 @@
                                                     "keyFrames": [
                                                         {
                                                             "easingType": 2,
-                                                            "frame": 1,
+                                                            "frame": 3,
                                                             "value": {
                                                                 "x": 1491.0,
                                                                 "y": 521.7050170898438,
@@ -871,8 +871,8 @@
                         "originalName": "ClearLogo",
                         "pathID": "resources/Textures/stageClear.png",
                         "position": [
-                            653.8123168945313,
-                            391.51202392578125,
+                            661.94677734375,
+                            370.5433349609375,
                             0.0
                         ],
                         "rotation": [
@@ -1041,7 +1041,7 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "pop"
+                            "currentTag": "Anime_2"
                         },
                         "groupName": "Main",
                         "name": "GameOverLogo",
@@ -1058,8 +1058,320 @@
                             0.0
                         ],
                         "scale": [
-                            1.4116419553756714,
-                            0.0028363235760480165,
+                            1.331398844718933,
+                            0.0,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "pop",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 4,
+                                                            "frame": 2,
+                                                            "value": {
+                                                                "x": 908.3442993164063,
+                                                                "y": 330.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 10,
+                                                            "value": {
+                                                                "x": 908.3442993164063,
+                                                                "y": 317.62200927734375,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 18,
+                                                            "value": {
+                                                                "x": 908.3442993164063,
+                                                                "y": 326.6224670410156,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 5,
+                                                            "frame": 2,
+                                                            "value": {
+                                                                "x": 3.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 12,
+                                                            "value": {
+                                                                "x": 1.5,
+                                                                "y": 1.5,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "flick",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 2.0,
+                                                                "y": 1.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 10,
+                                                            "value": {
+                                                                "x": 1.5,
+                                                                "y": 1.5,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 2,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 5,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.1860000044107437
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 11,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.10000000149011612
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 15,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "pop"
+                        },
+                        "groupName": "Main",
+                        "name": "ClearStars",
+                        "originalName": "ClearStars",
+                        "pathID": "resources/Textures/stageClearUIBack.png",
+                        "position": [
+                            908.3442993164063,
+                            330.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            -0.02499999850988388
+                        ],
+                        "scale": [
+                            3.0,
+                            0.0,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "star2",
+                        "originalName": "star2",
+                        "parent": "ClearStars",
+                        "pathID": "resources/Textures/star_outline.png",
+                        "position": [
+                            -3.9734373092651367,
+                            -1.5892330408096313,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.800000011920929,
+                            0.800000011920929,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "star3",
+                        "originalName": "star3",
+                        "parent": "ClearStars",
+                        "pathID": "resources/Textures/star_outline.png",
+                        "position": [
+                            39.73554992675781,
+                            2.384016990661621,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.07999999821186066
+                        ],
+                        "scale": [
+                            0.5,
+                            0.5,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "star1",
+                        "originalName": "star1",
+                        "parent": "ClearStars",
+                        "pathID": "resources/Textures/star_outline.png",
+                        "position": [
+                            -50.860748291015625,
+                            1.5892177820205688,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            -0.07999999821186066
+                        ],
+                        "scale": [
+                            0.5,
+                            0.5,
                             1.0
                         ],
                         "type": 0

@@ -379,6 +379,9 @@
     <ClCompile Include="Engine\Model\ModelManager.cpp">
       <Filter>Engine\Source\ソース ファイル\Graphics</Filter>
     </ClCompile>
+    <ClCompile Include="FontManager.cpp">
+      <Filter>Engine\Source\ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\Engine\Shader\Model.hlsli">
@@ -691,6 +694,9 @@
     </ClInclude>
     <ClInclude Include="Engine\Model\ModelManager.h">
       <Filter>Engine\Source\ヘッダー ファイル\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="FontManager.h">
+      <Filter>Engine\Source\ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -49,7 +49,7 @@ public:
 
     void Init();
     void Update(Input* input);
-    void Draw();
+    void Draw(Camera& camera);
 
     void FieldLoad();
 
@@ -97,11 +97,12 @@ public:
 
 private:
 
+    std::string stageName_;// ステージ名
+
     Phase phase_;
     Phase phaseRequest_ = Phase::kStart;// 最初はStartフェーズから
 
     bool isTutorialMode_ = false;
-
 
     void Reset();
 
@@ -153,12 +154,16 @@ private:
     int   phaseSectionStep_ = 0;    
 
 
+    float kLimitFallY = -30.0f;
+
+
     //
     UIElement* startUIElement_ = nullptr;
 
     UIElement* resultReturnUIElement_ = nullptr;
 
     UIElement* clearLogoUIElement_ = nullptr;
+    UIElement* clearStarUIElement_ = nullptr;
     UIElement* gameOverLogoUIElement_ = nullptr;
 
 
@@ -224,8 +229,12 @@ private:
 
     float UIEnemyIconMargin_ = 72.0f;
 
-    
+    // フィールド内の★３評価の最短タイム
+    float fieldClearMinTime_ = 0.0f;
 
+    // 最後の星評価
+	int starEvaluation_ = 0;
+    void SetStarEvaluation();
 
     // 弾リスト
     static std::vector<Bullet> bullets_;

@@ -1,0 +1,18 @@
+{
+    "FontData": {
+        "data": [
+            {
+                "fontFilePath": "resources/Engine/default.ttf",
+                "fontHeight": 32,
+                "fontName": "default",
+                "fontWidth": 32
+            },
+            {
+                "fontFilePath": "resources/Fonts/KamimonoGothic.otf",
+                "fontHeight": 32,
+                "fontName": "kamimono",
+                "fontWidth": 32
+            }
+        ]
+    }
+}

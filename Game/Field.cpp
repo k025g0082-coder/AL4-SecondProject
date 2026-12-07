@@ -15,6 +15,8 @@
 #include "UIManager.h"
 #include "SceneComponentLoader.h"
 
+#include "FieldSelectScene.h"
+
 #include "EventPanel.h"
 #include "HierarchyPanel.h"
 
@@ -29,6 +31,7 @@ std::vector<Bullet> Field::bullets_;
 #include <utility>
 #include <algorithm>
 
+
 std::unordered_map<uint32_t, FieldObject*> Field::uniqueIdMap_;
 
 Model* Field::bulletModel_ = nullptr;
@@ -42,7 +45,12 @@ void Field::Init()
 {
 	// 引数取り出し
 	Editor::GetSceneArgs("time", remainingSecondTimeMax_);
-	isTutorialMode_ = Editor::GetSceneArgs("isTutorial") == "true" ? true : false;
+	Editor::GetSceneArgs("clearMinTime", fieldClearMinTime_);
+
+	stageName_		   = Editor::GetSceneArgs("stageName");
+	isTutorialMode_    = Editor::GetSceneArgs("isTutorial") == "true" ? true : false;
+
+
 
 
 	// フィールド - データ読込
@@ -81,16 +89,12 @@ void Field::Init()
 	// カメラセット
 	Scene::SetSceneCamera(&camera_);
 
-	/* モデル */
-	//playerModel_ = Model::CreateOBJ("resources/Models/cube/redCube.obj");
+	/* 
+		モデル
+	*/
 
 	playerModel_ = Model::CreateOBJ("resources/Models/player/player.fbx");
 	gunModel_    = Model::CreateOBJ("resources/Models/gun/gun.obj");
-
-	//playerModel_ = Model::CreateOBJ("resources/Models/cube/redCube.obj");
-	// 赤
-	//playerModel_->ModelColor({ 1.0f,0,0,1.0f });
-
 
 
 	/* 弾 */
@@ -183,6 +187,8 @@ void Field::Init()
 	// 生成済みのUIElementのアドレスを取得
 	if (!clearLogoUIElement_)
 		clearLogoUIElement_ = UIManager::GetInstance()->FindUIElement("PopUI", "ClearLogo");
+	if (!clearStarUIElement_)
+		clearStarUIElement_ = UIManager::GetInstance()->FindUIElement("PopUI", "ClearStars");
 
 	if (!gameOverLogoUIElement_)
 		gameOverLogoUIElement_ = UIManager::GetInstance()->FindUIElement("PopUI", "GameOverLogo");
@@ -274,6 +280,14 @@ void Field::Update(Input * input)
 			プレイヤー更新
 		*/
 		player_->Update();
+
+
+		//　一定の深さまで落ちたら
+		if (player_->GetWorldTransform().translation_.y < kLimitFallY) {
+
+			player_->FalledRespown();// スタート地点にリスポーン
+
+		}
 
 		// プレイヤー死亡
 		if (player_->IsDeath() && phase_ == Phase::kGame) {
@@ -540,6 +554,23 @@ void Field::Reset()
 
 	if (clearLogoUIElement_)
 		clearLogoUIElement_->Reset();
+	
+	if (clearStarUIElement_) {
+
+		clearStarUIElement_->Reset();
+
+		// 星リセット
+		for (int i = 0; i < starEvaluation_; i++)
+		{
+			std::string tag = "star" + std::to_string(i + 1);
+
+			// 星を置き換え
+			if (auto* elem = clearStarUIElement_->FindChild(tag)) {
+				elem->SetTexture("resources/Textures/star_outline.png");
+			}
+
+		}
+	}
 
 	if (gameOverLogoUIElement_)
 		gameOverLogoUIElement_->Reset();
@@ -673,7 +704,9 @@ void Field::ChangePhaseInitialize()
 		SetPause(false);
 
 		// もしチュートリアルモードならここでイベント発火
-		EventPanel::GetInstance()->PlayEvent("チュートリアル");
+		if (isTutorialMode_) {
+			EventPanel::GetInstance()->PlayEvent("チュートリアル");
+		}
 
 		break;
 	case Phase::kClear:
@@ -796,6 +829,7 @@ void Field::PhaseClearUpdate()
 	//
 	enum class ClearPhase {
 		kUIPop,		// clarテロップ
+		kStarFlick, // 星評価
 		kUISelect   // リトライか選ぶ
 	};
 
@@ -806,13 +840,18 @@ void Field::PhaseClearUpdate()
 
 	case  ClearPhase::kUIPop:
 
+
 		// 一定時間
 		if (phaseTimer_ >= kBreakTime) {
-			phaseSectionStep_ = (int)ClearPhase::kUISelect;
+			phaseSectionStep_ = (int)ClearPhase::kStarFlick;
 			phaseTimer_ = 0.0f;//
 
 			//
 			clearLogoUIElement_->PlayAnimation("move");
+
+			//
+			clearStarUIElement_->PlayAnimation("pop");
+
 
 			//	プレイヤーClearPhaseの初期化
 			player_->ClearPhaseInitialize();
@@ -834,8 +873,38 @@ void Field::PhaseClearUpdate()
 				EasingType::InOutSine
 			);
 
-			resultReturnUIElement_->PlayAnimation("pop");
+			
 
+		}
+
+		break;
+	case  ClearPhase::kStarFlick:
+
+		// 一定時間
+		if (phaseTimer_ >= kBreakTime) {
+			phaseSectionStep_ = (int)ClearPhase::kUISelect;
+			phaseTimer_ = 0.0f;//
+
+			// 星評価
+			SetStarEvaluation();
+
+			for (int i = 0; i < starEvaluation_; i++)
+			{
+				std::string tag = "star" + std::to_string(i + 1);
+
+				// 星を置き換え
+				if (auto* elem = clearStarUIElement_->FindChild(tag)) {
+					elem->SetTexture("resources/Textures/star.png");
+				}
+
+			}
+
+			// 星評価ゆらし
+			if (starEvaluation_ > 0) {
+				clearStarUIElement_->PlayAnimation("flick");
+			}
+
+			resultReturnUIElement_->PlayAnimation("pop");
 		}
 
 		break;
@@ -846,6 +915,33 @@ void Field::PhaseClearUpdate()
 
 			// フェード開始
 			//Game::GetFade().Start(Fade::Status::FadeOut, 1.0f);
+
+			// データセット
+			StageSection* stageSection = FieldSelectScene::GetStageSection(stageName_);
+
+			if (stageSection) {
+
+				// 未設定であるか、今回の方がクリアタイムが早ければ更新
+				if (stageSection->clearTime_ == -1.0f || remainingSecondTimeMax_ - remainingSecondTime_ < stageSection->clearTime_) {
+
+					float clearTime = remainingSecondTimeMax_ - remainingSecondTime_;
+
+					// 小数点第2位まで残す（第3位以降を切り捨て） -> 12.34f
+					stageSection->clearTime_ = std::trunc(clearTime * 100.0f) / 100.0f;
+
+				}
+
+				// 星評価も
+				if (starEvaluation_ > stageSection->evaluation_) {
+					stageSection->evaluation_ = starEvaluation_;
+				}
+				
+				/*
+					セーブ
+				*/
+				FieldSelectScene::SaveStageData();
+
+			}
 
 			// ステージ選択へ
 			Scene::RequestChange("FieldSelectScene");
@@ -929,42 +1025,37 @@ void Field::PhaseGameoverUpdate()
 }
 
 
-
-
-
-
-
-void Field::Draw()
+void Field::Draw(Camera& camera)
 {
 	for (const std::unique_ptr<FieldObject>& obj : blocks_) {
-		obj->Draw();
+		obj->Draw(camera);
 	}
 
 	// 描画 
 	if (player_)
-		player_->Draw();
+		player_->Draw(camera);
 
 
 	for (const std::unique_ptr<Enemy>& enemy : enemys_) {
 
 		// もし死んでたら描画しない
 		if (!enemy->IsDelete()) {
-			enemy->Draw();
+			enemy->Draw(camera);
 		}
 
 	}
 	for (Bullet& bullet : bullets_) {
-		bullet.Draw();
+		bullet.Draw(camera);
 	}
 
 
 
 	for (const std::unique_ptr<FieldGimmick>& gmk : gimmicks_) {
-		gmk->Draw();
+		gmk->Draw(camera);
 	}
 
 	for (const std::unique_ptr<FieldItem>& itm : items_) {
-		itm->Draw();
+		itm->Draw(camera);
 	}
 
 
@@ -1129,7 +1220,7 @@ void Field::CreateGameObject(const uint32_t& type, const uint32_t& subType, Mode
 			player_.release();
 		}
 
-		player_ = std::make_unique<Player>(playerModel_, &camera_, data_, &hierarchy.json_);
+		player_ = std::make_unique<Player>(playerModel_, data_, &hierarchy.json_);
 		player_->Initialize();
 		player_->SetGunModel(gunModel_);
 
@@ -1357,6 +1448,31 @@ void Field::SearchPlayer(Enemy* enemy)
 	enemy->FindPlayer();
 }
 
+/*
+	最後の星評価
+
+	いちばんはやいたいむをきめて、
+	３・・　そのたいむいない
+	２・・　そっから１０びょういない
+	１・・　そっから２０びょういない
+
+*/
+void Field::SetStarEvaluation()
+{
+	if (remainingSecondTime_ <= fieldClearMinTime_) {
+		starEvaluation_ = 3;
+	}
+	else if (remainingSecondTime_ <= fieldClearMinTime_ + 10.0f) {
+		starEvaluation_ = 2;
+	}
+	else if (remainingSecondTime_ <= fieldClearMinTime_ + 20.0f) {
+		starEvaluation_ = 1;
+	}
+	else {
+		starEvaluation_ = 0;
+	}
+
+}
 
 void Field::ToBulletCollisionAllCharactor(Bullet& bullet)
 {

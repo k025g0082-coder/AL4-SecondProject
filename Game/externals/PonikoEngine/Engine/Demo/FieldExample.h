@@ -49,7 +49,7 @@ public:
 
     void Init();
     void Update(Input* input);
-    void Draw();
+    void Draw(Camera& camera);
 
     void FieldLoad();
 
@@ -100,8 +100,6 @@ private:
 
     // フィールドのUniqueIDとそのインスタンスの対応表
     static std::unordered_map<uint32_t, DemoFieldObject*> uniqueIdMap_;
-
-    
 
 
     // ブロック等のリスト

@@ -1,1 +1,206 @@
-{}
+{
+    "Events": {
+        "CommandEvents": [
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "exit",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "titleBar",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "exit",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "logo2",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "TitleCamera",
+                            "duration": 1.3079999685287476,
+                            "isReturnSceneCameraMode": false,
+                            "type": 2
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 9
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 10
+                    },
+                    {
+                        "TriggerName": "nextPhase",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 7
+                    }
+                ],
+                "eventName": "transition"
+            },
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "logo2",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "logo2",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 6
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "titleBar",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "titleBar",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 6
+                    },
+                    {
+                        "TriggerName": "next",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 7
+                    }
+                ],
+                "eventName": "title"
+            }
+        ]
+    }
+}

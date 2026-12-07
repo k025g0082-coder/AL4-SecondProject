@@ -7,7 +7,7 @@
 
 #include "Camera.h"
 
-
+#include "Ray.h"
 
 #include <nlohmann/json.hpp>
 #include <string>
@@ -22,7 +22,8 @@ class GameObject;
 
 // タイプ
 enum class HierarchyType {
-	kModel
+	kModel,  // モデル
+	kCamera  // カメラ
 };
 
 /*  
@@ -45,8 +46,8 @@ public:
 	std::string layerName_; 
 
 
-	// WorldTransform, ScreenTransformクラスの始祖。newしてキャストして使うw
-	std::unique_ptr<BaseTransform> transform_ = nullptr;
+	// WorldTransform
+	std::unique_ptr<WorldTransform> worldTransform_ = nullptr;
 
 
 	/* ツリー化するための構造 */
@@ -56,6 +57,10 @@ public:
 	// 見えるか
 	bool isView_ = false;
 
+
+	// あれば
+	virtual void Initialize();
+
 	/*
 		必ず実装
 	*/
@@ -63,6 +68,17 @@ public:
 	virtual void Draw(Camera& camera) = 0;		// 描画
 
 	virtual void ImGuiView() = 0;   // ImGuiのView　あれば
+
+	// 選択中の際の描画。例えばModelNodeならAABBなど
+	virtual void SelectedDraw() = 0;
+
+	// 選択時のレイ判定
+	virtual bool IsIntersectRay(const Ray& ray) = 0;
+
+
+	// エディターのWorldで選択する際の,変形対象になるWorldTransform。
+	virtual WorldTransform* GetWorldTransform();
+	virtual const WorldTransform* GetWorldTransform() const { return worldTransform_.get(); }
 
 
 	// 自分自身をJSONオブジェクトに変換して返す
@@ -80,6 +96,9 @@ public:
 
 	// 自身のコピー（ディープコピー）を生成して返す
 	virtual std::unique_ptr<HierarchyNode> Clone() const = 0;
+
+	// 共通プロパティ（TypeやWorldTransformなど）のセット
+	void CommonClone(HierarchyNode* newNode) const;
 
 };
 
@@ -113,6 +132,8 @@ public:
 	void Draw(Camera& camera) override;
 	void ImGuiView() override;
 
+	void SelectedDraw() override;
+	bool IsIntersectRay(const Ray& ray) override;
 
 	// 自分自身をJSONオブジェクトに変換して返す
 	virtual nlohmann::json ToJson() const;
@@ -129,30 +150,43 @@ public:
 	std::unique_ptr<HierarchyNode> Clone() const override;
 };
 
-
-
 /*
-HierarchyType type_;
+	カメラ
+*/
+class CameraNode : public HierarchyNode {
+public:
 
-	std::string name_;
-	std::string layerName_; // 属してるレイヤーの名前
-
-	std::string id_;   // IDなどあれば。モデルは↓のと連携する
-
-
-	// オブジェクトのアドレスのポインタ
-	Type* object = nullptr;
+	Camera camera_;
 
 	// 判定用
 	AABB aabb_;
 
-	// ゲームオブジェクトのポインタ（持つ場合）
-	GameObject* gameObject_ = nullptr;
-
-	// gameObjectが持つデータ。名前変えたいけど短いからこれでいいや
+	// カメラデータ。
 	nlohmann::json json_;
 
+	void Initialize() override;
+	void Update() override;
+	void Draw(Camera& camera) override;
+	void ImGuiView() override;
 
-	// WorldTransform, ScreenTransformクラスの始祖。newしてキャストして使うw
-	std::unique_ptr<BaseTransform> transform_ = nullptr;
-*/
+	// カメラのWorldTransformを返す
+	WorldTransform* GetWorldTransform() override {
+		return &camera_.GetWorldTransform();
+	}
+	virtual const WorldTransform* GetWorldTransform() const {
+		return camera_.GetWorldTransform();
+	}
+
+	void SelectedDraw() override;
+	bool IsIntersectRay(const Ray& ray) override;
+
+	// 自分自身をJSONオブジェクトに変換して返す
+	virtual nlohmann::json ToJson() const;
+
+	// JSONオブジェクトから自分自身の値を復元する
+	virtual void FromJson(const nlohmann::json& j);
+
+	std::unique_ptr<HierarchyNode> Clone() const override;
+private:
+
+};

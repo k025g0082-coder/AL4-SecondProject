@@ -111,14 +111,31 @@ private:
 	// 共通ヘルパー：テーブルの1行（左ラベル・右InputText）を描く
 	void DrawInputRow(const char* label, std::string& targetStr);
 
+	// 共通ヘルパー：テーブルの1行（左ラベル・右Toggle）を描く
+	void DrawToggleRow(const char* label, bool& toggle);
+
+
+	// 共通ヘルパー：テーブルの1行（左ラベル・右スライダー）を描く
+	void DrawSliderRow(const char* label, int& value , const int& min, const int& max);
+	void DrawSliderRow(const char* label, float& value, const float& min, const float& max);
+
+	// 共通ヘルパー：EasingType専用
+	void DrawEasingTypeRow(const char* label, EasingType& type);
+
+
 	// 共通ヘルパー：UIElementのアドレスの、ドロップ欄
 	void DrawUIElementDropRow(EventCommand& cmd);
 
 	// 共通ヘルパー：テキスチャあどれすの、ドロップ欄
 	void DrawTextureDropRow(EventCommand& cmd);
 
+	// 共通ヘルパー：カメラの、ドロップ欄
+	void DrawCameraDropRow(EventCommand& cmd);
+
 	// 共通ヘルパー：音声の、ドロップ欄
 	void DrawSoundDropRow(EventCommand& cmd);
+
+
 
 	// 共通ヘルパー：行いくらでも足せるキー→セット用
 	void DrawKeyValueMapRow(const char* label, std::map<std::string, std::string>& targetMap);

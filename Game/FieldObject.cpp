@@ -40,10 +40,10 @@ void FieldObject::Update()
 	GameObject::Update();
 
 }
-void FieldObject::Draw()
+void FieldObject::Draw(Camera& camera)
 {
 
-	GameObject::Draw();
+	GameObject::Draw(camera);
 
 }
 
@@ -185,9 +185,9 @@ void FieldBlock::Update()
 {
 	FieldObject::Update();
 }
-void FieldBlock::Draw()
+void FieldBlock::Draw(Camera& camera)
 {
-	FieldObject::Draw();
+	FieldObject::Draw(camera);
 }
 
 void FieldBlock::ImGuiView()

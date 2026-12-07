@@ -90,17 +90,17 @@ void Enemy::Initialize()
 
 }
 
-void Enemy::Draw()
+void Enemy::Draw(Camera& camera)
 {
 	if (!isRespowned_) return;
 
 
-	FieldObject::Draw();
+	FieldObject::Draw(camera);
 
 	// 発見時だけ銃を描画
 	if (phase_ == Phase::kFinded) {
 
-		gunModel_->Draw(gunWorld_, *Scene::GetSceneCamera());
+		gunModel_->Draw(gunWorld_, camera);
 		
 		// HPバー
 		if (hp > 0) {
@@ -467,11 +467,11 @@ void RedEnemy::Update()
 
 }
 
-void RedEnemy::Draw()
+void RedEnemy::Draw(Camera& camera)
 {
 
 	//FieldObject::Draw();
-	Enemy::Draw();
+	Enemy::Draw(camera);
 
 	Vector4 color;
 

@@ -66,12 +66,9 @@ void Bullet::Update()
 	timer_ += Timer::GetDeltaTime();
 }
 
-void Bullet::Draw()
+void Bullet::Draw(Camera& camera)
 {
-	/*
-		シーンのカメラで（いまは）描画
-	*/
-	model_->Draw(worldTransform,*Scene::GetSceneCamera());
+	model_->Draw(worldTransform,camera);
 }
 
 //

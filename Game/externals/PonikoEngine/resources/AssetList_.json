@@ -47,6 +47,10 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Textures/comboFont.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/divider-fade-004.png"
             }
         ]
     },

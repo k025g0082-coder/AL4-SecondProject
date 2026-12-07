@@ -38,8 +38,8 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
+            0.699999988079071,
+            0.699999988079071,
             1.0
         ],
         "type": 0
@@ -121,7 +121,7 @@
         "pathID": "",
         "position": [
             0.0,
-            -6.03802490234375,
+            3.157377243041992,
             0.0
         ],
         "rotation": [
@@ -136,7 +136,7 @@
         ],
         "text": {
             "anchor": 1,
-            "fontName": "default",
+            "fontName": "kamimono",
             "text": "sample",
             "textLayout": {
                 "isOutlineBlur": false,
@@ -184,7 +184,7 @@
         "name": "star3",
         "originalName": "star3",
         "parent": "element_10",
-        "pathID": "resources/Textures/star.png",
+        "pathID": "resources/Textures/star_outline.png",
         "position": [
             78.4903564453125,
             -58.36480712890625,
@@ -230,7 +230,7 @@
         "name": "star1",
         "originalName": "star1",
         "parent": "element_10",
-        "pathID": "resources/Textures/star.png",
+        "pathID": "resources/Textures/star_outline.png",
         "position": [
             -76.4781494140625,
             -58.364837646484375,
@@ -276,7 +276,7 @@
         "name": "star2",
         "originalName": "star2",
         "parent": "element_10",
-        "pathID": "resources/Textures/star.png",
+        "pathID": "resources/Textures/star_outline.png",
         "position": [
             2.01251220703125,
             -80.5032958984375,
@@ -324,8 +324,8 @@
         "parent": "stageWindow",
         "pathID": "",
         "position": [
-            92.57840728759766,
-            76.47772216796875,
+            106.6399154663086,
+            98.4209976196289,
             0.0
         ],
         "rotation": [
@@ -340,7 +340,7 @@
         ],
         "text": {
             "anchor": 1,
-            "fontName": "default",
+            "fontName": "kamimono",
             "text": "00:00",
             "textLayout": {
                 "isOutlineBlur": false,
@@ -355,7 +355,73 @@
                     255.0,
                     255.0
                 ],
-                "textSize": 8
+                "textSize": 6
+            }
+        },
+        "type": 1
+    },
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "NewAnime",
+                    "durationFrames": 60.0,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {},
+                                {}
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "NewAnime"
+        },
+        "groupName": "Main",
+        "name": "element_11",
+        "originalName": "element_11",
+        "parent": "stageWindow",
+        "pathID": "",
+        "position": [
+            -88.2121810913086,
+            93.22330474853516,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "text": {
+            "anchor": 1,
+            "fontName": "kamimono",
+            "text": "最短タイム",
+            "textLayout": {
+                "isOutlineBlur": false,
+                "outlineColor": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "outlineSize": 0,
+                "textColor": [
+                    255.0,
+                    255.0,
+                    255.0
+                ],
+                "textSize": 6
             }
         },
         "type": 1

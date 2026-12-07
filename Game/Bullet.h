@@ -27,7 +27,7 @@ public:
 	/// <param name="velocity">角度、運動量</param>
 	void Initialize(Model* model, OwnerType ownerType,Vector3 position_,Vector3 velocity);
 	void Update();
-	void Draw();
+	void Draw(Camera& camera);
 
 	/*
 		キャラクターと接触した際の処理

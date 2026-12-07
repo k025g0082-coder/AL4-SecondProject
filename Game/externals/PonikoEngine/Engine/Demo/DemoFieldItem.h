@@ -6,8 +6,8 @@ class DemoFieldItem : public DemoFieldObject {
 public:
 
     // FieldObjectの引数をリレーする
-    DemoFieldItem(Model* model, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
-        : DemoFieldObject(model, camera, data_, json)
+    DemoFieldItem(Model* model, const GameObjectData& data_, nlohmann::json* json)
+        : DemoFieldObject(model, data_, json)
     {
         // タイプを設定
         type_ = static_cast<Type>(data_.objectID);
@@ -21,7 +21,7 @@ public:
 
     virtual void Initialize() = 0;
     virtual void Update() = 0;
-    virtual void Draw() = 0;
+    virtual void Draw(Camera& camera) = 0;
 
 
     // ***
@@ -70,7 +70,7 @@ public:
     /* 基底クラスと同じ処理をしたい場合・・書かなくてよい */
     void Initialize();
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
 
     // プレイヤーに当たった時

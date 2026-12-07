@@ -24,11 +24,15 @@ public:
 	Vector3& GetWorldPosition() {return worldTransform_.translation_;}
 	Vector3& GetRotation() { return worldTransform_.rotation_; }
 
-	// 読み取り専用
+
 	WorldTransform& GetWorldTransform()
 	{
 		return worldTransform_;
 	}
+
+	// 読み取り専用
+	const WorldTransform* GetWorldTransform() const { return &worldTransform_; }
+
 
 	// 設定
 	void SetWorldTransform(const WorldTransform& w)
@@ -59,9 +63,11 @@ public:
 	enum class Mode {
 		kNormal,		// SRTから行列を作る
 		kSpherical,		// 球面座標
-		kEvent			// 更新だけする
+		kEvent			// イベントなどの更新だけする
 	};
+
 	Mode mode_ = Mode::kNormal;
+	Mode prevMode_ = Mode::kNormal;
 
 	void SetCameraMode(Mode mode) { mode_ = mode; }
 	const Mode& GetCameraMode() const{ return mode_; }
@@ -74,6 +80,14 @@ public:
 	/// <param name="type">補完タイプ</param>
 	void SetOtherTransionCamera(Camera& target, float duration, EasingType type);
 	void SetOtherTransionCamera(const Vector3& targetPos,const Vector3& targetRot , float duration, EasingType type);
+
+	/// <summary>
+	/// 転移後、元の座標まで戻す
+	/// </summary>
+	/// <param name="duration"></param>
+	/// <param name="type"></param>
+	void ReturnToGameCamera(float duration, EasingType type);
+
 	const bool& IsOtherCameraTransitioning()const { return isOtherCameraTransitioning_; }
 
 
@@ -155,8 +169,10 @@ public:
 	*/
 	Ray ScreenPointToRay(Vector2 point, float width, float height);
 
-	// farZ(必ずInitialize前に書く)
-	float farZ = 100.0f;
+
+	// デバッグ用の視錐台を描画
+	void DrawViewFrustum(Vector4 color = { 1, 1, 0, 1 });
+
 private:
 
 	// 初期カメラ位置
@@ -216,7 +232,17 @@ private:
 	// 他カメラに補間処理
 	void LerpOtherCameraTransition();
 	bool isOtherCameraTransitioning_ = false;
+	
+	// 元カメラに転移する際のフラグ
+	bool isReturnToGameCameraMode_ = false;
 
+
+	// 投影の設定ｓ
+	float fovY_ = 45.0f * (std::numbers::pi_v<float> / 180.0f);
+	float aspect_ = 16.0f / 9.0f;
+
+	float farZ_ = 500.0f;
+	float nearZ_ = 0.1f;
 
 	/*
 		SphericalをFollow補間

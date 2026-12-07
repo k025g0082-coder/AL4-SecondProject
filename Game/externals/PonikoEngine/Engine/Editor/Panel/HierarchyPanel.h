@@ -30,40 +30,6 @@
 
 class GameObject;
 class AssetsPanel;
-//
-//template <typename Type>
-//
-///*  Hierarchyのひな型  */
-//struct Hierarchy {
-//
-//	HierarchyType type_;
-//	
-//	std::string name_;
-//	std::string layerName_; // 属してるレイヤーの名前
-//
-//	std::string id_;   // IDなどあれば。モデルは↓のと連携する
-//
-//	
-//	// オブジェクトのアドレスのポインタ
-//	Type* object = nullptr;
-//
-//	// 判定用
-//	AABB aabb_; 
-//
-//	// ゲームオブジェクトのポインタ（持つ場合）
-//	GameObject* gameObject_ = nullptr;
-//
-//	// gameObjectが持つデータ。名前変えたいけど短いからこれでいいや
-//	nlohmann::json json_;
-//
-//
-//	// WorldTransform, ScreenTransformクラスの始祖。newしてキャストして使うw
-//	std::unique_ptr<BaseTransform> transform_ = nullptr;
-//
-//	// 見えるか
-//	bool isView_ = false;
-//
-//};
 
 /*
 	モデルは管理idと登録されたヒエラルキのモデルとで繋げることにする
@@ -76,7 +42,11 @@ enum class HierarchyLayerType {
 	kModelLayer, 
 
 	// キャンバスレイヤー
-	kCanvasLayer
+	kCanvasLayer,
+
+	// カメラレイヤー
+	kCameraLayer,
+
 
 };
 static int currentSelectedLayerType_ = (int)HierarchyLayerType::kModelLayer;
@@ -115,7 +85,7 @@ public:
 		選択中のヒエラルキー
 		未選択はopt::null
 	*/
-	void SetSelectedHierarchyModelIndex(std::optional<HierarchyNode*> modelNode) {
+	void SetSelectedNodeIndex(std::optional<HierarchyNode*> modelNode) {
 
 		if (modelNode.has_value()) {
 			selectedHierarchyNode_ = modelNode;
@@ -327,6 +297,9 @@ private:
 
 	// ヒエラルキータイプが キャンバスの場合のView
 	void CanvasTypeOpenView(HierarchyLayer& h);
+
+	// ヒエラルキータイプが カメラの場合のView
+	void CameraTypeOpenView(HierarchyLayer& h);
 
 
 	// ロード時にクリア

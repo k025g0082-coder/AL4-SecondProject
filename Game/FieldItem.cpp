@@ -21,9 +21,9 @@ void FieldItem::Update()
 {
 	FieldObject::Update();
 }
-void FieldItem::Draw()
+void FieldItem::Draw(Camera& camera)
 {
-	FieldObject::Draw();
+	FieldObject::Draw(camera);
 }
 
 void ItemCoin::Initialize()
@@ -41,9 +41,9 @@ void ItemCoin::Update()
 {
 	FieldObject::Update();
 }
-void ItemCoin::Draw()
+void ItemCoin::Draw(Camera& camera)
 {
-	FieldObject::Draw();
+	FieldObject::Draw(camera);
 }
 
 void ItemCoin::onCollisionToPlayer(Player* player, CollisionResult result)

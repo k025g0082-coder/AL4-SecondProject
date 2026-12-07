@@ -16,7 +16,7 @@ public:
 
 	void Init() override;
 	void Update(Input* input) override;
-	void Draw() override;
+	void Draw(Camera& camera) override;
 
 	int timer = 0;
 

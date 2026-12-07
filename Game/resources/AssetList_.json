@@ -50,6 +50,11 @@
                 "folderName": "Ground",
                 "isView": true,
                 "pathId": "resources/Models/kenney_platformer-kit/tree-pine-small.obj"
+            },
+            {
+                "folderName": "Main",
+                "isView": true,
+                "pathId": "resources/Models/kenney_tower-defense-kit/ufo.obj"
             }
         ]
     },
@@ -161,6 +166,38 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Textures/buttonIcons/xbox_button_color_b.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/stageClearUIBack.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/star_outline.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/logo_1.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/logo_2.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/divider-fade-004.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/xbox_button_color_a.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/keyboard_space.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/banner_hanging.png"
             }
         ]
     },

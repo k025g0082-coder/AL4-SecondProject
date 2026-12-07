@@ -22,9 +22,9 @@ void FieldGimmick::Update()
 {
 	FieldObject::Update();
 }
-void FieldGimmick::Draw()
+void FieldGimmick::Draw(Camera& camera)
 {
-	FieldObject::Draw();
+	FieldObject::Draw(camera);
 }
 
 
@@ -62,9 +62,9 @@ void GimmickSwitch::Update()
 	}
 
 }
-void GimmickSwitch::Draw()
+void GimmickSwitch::Draw(Camera& camera)
 {
-	FieldGimmick::Draw();
+	FieldGimmick::Draw(camera);
 }
 
 void GimmickSwitch::ImGuiView()
@@ -122,9 +122,9 @@ void GimmickGoal::Update()
 	FieldGimmick::Update();
 
 }
-void GimmickGoal::Draw()
+void GimmickGoal::Draw(Camera& camera)
 {
-	FieldGimmick::Draw();
+	FieldGimmick::Draw(camera);
 }
 
 void GimmickGoal::onCollisionToPlayer(Player* player)
@@ -144,9 +144,9 @@ void GimmickDoor::Update()
 	}
 }
 
-void GimmickDoor::Draw()
+void GimmickDoor::Draw(Camera& camera)
 {
-	FieldGimmick::Draw();
+	FieldGimmick::Draw(camera);
 }
 
 /* 

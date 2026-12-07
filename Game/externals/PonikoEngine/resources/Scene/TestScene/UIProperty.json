@@ -28,56 +28,11 @@
                             "currentTag": "NewAnime"
                         },
                         "groupName": "Main",
-                        "name": "element_10",
-                        "originalName": "element_10",
-                        "pathID": "resources/white100x100.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_11",
-                        "originalName": "element_11",
+                        "name": "element_1",
+                        "originalName": "element_1",
                         "pathID": "resources/Engine/uvChecker.png",
                         "position": [
-                            0.0,
+                            -1.9875775575637817,
                             0.0,
                             0.0
                         ],
@@ -93,56 +48,6 @@
                         ],
                         "type": 0
                     },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_12",
-                        "originalName": "element_12",
-                        "pathID": "resources/Textures/combo.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    }
-                ],
-                "name": "test"
-            },
-            {
-                "elements": [
                     {
                         "animationData": {
                             "animations": [
@@ -170,10 +75,10 @@
                         "groupName": "Main",
                         "name": "element_2",
                         "originalName": "element_2",
-                        "pathID": "resources/Engine/uvChecker.png",
+                        "pathID": "",
                         "position": [
-                            0.0,
-                            0.0,
+                            127.20491027832031,
+                            137.14283752441406,
                             0.0
                         ],
                         "rotation": [
@@ -186,369 +91,33 @@
                             1.0,
                             1.0
                         ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
+                        "text": {
+                            "anchor": 1,
+                            "fontName": "kamimono",
+                            "text": "Text",
+                            "textLayout": {
+                                "isOutlineBlur": false,
+                                "outlineColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "outlineSize": 0,
+                                "textColor": [
+                                    255.0,
+                                    255.0,
+                                    255.0
+                                ],
+                                "textSize": 10
+                            }
                         },
-                        "groupName": "Main",
-                        "name": "element_3",
-                        "originalName": "element_3",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_4",
-                        "originalName": "element_4",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_5",
-                        "originalName": "element_5",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_6",
-                        "originalName": "element_6",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_7",
-                        "originalName": "element_7",
-                        "pathID": "resources/Engine/uvChecker.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_8",
-                        "originalName": "element_8",
-                        "pathID": "resources/white100x100.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_9",
-                        "originalName": "element_9",
-                        "pathID": "resources/black100x100.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
-                    },
-                    {
-                        "animationData": {
-                            "animations": [
-                                {
-                                    "animationName": "NewAnime",
-                                    "durationFrames": 60.0,
-                                    "tracks": [
-                                        {
-                                            "items": [
-                                                {},
-                                                {},
-                                                {}
-                                            ]
-                                        },
-                                        {
-                                            "items": [
-                                                {}
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "currentTag": "NewAnime"
-                        },
-                        "groupName": "Main",
-                        "name": "element_13",
-                        "originalName": "element_13",
-                        "pathID": "resources/Textures/comboFont.png",
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "type": 0
+                        "type": 1
                     }
                 ],
+                "name": "test"
+            },
+            {
+                "elements": [],
                 "name": "a"
             }
         ]

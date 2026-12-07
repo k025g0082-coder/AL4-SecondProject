@@ -10,6 +10,8 @@
 
 #include "EffectSequencer.h"
 
+#include "RenderTarget.h"
+
 
 #include "Camera.h"
 
@@ -151,7 +153,12 @@ public:
 		return GetCurrentSceneData()->hierarchyPanel_->GetHierarchyModelLayer(layerName);
 	}
 
-	
+	/// <summary>
+	/// エディターで生成したカメラのポインタを取得
+	/// </summary>
+	/// <param name="cameraName">カメラ名</param>
+	/// <returns>なかったらNull</returns>
+	static Camera* FindCameraInHierarchy(std::string cameraName);
 
 
 
@@ -201,6 +208,8 @@ public:
 	const ImVec2& GetMainViewPos() { return mainViewPos; }
 	const ImVec2& GetMainViewSize() { return mainViewSize; }
 
+	RenderTarget& GetSelectedCameraNodeRT() { return selectedCameraNodeRT_; }
+
 private:
 
 	// エディターモードか
@@ -231,7 +240,7 @@ private:
 
 
 	// 判定用のAABB描画するか
-	bool isDrawAABB_ = true;
+	bool isDrawDebugLine_ = true;
 	
 
 	// マウス座標
@@ -265,6 +274,10 @@ private:
 
 	// 非選択時のカメラ移動
 	void FreeMoveCamera();
+
+	
+	// カメラノード選択時の、サブパネルのカメラの描画先RenderTarget
+	RenderTarget selectedCameraNodeRT_;
 
 
 	// ヒエラルキーパネルからもらう情報
@@ -315,19 +328,28 @@ private:
 	//　アセット一覧用
 	void AssetsTab(bool& show);
 
+	//　フォント一覧用
+	void FontsTab(bool& show);
+	Text previewText_;
+
+
+	// カメラノード用
+	void CameraTab();
+
+
 	// エフェクトエディタ
 	void EffectEditorTimeLine();
 	EffectSequencer effectSequencer_;
 
 
-	// 選択中のモデルのView更新
-	void SelectModelUpdateView();
+	// 選択中のノードのView更新
+	void SelectNodeUpdateView();
 
-	// 選択中のモデルのワールドトランスフォーム
-	WorldTransform* selectedModelWorldTransform_ = nullptr;
+	// 選択中のノードのワールドトランスフォーム
+	WorldTransform* selectedNodeWorldTransform_ = nullptr;
 
 	// 距離
-	float selectedModelLength_ = 0.0f;
+	float selectedNodeLength_ = 0.0f;
 
 	// との球面座標系の色イロ
 	float selectedSphereTheta_;

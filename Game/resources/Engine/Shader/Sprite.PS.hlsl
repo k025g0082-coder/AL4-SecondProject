@@ -29,6 +29,6 @@ PixelShaderOutput main(VertexShaderOutput input)
     
     // 色を乗算
     output.color = material.color * texColor;
-    
+        
     return output;
 }

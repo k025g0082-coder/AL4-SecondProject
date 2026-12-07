@@ -19,12 +19,15 @@ struct StageSection {
 	void Initialize();
 	void RenameStage(std::string stageName);
 
+	// テキスト等置き換え
+	void ElementUpdate();
+
 	bool isInited_ = false;
 
 	UIElement* stageUIElement_ = nullptr;			  // UIElementのPrefabのアドレス
 	std::string stageName_ = "stage";				  // ステージ名
 	std::string jsonPath_ = "";						  // ステージのjsonPath
-	float clearTime_ = 0.0f;						  // 最短クリアタイム
+	float clearTime_ = -1.0f;						  // 最短クリアタイム
 	int evaluation_ = 0;							  // 星３段階ちゅうの評価
 
 	Vector3 stageSeqtionPos_ = { 0.0f, 0.0f, 0.0f };  // ステージセクションの座標
@@ -41,9 +44,30 @@ public:
 
 	void Init() override;
 	void Update(Input* input) override;
-	void Draw() override;
+	void Draw(Camera& camera) override;
 
-	
+	/// <summary>
+	/// ステージ名から、ステージデータ取得
+	/// </summary>
+	/// <param name="stageName">ステージ名</param>
+	/// <returns></returns>
+	static StageSection* GetStageSection(std::string stageName) {
+		for (auto& stage : stageList_) {
+			if (stage.stageName_ == stageName) {
+				return &stage;
+			}
+		}
+		return nullptr;
+	}
+
+	// 全ステージデータのセーブ
+	static void SaveStageData();
+
+	// フェーズ
+	enum class Phase {
+		kTitle,
+		kSelect
+	};
 
 	int timer = 0;
 
@@ -51,22 +75,36 @@ public:
 
 private:
 
+	Phase phase_ = Phase::kTitle;
+	float phaseTimer_ = 0.0f;
+	uint32_t phaseStep_ = 0;
+
+
+	// リセット
 	void Reset();
+	bool isSceneInit_ = false;
 
 	// セーブデータ保存先
-	const std::string kSaveDataJsonPath_ = "resources/saveData.json";
+	static const std::string kSaveDataJsonPath_;
 
 	Camera camera;
 
 	Sprite sprite;
 	Model* model = nullptr;
+
 	Model* modelField = nullptr;
+	Vector3 kModelFieldScale_ = { 2.5f,2.5f,2.5f };
 
 	Model* playerModel_ = nullptr;
 
-	// セーブデータの読み書き
+
+	void PhaseTitleUpdate();
+	void PhaseSelectUpdate();
+
+
+	// 全ステージデータのロード
 	void LoadStageData();
-	void SaveStageData();
+
 
 
 	// ステージセクションの初期化
@@ -82,7 +120,7 @@ private:
 	Vector2 kStageSectionOriginOffset_ = { 0.0f,0.0f };	     		// UISectionの開始位置オフセット
 
 	Vector3 kStageSectionUIElementOffset_ = { 0.0f, 1.0f, 0.0f };							// UIElementPrefabの位置オフセット
-	Vector3 kStageSectionGroundOffset_ = { 0.0f,-5.0f,0.0f };		// 下の地面の位置オフセット
+	Vector3 kStageSectionGroundOffset_ = { 0.0f,-6.0f,0.0f };		// 下の地面の位置オフセット
 
 
 	// Targetカメラ地点
@@ -106,7 +144,7 @@ private:
 	// ステージ名にちなんでJsonPathを設定
 	void SetJsonPath(StageSection& stage);
 
-	std::vector<StageSection> stageList_;
+	static std::vector<StageSection> stageList_;
 
 	int currentStageIndex_ = 0;
 	int prevStageIndex_ = 0;

@@ -21,6 +21,10 @@
 
 void Player::Initialize()
 {
+	//
+	beginPosition_ = worldTransform.translation_;
+
+
 	model_->ChangeAnimeIndex((int)animePhase_);
 
 	// 体力
@@ -339,14 +343,14 @@ void Player::Update()
 	}
 }
 
-void Player::Draw()
+void Player::Draw(Camera& camera)
 {
 	// 共通
-	GameObject::Draw();
+	GameObject::Draw(camera);
 
 	// 構え時だけ銃を描画
 	if (phase_ == Phase::kAim) {
-		gunModel_->Draw(gunWorld_, *Scene::GetSceneCamera());
+		gunModel_->Draw(gunWorld_, camera);
 	}
 
 	// HPバー

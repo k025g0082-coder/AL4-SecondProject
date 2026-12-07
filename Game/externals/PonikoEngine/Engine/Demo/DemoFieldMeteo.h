@@ -16,7 +16,7 @@ public:
 
     void Initialize(Model* model, Vector3 pos , ParticleParam& meteoEmitParam, ParticleParam& meteoBreakEmitParam);
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
     // 破壊
     void Break();

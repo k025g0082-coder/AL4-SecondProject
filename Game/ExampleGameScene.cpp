@@ -99,7 +99,7 @@ void ExampleGameScene::Update(Input* input) {
 	timer++;
 
 }
-void ExampleGameScene::Draw() {
+void ExampleGameScene::Draw(Camera& camera) {
 
 	text.SetFontSize(10);
 //	text.drawString("Event: 条件はtimer >= 180", { 0,0 });

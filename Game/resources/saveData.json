@@ -2,16 +2,16 @@
     "saveData": {
         "stageList": [
             {
-                "clearTime": 0.0,
-                "evaluation": 0,
-                "jsonPath": "resources/Scene/Field/stage/stage1.json",
-                "stageName": "stage1"
+                "clearTime": 0.10999999940395355,
+                "evaluation": 3,
+                "jsonPath": "resources/Scene/Field/stage/Tutorial.json",
+                "stageName": "Tutorial"
             },
             {
-                "clearTime": 0.0,
-                "evaluation": 0,
-                "jsonPath": "resources/Scene/Field/stage/stage2.json",
-                "stageName": "stage2"
+                "clearTime": 16.489999771118164,
+                "evaluation": 3,
+                "jsonPath": "resources/Scene/Field/stage/stage-grass.json",
+                "stageName": "広めの草原"
             }
         ]
     }

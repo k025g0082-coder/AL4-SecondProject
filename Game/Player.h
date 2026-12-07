@@ -22,7 +22,7 @@ public:
 
     void Initialize() override;
     void Update() override;
-    void Draw() override;
+    void Draw(Camera& camera) override;
 
     // ***
     void onCollision(FieldObject* other, CollisionResult result) override {
@@ -94,7 +94,19 @@ public:
 
     bool& IsMuteki() { return isMuteki_; }
 
+    // 落ちたらリスポーン
+    void FalledRespown() {
+		worldTransform.translation_ = beginPosition_;
+		velocity_ = { 0,0,0 };
+		phase_ = Phase::kStill;
+		model_->ChangeAnimeIndex((int)AnimePhase::kStill); 
+    }
+
 private:
+
+    // 最初位置
+    Vector3 beginPosition_;
+
 
     // 体力バー
     Sprite hpBarFront_;

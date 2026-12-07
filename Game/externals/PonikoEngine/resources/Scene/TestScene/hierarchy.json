@@ -36,9 +36,59 @@
                 "isView": true,
                 "name": "a",
                 "type": 1
+            },
+            {
+                "isView": true,
+                "name": "Cameras",
+                "type": 2
             }
         ],
-        "ModelProperties": []
+        "ModelProperties": [
+            {
+                "layerName": "Cameras",
+                "name": "testCamera",
+                "transform": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.15941625833511353,
+                        0.48796039819717407,
+                        -1.37356698513031
+                    ]
+                },
+                "type": 1
+            },
+            {
+                "layerName": "Cameras",
+                "name": "cameraa",
+                "transform": {
+                    "rotation": [
+                        0.003117428859695792,
+                        0.06146688386797905,
+                        -0.05252412334084511
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.30815768241882324,
+                        0.0,
+                        -55.11273956298828
+                    ]
+                },
+                "type": 1
+            }
+        ]
     },
     "PointLights": {
         "count": 0

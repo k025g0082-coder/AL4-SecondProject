@@ -19,8 +19,8 @@ class Enemy : public FieldObject
 public:
 
     // FieldObjectの引数をリレーする
-    Enemy(Model* model, Model* gunModel, Camera* camera, const GameObjectData& data_, nlohmann::json* json)
-        : FieldObject(model, camera, data_, json)
+    Enemy(Model* model, Model* gunModel, const GameObjectData& data_, nlohmann::json* json)
+        : FieldObject(model, data_, json)
     {
         //
         gunModel_ = gunModel;
@@ -44,7 +44,7 @@ public:
 
     virtual void Initialize() = 0;
     virtual void Update() = 0;
-    virtual void Draw() = 0;
+    virtual void Draw(Camera& camera) = 0;
 
     /* 
         敵フェーズ
@@ -279,7 +279,7 @@ public:
     /* 基底クラスと同じ処理をしたい場合・・書かなくてよい */
     void Initialize();
     void Update();
-    void Draw();
+    void Draw(Camera& camera);
 
 
     // プレイヤーに当たった時

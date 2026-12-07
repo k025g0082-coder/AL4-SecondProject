@@ -35,7 +35,7 @@ public:
 	/// <summary>
 	/// 各Sceneクラス内の描画
 	/// </summary>
-	virtual void Draw() = 0;
+	virtual void Draw(Camera& camera) = 0;
 
 	/// <summary>
 	/// ゲーム開始のシーン
