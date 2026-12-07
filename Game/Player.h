@@ -7,6 +7,7 @@
 #include "HierarchyPanel.h"
 
 #include "Collision.h"
+#include "Input.h"
 
 #include "Sprite.h"
 #include "Particle.h"
@@ -118,9 +119,60 @@ private:
     Vector2 kHpBarPositionOffset_ = { 654.0f,602.0f };
 
     /*
-    bool isDeath_ = false;
-    float deathTimer_ = 0.0f;
+        投げる - 曲線描画の設定’ｓ
     */
+    Model* throwSphereModel_ = nullptr;
+
+    static constexpr int kMaxCurveSteps = 60;           // 曲線の最大ステップ数
+    static constexpr int kCurveDrawStep = 3;            // 投げるときの表示いくつにするか
+    std::vector < WorldTransform > throwSphereWorld_;  // いちいちワールド座標　めんどくせええ
+
+
+    float throwDirection_ = 0.0f;                    // 投げる向き。0基準
+
+    float throwBasePower = 8.0f;                         // 投げる強さのベース。スティック触っていない場合はこれ
+    float throwBaseUpwardForce = 8.0f;                   // 上向きに放り投げる力のベース。スティック触っていない場合はこれ
+
+    Vector3 throwOffsetPosition_ = { 0, 1.0f, 0 };   // 曲線開始のオフセット座標
+    Vector3 throwGravity_ = { 0,-20.0f,0 };          // 曲線の重力
+
+    // follow用
+    Vector3 targetDirection_;
+    Vector3 currentThrowVelocity_;
+
+    std::vector<Vector3> throwPoints_;   // 曲線の点
+
+
+    /// <summary>
+    /// 投げる方向を返す
+    /// </summary>
+    /// <param name="velocity">キーやスティックなどの、０．０ｆ～１．０ｆ</param>
+    /// <returns></returns>
+    Vector3 GetThrowDirection(Vector2 velocity);
+
+    // スティック
+    Vector2 GetStickVelocity() { 
+        return Input::GetInstance()->GetRightStick();
+    }
+
+    // キー
+    Vector2 GetKeyVelocity();
+    bool isThrowing_ = false;
+
+ 
+   // カーブポイントのリストゲット
+    std::vector<Vector3> GetCurvePoints(
+        const Vector3& startPos,
+        const Vector3& velocity,
+        const Vector3& gravity = Vector3(0.0f, -20.0f, 0.0f),
+        float groundY = 0.0f,
+        float timeStep = 0.05f,
+        int maxSteps = 60
+    );
+
+    // カーブ描画
+    void DrawCurve(const std::vector<Vector3>& points);
+
 
     // ★むてき★
     bool isMuteki_ = false;

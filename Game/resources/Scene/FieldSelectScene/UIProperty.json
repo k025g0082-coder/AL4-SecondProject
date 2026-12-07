@@ -463,7 +463,7 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "pop"
+                            "currentTag": "exit"
                         },
                         "groupName": "Main",
                         "name": "logo2",
@@ -477,11 +477,11 @@
                         "rotation": [
                             0.0,
                             0.0,
-                            -0.10032463073730469
+                            -0.10566315054893494
                         ],
                         "scale": [
-                            2.095444440841675,
-                            2.095444440841675,
+                            0.0,
+                            0.0,
                             1.0
                         ],
                         "type": 0
@@ -568,14 +568,14 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "pop"
+                            "currentTag": "exit"
                         },
                         "groupName": "Main",
                         "name": "titleBar",
                         "originalName": "titleBar",
                         "pathID": "",
                         "position": [
-                            1008.33642578125,
+                            1554.9964599609375,
                             601.1883544921875,
                             0.0
                         ],

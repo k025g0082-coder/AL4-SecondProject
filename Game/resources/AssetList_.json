@@ -55,6 +55,11 @@
                 "folderName": "Main",
                 "isView": true,
                 "pathId": "resources/Models/kenney_tower-defense-kit/ufo.obj"
+            },
+            {
+                "folderName": "Main",
+                "isView": true,
+                "pathId": "resources/Models/skydome/SkyDome.obj"
             }
         ]
     },

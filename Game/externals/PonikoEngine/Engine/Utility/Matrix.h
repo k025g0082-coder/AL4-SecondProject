@@ -78,16 +78,15 @@ Vector3 Multiply(const Vector3& v, float scalar);
 // 　内積
 float Dot(const Vector3& v1, const Vector3& v2);
 // 長さ
+float Length(const Vector2& v);
 float Length(const Vector3& v);
 
 
 // 正規化
 float Normalize(float value, float min, float max);
 
-// 正規化
+Vector2 Normalize(const Vector2& v);
 Vector3 Normalize(const Vector3& v);
-
-// 正規化
 Vector4 Normalize(const Vector4& v);
 
 

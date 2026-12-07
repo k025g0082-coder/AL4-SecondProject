@@ -2,6 +2,8 @@
 
 #include "WinApp.h"
 
+#include "Editor.h"
+
 #include "UIManager.h"
 #include "Player.h"
 
@@ -27,17 +29,14 @@ void FieldSelectScene::Init()
 	//
 	Scene::SetSceneCamera(&camera);
 
+
 	// カメラ
 	camera.Initialize();
 
-	//camera.GetWorldPosition().z = -25.0f;
-	camera.GetWorldPosition().y = -25.0f;
-	camera.GetWorldPosition().z = 15.0f;
-
-	// Editor側から初期カメラ位置情報を引っ張ってくる?
-
-
-
+	// Editor側から初期カメラ位置情報を引っ張ってくる
+	if (auto it = Editor::FindCameraInHierarchy("TitleSceneCamera")) {
+		camera.SetCamera(*it);
+	}
 
 
 	// プレイヤーモデル

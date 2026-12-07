@@ -294,6 +294,7 @@ xcopy /E /I /Y "$(ProjectDir)resources\Engine" "C:\Users\k025g\Desktop\source\Po
     <ClCompile Include="Engine\Editor\Editor.cpp" />
     <ClCompile Include="Engine\Editor\EditorGrid.cpp" />
     <ClCompile Include="Engine\ExtarnalManager\EffeckseerManager.cpp" />
+    <ClCompile Include="Engine\Utility\WorldTransform.cpp" />
     <ClCompile Include="Engine\Vfx\Effect.cpp" />
     <ClCompile Include="Engine\Vfx\EffectManager.cpp" />
     <ClCompile Include="Engine\Vfx\EffectSequencer.cpp" />

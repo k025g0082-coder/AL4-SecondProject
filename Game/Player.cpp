@@ -9,6 +9,8 @@
 
 #include "SceneComponentLoader.h"
 
+#include "DebugLine.h"
+
 #include "EffectManager.h"
 #include "ExampleEffect.h"
 
@@ -21,6 +23,18 @@
 
 void Player::Initialize()
 {
+	//
+	throwSphereModel_ = Model::CreateOBJ("resources/Models/playerThrow/throwSphere.obj");
+
+	// World初期化
+	for (int i = 0; i < kMaxCurveSteps / kCurveDrawStep; i++)
+	{
+		WorldTransform& world = throwSphereWorld_.emplace_back();
+
+		world.Initialize();
+	}
+
+
 	//
 	beginPosition_ = worldTransform.translation_;
 
@@ -310,13 +324,74 @@ void Player::Update()
 		velocity_.y = 0.0f;
 	}
 
-
 	/*
-		カメラの回転に合わせて自機回転(Follow)
-	*/
-	/*worldTransform.rotation_.y = Follow( worldTransform.rotation_.y,
-		-CameraController::GetCamera().GetSpherical().phi, 2.5f, Timer::GetDeltaTime());*/
+		正面に爆弾投げ
 
+		キー・・SHIFT　＋　JKLIで横縦調整、離して投げる
+		ｺﾝﾄﾛｰﾗ・・Lボタン　＋　右スティックｘ、ｙで調整、投げる
+
+	*/
+	const float kThrowDirectionSpeed = 0.001f;
+	const float kThrowPowerSpeed = 0.1f;
+
+	if (Input::GetInstance()->PushKey(DIK_LSHIFT) ||
+		Input::GetInstance()->PushButton(XINPUT_GAMEPAD_LEFT_SHOULDER)// ゲームパッドはL
+		)
+	{
+		// スティックから投げる方向を貰う
+
+		isThrowing_ = false;
+
+		Vector2 velosity;
+
+		// まずは右スティックを取得
+		velosity = GetStickVelocity();
+
+		// 入力の大きさ
+		magnitude = std::sqrtf(
+			velosity.x * velosity.x +
+			velosity.y * velosity.y
+		);
+		if (magnitude < 0.1f) magnitude = 0;// 一定の大きさ未満は切り捨てる
+
+
+		// 右スティック入力が入ってなかったら
+		if (magnitude == 0) {
+			velosity = GetKeyVelocity();// 代わりにキー入力
+		}
+
+		// 入力入ってたら
+		if (velosity.x != 0.0f || velosity.y != 0.0f) {
+			isThrowing_ = true;
+		}
+
+		// 投げる角度を得る
+		targetDirection_ = GetThrowDirection(velosity);
+
+
+		// 補完
+		currentThrowVelocity_ = Follow(currentThrowVelocity_, targetDirection_, 10.1f, Timer::GetDeltaTime());
+
+
+		float groundY = -1.0f;// 地面Y（フィールドによって変わる？）
+
+		// 曲線情報にある点の取得
+		throwPoints_ = GetCurvePoints(
+			worldTransform.translation_ + throwOffsetPosition_,
+			currentThrowVelocity_,
+			throwGravity_,
+			groundY, 0.05f,
+			kMaxCurveSteps
+		);
+	}
+	else {
+		isThrowing_ = false;
+	}
+
+	// 離された
+	if (Input::GetInstance()->ReleaseKey(DIK_LSHIFT)) {
+
+	}
 
 
 	/*
@@ -341,6 +416,7 @@ void Player::Update()
 
 		
 	}
+
 }
 
 void Player::Draw(Camera& camera)
@@ -352,6 +428,10 @@ void Player::Draw(Camera& camera)
 	if (phase_ == Phase::kAim) {
 		gunModel_->Draw(gunWorld_, camera);
 	}
+	
+	// 曲線描画
+	DrawCurve(throwPoints_);
+
 
 	// HPバー
 	if (hp > 0) {
@@ -445,6 +525,11 @@ void Player::ImGuiView()
 	ImGui::DragInt("hp", &hp, 1,0,hpMax);
 	ImGui::DragFloat3("GunModelPositionOffset", &gunPositionOffset_.x, 0.1f);
 	ImGui::DragFloat2("kHpBarPositionOffset", &kHpBarPositionOffset_.x, 1.0f);
+	ImGui::Separator();
+	ImGui::DragFloat("throwPower", &throwBasePower, 1.0f);
+	ImGui::DragFloat("throwUpwardForce", &throwBaseUpwardForce, 1.0f);
+	ImGui::DragFloat3("throwOffsetPosition", &throwOffsetPosition_.x, 0.1f);
+	ImGui::DragFloat3("throwGravity_", &throwGravity_.x, 0.1f);
 
 	if (ImGui::Button("Save")) {
 
@@ -466,8 +551,154 @@ void Player::ImGuiView()
 }
 
 
+/*
+	== X軸 - 角度 ==
 
-/* 
+	０）右スティックの移動量ゲット
+	１）プレイヤーの前方向とる
+	２）前方向に、右スティックのX成分のみを右方向を掛けて向きを計算
+
+	== Y軸 - 飛ばす高さ、深さ ==
+
+	０）ベース（傾けてない時）のに,倍率をそれぞれかけて求める
+	１）
+
+*/
+Vector3 Player::GetThrowDirection(Vector2 velosity)
+{
+	/*
+		X軸 - 角度
+	*/
+
+	// 前方向
+	Vector3 forward = -Vector3{
+		worldTransform.matWorld_.m[0][0],
+		worldTransform.matWorld_.m[0][1],
+		worldTransform.matWorld_.m[0][2],
+	};
+
+	// 右方向
+	Vector3 right = {
+		forward.z,
+		0.0f,
+		-forward.x
+	};
+
+	/*
+		投げる方向
+	*/
+	float kStickAmp = 2.0f;// 投げる方向の最大の幅。倍率
+
+	Vector3 direction = Normalize(forward + (right * velosity.x * kStickAmp));
+	
+
+	/*
+		Y軸 - 飛ばす高さ、深さ
+	*/
+	float kStickThrowPowerAmp = 3.0f;			// 投げる力の最大の幅。倍率
+	float kStickThrowUpwardForceAmp = 2.0f;		// 投げる力の最大の幅。倍率
+
+	//
+	float throwPower	   = throwBasePower + velosity.y * kStickThrowPowerAmp;
+	float throwUpwardForce = throwBaseUpwardForce + velosity.y * kStickThrowUpwardForceAmp;
+
+
+	// 最終的な投げる方向
+	Vector3 Dir = (direction * throwPower) + Vector3{ 0.0f, throwUpwardForce, 0.0f };
+
+
+	return Dir;
+}
+
+
+Vector2 Player::GetKeyVelocity()
+{
+	auto input = Input::GetInstance();
+
+	// 毎フレーム 0.0f（ニュートラル）で初期化 ＝ 離したら自動で戻る
+	float keyX = 0.0f;
+	float keyY = 0.0f;
+
+	if (input->PushKey(DIK_RIGHT)) { keyX += 1.0f; }
+	if (input->PushKey(DIK_LEFT)) { keyX -= 1.0f; }
+
+	if (input->PushKey(DIK_UP)) { keyY += 1.0f; }
+	if (input->PushKey(DIK_DOWN)) { keyY -= 1.0f; }
+
+	// 斜め押しのため正規化
+	Vector2 stick = { keyX, keyY };
+
+	if (Length(stick) > 1.0f) {
+		stick = Normalize(stick);
+	}
+
+	return stick;
+}
+
+std::vector<Vector3> Player::GetCurvePoints(const Vector3& startPos, const Vector3& velocity, const Vector3& gravity, float groundY, float timeStep, int maxSteps)
+{
+
+	std::vector<Vector3> linePoints;
+	linePoints.reserve(maxSteps); // メモリ再確保を防いで高速化
+
+	for (int i = 0; i < maxSteps; ++i) {
+		float t = i * timeStep;
+
+		// t秒後の座標を計算
+		Vector3 pos = startPos + (velocity * t) + (gravity * 0.5f * t * t);
+		linePoints.push_back(pos);
+
+		// 地面に到達したら計算終了（最初のフレーム i=0 は無視する）
+		if (i > 0  && pos.y <= groundY) {
+			break;
+		}
+	}
+
+	return linePoints;
+	
+}
+
+void Player::DrawCurve(const std::vector<Vector3>& points)
+{
+	
+	// DebugLine描画
+	for (size_t i = 0; i + 1 < points.size(); ++i)
+		{
+
+		auto point     = points[i];
+		auto nextPoint = points[i + 1];
+
+		// [0]->[1] , [1]->[2]..と線を引く
+		DebugLine::GetInstance()->AddLine(
+			point,
+			nextPoint,
+			Vector4{ 1.0f,0,0,1.0f }//	赤
+		);
+	}
+	
+	if (!isThrowing_) return;
+
+	// 0番目（プレイヤーの体の中）は飛ばし、3個おきに間引いて配置する
+	const size_t step = kCurveDrawStep;
+	size_t modelIndex = 0;
+
+	for (size_t i = step; i < points.size(); i += step)
+	{
+		WorldTransform& world = throwSphereWorld_.at(modelIndex);
+
+		// 座標をセットして行列更新（使い回せる1個のWorldTransformでOK）
+		world.translation_ = points[i];
+		world.scale_ = { 0.5f,0.5f,0.5f };// 調整
+
+		world.UpdateMatrix();
+
+		// モデル描画
+		throwSphereModel_->Draw(world, *Scene::GetSceneCamera());
+		modelIndex++;
+	}
+}
+
+/*
 	弾発射
 */
 void Player::Bullet()

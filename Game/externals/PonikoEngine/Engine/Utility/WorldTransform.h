@@ -36,6 +36,18 @@ struct WorldTransform : public BaseTransform {
 		}
 	};
 
+	
+	// 前方向を得る
+	Vector3 GetFoward();
+
+	// 右方向を得る
+	Vector3 GetRight();
+
+	// 上方向を得る
+	Vector3 GetUp();
+
+
+
 	TransformationMatrix* mvpData_ = nullptr;
 
 	// imgui用
