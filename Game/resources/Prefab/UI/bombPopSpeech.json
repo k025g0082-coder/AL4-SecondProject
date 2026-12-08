@@ -1,0 +1,232 @@
+[
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "pop",
+                    "durationFrames": 71.0,
+                    "isLoop": false,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 7,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 17,
+                                            "value": {
+                                                "x": 0.4000000059604645,
+                                                "y": 0.4000000059604645,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 6,
+                                            "frame": 40,
+                                            "value": {
+                                                "x": 0.4021351933479309,
+                                                "y": 0.4021351933479309,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 60,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 70,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 7,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": -0.902999997138977
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 24,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 0.0
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "pop"
+        },
+        "groupName": "Main",
+        "name": "bombPopSpeech",
+        "originalName": "bombPopSpeech",
+        "pathID": "resources/Textures/speech.png",
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.0,
+            0.0,
+            1.0
+        ],
+        "sprite": {
+            "anchor": 1,
+            "anchorOffset": [
+                0.0,
+                0.0
+            ],
+            "materialColor": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "type": 0
+    },
+    {
+        "animationData": {
+            "animations": [
+                {
+                    "animationName": "pop",
+                    "durationFrames": 60.0,
+                    "isLoop": false,
+                    "tracks": [
+                        {
+                            "items": [
+                                {},
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 7,
+                                            "frame": 0,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 1.0
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 20,
+                                            "value": {
+                                                "x": 1.0,
+                                                "y": 1.0,
+                                                "z": 1.0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "keyFrames": [
+                                        {
+                                            "easingType": 0,
+                                            "frame": 12,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": -0.15000000596046448
+                                            }
+                                        },
+                                        {
+                                            "easingType": 0,
+                                            "frame": 25,
+                                            "value": {
+                                                "x": 0.0,
+                                                "y": 0.0,
+                                                "z": 0.0
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "items": [
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "currentTag": "pop"
+        },
+        "groupName": "Main",
+        "name": "element_7",
+        "originalName": "element_7",
+        "parent": "bombPopSpeech",
+        "pathID": "resources/Textures/speechNice.png",
+        "position": [
+            12.378277778625488,
+            24.756385803222656,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sprite": {
+            "anchor": 1,
+            "anchorOffset": [
+                0.0,
+                0.0
+            ],
+            "materialColor": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "type": 0
+    }
+]

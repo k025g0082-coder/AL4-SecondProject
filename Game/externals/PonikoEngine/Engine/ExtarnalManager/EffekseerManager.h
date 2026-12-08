@@ -25,8 +25,6 @@ public:
     void Update();
     void Draw();
 
-    Effekseer::EffectRef LoadEffect(const std::u16string& path);
-
     // 再生
     void Play(std::string tag, Vector3 v)
     {
@@ -36,7 +34,6 @@ public:
         }
 
         manager_->Play(effectDirectories[tag], v.x, v.y, v.z);
-       /* return manager_->Play(effect, v.x, v.y, v.z);*/
     }
 
     std::map< std::string, Effekseer::EffectRef> effectDirectories;
@@ -51,14 +48,9 @@ public:
 
         effectDirectories[tag] =
             EffekseerManager::GetInstance()->LoadEffect(
-                std::u16string(effectPath.begin(), effectPath.end()).c_str()
+                ConvertToU16String(effectPath)// u16Stringに変換する
             );
     }
-
-    void SetCamera(
-        Camera* cam,
-        const Effekseer::Matrix44& projection,
-        const Effekseer::Matrix44& camera);
 
     Effekseer::ManagerRef GetManager() {
         return manager_;
@@ -83,6 +75,13 @@ public:
     }
 
 private:
+
+    // 読み込み
+    Effekseer::EffectRef LoadEffect(const std::u16string& path);
+
+    // std::string を std::u16string に変換する関数
+    std::u16string ConvertToU16String(const std::string& str);
+
     Effekseer::ManagerRef manager_;
     EffekseerRenderer::RendererRef renderer_;
 

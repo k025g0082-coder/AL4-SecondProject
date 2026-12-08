@@ -112,7 +112,7 @@ public:
 	/// <param name="layerName">レイヤー名</param>
 	/// <param name="element">削除するエレメントのあどれす</param>
 	void DeleteUIElement(std::string layerName, UIElement* element);
-
+	void DeleteUIElement(UIElement* element);
 	
 	// アニメーション補間
 	void UpdateElementAnimation(UIElement* element);
@@ -137,8 +137,12 @@ public:
 
 
 	// 選択中のエレメント
-	UIElement* GetSelectedElement() {
-		return selectedElemet_;
+	UIElement* GetSelectedElement() { return selectedElemet_; }
+
+	//
+	void SetSelectedElement(UIElement* e) {
+		selectedElemet_ = e;
+		currentSceneUIData_->sequencer_.SetUIElementAnimationData(*e);
 	}
 
 

@@ -4,12 +4,16 @@
 #include "Editor.h"
 #include "HierarchyPanel.h"
 
+#include "EffekseerManager.h"
+
 #include "GameObject.h"
 
 #include "CameraController.h"
 
 #include "FieldObjectFactory.h"
 #include "PostEffectManager.h"
+
+#include "SoundManager.h"
 
 #include "ImGuiManager.h"
 #include "UIManager.h"
@@ -27,6 +31,7 @@
 #include "timer.h"
 
 std::vector<Bullet> Field::bullets_;
+std::vector<Bomb> Field::bombs_;
 
 #include <utility>
 #include <algorithm>
@@ -35,6 +40,7 @@ std::vector<Bullet> Field::bullets_;
 std::unordered_map<uint32_t, FieldObject*> Field::uniqueIdMap_;
 
 Model* Field::bulletModel_ = nullptr;
+Model* Field::bombModel_ = nullptr;
 
 /*
 	シーンを登録する
@@ -83,6 +89,10 @@ void Field::Init()
 	*/
 	Reset();
 
+	// 音
+	SoundManager::GetInstance()->LoadFile("stageStart", "resources/Sound/se/stageStart.mp3");
+	SoundManager::GetInstance()->LoadFile("stageClear", "resources/Sound/se/stageClear.mp3");
+	SoundManager::GetInstance()->LoadFile("stageGameover", "resources/Sound/se/stageGameover.mp3");
 
 	camera_.Initialize();
 
@@ -100,6 +110,13 @@ void Field::Init()
 	/* 弾 */
 	bulletModel_ = Model::CreateOBJ("resources/Models/bullet/bullet.obj");
 
+	/* 爆弾 */
+	bombModel_ = Model::CreateOBJ("resources/Models/playerThrow/bomb.obj");
+
+	/*
+		エフェクト読み込み
+	*/
+	EffekseerManager::GetInstance()->Region("bomb", "resources/Effect/bomb.efkefc");
 
 	// カメラコントローラー初期化
 	CameraController::GetInstance()->Initialize();
@@ -238,19 +255,6 @@ void Field::Update(Input * input)
 	
 	*/
 
-	// 時間経過
-	if (phase_ == Phase::kGame) {
-		remainingSecondTime_ -= Timer::GetDeltaTime();
-	}
-	
-	if (remainingSecondTime_ <= 0.0f) { remainingSecondTime_ = 0.0f; }
-
-
-	// 時間切れでゲームオーバー
-	if (!player_->IsMuteki() && remainingSecondTime_ == 0.0f) {
-		ChangePhaseRequest(Phase::kGameover);
-	}
-
 
 	/*
 		UI更新
@@ -377,20 +381,18 @@ void Field::Update(Input * input)
 		ToBulletCollisionAllCharactor(bullet);
 	}
 
+	/*
+		爆弾 - 更新
+	*/
+	for (Bomb& bomb : bombs_) {
 
-	// もしdeleteフラグがtrueなら削除
-	//std::erase_if(
-	//	enemys_, [](std::unique_ptr<Enemy>& obj) {
+		bomb.Update();
 
-	//		if (auto it = obj.get()->IsDelete()) {
+		// 地面とAABB接触判定
+		ToBombCollisionAllCharactor(bomb);
+	}
 
-	//			// 連携元のヒエラルキを消す
-	//			//Editor::GetInstance()->GetCurrentSceneData()->hierarchyPanel_->DeleteHierarchyNode(obj->GetHierarchy());
 
-	//			return it;
-	//		}
-	//	}
-	//);
 	std::erase_if(
 		blocks_, [](std::unique_ptr<FieldObject>& obj) {
 			return obj.get()->IsDelete();
@@ -411,7 +413,11 @@ void Field::Update(Input * input)
 			return b.IsDelete();
 		}
 	);
-
+	std::erase_if(
+		bombs_, [](Bomb& b) {
+			return b.IsDelete();
+		}
+	);
 
 #ifdef USE_IMGUI
 	ImGui::Begin("FieldExample");
@@ -449,9 +455,14 @@ void Field::Update(Input * input)
 	if (ImGui::Button("一時停止解除")) {
 
 		SetPause(false);
+		// 音全やめ
+		SoundManager::GetInstance()->AllStopSound();
+	};
+	if (ImGui::Button("デバッグ用時間止め")) {
+
+		isStopRemindTime_ = !isStopRemindTime_;
 
 	};
-
 
 	if (ImGui::Button("イベント")) {
 		EventPanel::GetInstance()->PlayEvent("チュートリアル");
@@ -597,15 +608,6 @@ void Field::SetPause(bool b)
 void Field::TutorialUpdate()
 {
 
-	// ウインドウの閉じるボタンのトリガー発行
-	if (Input::GetInstance()->PushKey(DIK_LSHIFT) ||// 左SHIFT
-		Input::GetInstance()->PushButton(XINPUT_GAMEPAD_A)) {// ゲームパッドはA
-
-		EventPanel::GetInstance()->NotifyTrigger("button");
-
-	}
-
-
 	/* 
 		イベント側からのトリガーチェック
 	*/
@@ -615,14 +617,6 @@ void Field::TutorialUpdate()
 
 		tutorialPhaseIndex_++;//
 
-	}
-
-	// 一時停止
-	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPlay")) {
-		SetPause(false);
-	}
-	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPause")) {
-		SetPause(true);
 	}
 
 
@@ -714,6 +708,9 @@ void Field::ChangePhaseInitialize()
 		// 一時停止
 		SetPause(true);
 
+		// 音全やめ
+		SoundManager::GetInstance()->AllStopSound();
+
 		//
 		clearLogoUIElement_->PlayAnimation("pop");
 
@@ -722,6 +719,9 @@ void Field::ChangePhaseInitialize()
 
 		// 一時停止
 		SetPause(true);
+
+		// 音全やめ
+		SoundManager::GetInstance()->AllStopSound();
 
 		//
 		gameOverLogoUIElement_->PlayAnimation("pop");
@@ -785,6 +785,10 @@ void Field::PhaseStartUpdate()
 			// 表示
 			startUIElement_->PlayAnimation("pop");
 
+			// 音
+			SoundManager::GetInstance()->Play("stageStart");
+
+
 		}
 
 		break;
@@ -815,9 +819,48 @@ void Field::PhaseStartUpdate()
 */
 void Field::PhaseGameUpdate()
 {	
+
+	/*
+		EventPanelに、ウインドウの閉じる際のトリガー発行
+	*/
+	if (Input::GetInstance()->TriggerKey(DIK_LSHIFT) ||// 左SHIFT
+		Input::GetInstance()->TriggerButton(XINPUT_GAMEPAD_A)) {// ゲームパッドはA
+
+		EventPanel::GetInstance()->NotifyTrigger("button");
+
+	}
+	// 一時停止
+	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPlay")) {
+
+		SetPause(false);
+
+	}
+	if (EventPanel::GetInstance()->IsTriggeredByEvent("fieldPause")) {
+
+		SetPause(true);
+
+		// 音全やめ
+		SoundManager::GetInstance()->AllStopSound();
+
+	}
+
 	// チュートリアルの更新
 	TutorialUpdate();
 	
+
+	// 時間経過
+	if (!isStopRemindTime_)
+		remainingSecondTime_ -= Timer::GetDeltaTime();
+	
+
+	if (remainingSecondTime_ <= 0.0f) { remainingSecondTime_ = 0.0f; }
+
+
+	// 時間切れでゲームオーバー
+	if (!player_->IsMuteki() && remainingSecondTime_ == 0.0f) {
+		ChangePhaseRequest(Phase::kGameover);
+	}
+
 }
 
 /*
@@ -845,6 +888,9 @@ void Field::PhaseClearUpdate()
 		if (phaseTimer_ >= kBreakTime) {
 			phaseSectionStep_ = (int)ClearPhase::kStarFlick;
 			phaseTimer_ = 0.0f;//
+
+			// 音
+			SoundManager::GetInstance()->Play("stageClear");
 
 			//
 			clearLogoUIElement_->PlayAnimation("move");
@@ -901,7 +947,12 @@ void Field::PhaseClearUpdate()
 
 			// 星評価ゆらし
 			if (starEvaluation_ > 0) {
+
 				clearStarUIElement_->PlayAnimation("flick");
+
+				// 音
+				SoundManager::GetInstance()->Play("stageStarPop");
+
 			}
 
 			resultReturnUIElement_->PlayAnimation("pop");
@@ -980,6 +1031,10 @@ void Field::PhaseGameoverUpdate()
 			phaseSectionStep_ = (int)GameOverPhase::kUISelect;
 			phaseTimer_ = 0.0f;//
 
+			// 音
+			SoundManager::GetInstance()->Play("stageGameover");
+
+
 			//
 			gameOverLogoUIElement_->PlayAnimation("move");
 
@@ -1048,6 +1103,9 @@ void Field::Draw(Camera& camera)
 		bullet.Draw(camera);
 	}
 
+	for (Bomb& bomb : bombs_) {
+		bomb.Draw(camera);
+	}
 
 
 	for (const std::unique_ptr<FieldGimmick>& gmk : gimmicks_) {
@@ -1375,6 +1433,15 @@ void Field::AddBullet(Bullet::OwnerType type, Vector3 position, Vector3 velocity
 
 }
 
+void Field::AddBomb(Vector3 position, Vector3 velocity, Vector3 gravity)
+{
+	auto& bomb = bombs_.emplace_back();
+
+	// 初期化
+	bomb.Initialize(bombModel_, position, velocity, gravity);
+
+}
+
 
 void Field::RecordUniqueId(FieldObject* object)
 {
@@ -1472,6 +1539,38 @@ void Field::SetStarEvaluation()
 		starEvaluation_ = 0;
 	}
 
+}
+
+void Field::ToBombCollisionAllCharactor(Bomb& bomb)
+{
+
+	// 共通 - オブジェクトにあたると爆破
+	for (const std::unique_ptr<FieldObject>& block : blocks_) {
+
+		if (IsCollision(block->GetAABB(), bomb.GetAABB())) {
+
+			// 爆破！！！
+			bomb.ProcessBomb();
+
+			// 全敵が直径内にいたなら、大ダメージ
+			for (const std::unique_ptr<Enemy>& enemy : enemys_) {
+
+				if (enemy->IsDelete()) continue;
+
+				// 敵に被弾
+				if (Distance( bomb.GetWorldPosition(), enemy->GetWorldTransform().translation_ ) < Bomb::kBombRadius ) {
+
+ 					enemy->Damage(20);
+					
+					// ないす　表示
+					bomb.PopNiceSpeech();
+
+				}
+
+			}
+
+		}
+	}
 }
 
 void Field::ToBulletCollisionAllCharactor(Bullet& bullet)

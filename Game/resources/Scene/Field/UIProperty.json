@@ -2,7 +2,238 @@
     "UI": {
         "data": [
             {
-                "elements": [],
+                "elements": [
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "pop",
+                                    "durationFrames": 71.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 17,
+                                                            "value": {
+                                                                "x": 0.4000000059604645,
+                                                                "y": 0.4000000059604645,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 6,
+                                                            "frame": 40,
+                                                            "value": {
+                                                                "x": 0.4021351933479309,
+                                                                "y": 0.4021351933479309,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 60,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 70,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.902999997138977
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 24,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "pop"
+                        },
+                        "groupName": "Main",
+                        "name": "bombPopSpeech",
+                        "originalName": "bombPopSpeech",
+                        "pathID": "resources/Textures/speech.png",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "pop",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 20,
+                                                            "value": {
+                                                                "x": 1.0,
+                                                                "y": 1.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 12,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.15000000596046448
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 25,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "pop"
+                        },
+                        "groupName": "Main",
+                        "name": "element_7",
+                        "originalName": "element_7",
+                        "parent": "bombPopSpeech",
+                        "pathID": "resources/Textures/speechNice.png",
+                        "position": [
+                            12.378277778625488,
+                            24.756385803222656,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    }
+                ],
                 "name": "UI"
             },
             {
@@ -13,6 +244,7 @@
                                 {
                                     "animationName": "open",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -52,6 +284,7 @@
                                 {
                                     "animationName": "close",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -119,6 +352,19 @@
                             0.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -127,6 +373,7 @@
                                 {
                                     "animationName": "close",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -145,6 +392,7 @@
                                 {
                                     "animationName": "pop",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -241,6 +489,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -279,6 +528,19 @@
                             1.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -287,6 +549,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -353,6 +616,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -391,6 +655,19 @@
                             1.399999976158142,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -399,6 +676,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -465,6 +743,7 @@
                                 {
                                     "animationName": "pop",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -513,6 +792,7 @@
                                 {
                                     "animationName": "still",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -529,7 +809,7 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "still"
+                            "currentTag": "pop"
                         },
                         "groupName": "Main",
                         "name": "ClearWindow",
@@ -550,6 +830,19 @@
                             1.5,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -558,6 +851,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -624,6 +918,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -683,6 +978,1310 @@
                             }
                         },
                         "type": 1
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "pop",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 1.899999976158142,
+                                                                "y": 0.20000000298023224,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 12,
+                                                            "value": {
+                                                                "x": 1.899999976158142,
+                                                                "y": 1.7999999523162842,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "exit",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 2,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 1.899999976158142,
+                                                                "y": 1.7999999523162842,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 14,
+                                                            "value": {
+                                                                "x": 1.899999976158142,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 21,
+                                                            "value": {
+                                                                "x": 1.899999976158142,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "exit"
+                        },
+                        "groupName": "Main",
+                        "name": "bombWindow",
+                        "originalName": "bombWindow",
+                        "pathID": "resources/Textures/button_square_header_small_rectangle_screws_400x275.png",
+                        "position": [
+                            671.2808227539063,
+                            372.3646240234375,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.899999976158142,
+                            0.0,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "bombMsgText",
+                        "originalName": "bombMsgText",
+                        "parent": "bombWindow",
+                        "pathID": "",
+                        "position": [
+                            -4.834564208984375,
+                            84.27993774414063,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.5,
+                            0.5,
+                            1.0
+                        ],
+                        "text": {
+                            "anchor": 1,
+                            "fontName": "default",
+                            "text": "隠れている敵を倒そう！",
+                            "textLayout": {
+                                "isOutlineBlur": false,
+                                "outlineColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "outlineSize": 0,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "textSize": 10
+                            }
+                        },
+                        "type": 1
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "element_2",
+                        "originalName": "element_2",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/player.png",
+                        "position": [
+                            -117.5828857421875,
+                            24.03293228149414,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.10000000149011612,
+                            0.10000000149011612,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "page1_pop",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 20,
+                                                            "value": {
+                                                                "x": 0.699999988079071,
+                                                                "y": 0.699999988079071,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page3",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": -104.1715316772461,
+                                                                "y": -40.49364471435547,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 10,
+                                                            "value": {
+                                                                "x": -69.00959014892578,
+                                                                "y": -64.20114135742188,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 20,
+                                                            "value": {
+                                                                "x": -20.365833282470703,
+                                                                "y": -78.93824005126953,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 34,
+                                                            "value": {
+                                                                "x": 39.148345947265625,
+                                                                "y": -59.70747375488281,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 45,
+                                                            "value": {
+                                                                "x": 56.14799880981445,
+                                                                "y": -46.707000732421875,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "pageX_exit",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 6,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.699999988079071,
+                                                                "y": 0.699999988079071,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 9,
+                                                            "value": {
+                                                                "x": 0.699999988079071,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 16,
+                                                            "value": {
+                                                                "x": 0.699999988079071,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "begin",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": -104.1715316772461,
+                                                                "y": -40.49364471435547,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": -104.1715316772461,
+                                                                "y": -40.49364471435547,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "begin"
+                        },
+                        "groupName": "Main",
+                        "name": "element_3",
+                        "originalName": "element_3",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/bomb.png",
+                        "position": [
+                            54.24788284301758,
+                            -48.16011047363281,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.7017269134521484,
+                            0.7017269134521484,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "begin",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 110.27758026123047,
+                                                                "y": 9.292963981628418,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 110.27758026123047,
+                                                                "y": 9.292963981628418,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page4",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 110.27758026123047,
+                                                                "y": 9.292963981628418,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 11,
+                                                            "frame": 40,
+                                                            "value": {
+                                                                "x": 377.11956787109375,
+                                                                "y": -127.16864776611328,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 10,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 40,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 4.510000228881836
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "begin"
+                        },
+                        "groupName": "Main",
+                        "name": "element_4",
+                        "originalName": "element_4",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/buttonIcons/controller.png",
+                        "position": [
+                            377.383056640625,
+                            -127.30339813232422,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.12215150147676468
+                        ],
+                        "scale": [
+                            0.15000000596046448,
+                            0.15000000596046448,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "begin",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 112.33065032958984,
+                                                                "y": -42.72502517700195,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 112.33065032958984,
+                                                                "y": -42.72502517700195,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page4",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 112.74877166748047,
+                                                                "y": -41.48127365112305,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 29,
+                                                            "value": {
+                                                                "x": 276.7369384765625,
+                                                                "y": -225.8271942138672,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 30,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 4.978000164031982
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "begin"
+                        },
+                        "groupName": "Main",
+                        "name": "XboxRBIcon",
+                        "originalName": "XboxRBIcon",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/buttonIcons/xbox_rb_outline.png",
+                        "position": [
+                            271.2632141113281,
+                            -219.67396545410156,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            4.817480564117432
+                        ],
+                        "scale": [
+                            0.6000000238418579,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "page2",
+                                    "durationFrames": 60.0,
+                                    "isLoop": true,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.30000001192092896,
+                                                                "y": 0.30000001192092896,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 2,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.10000000149011612
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 1,
+                                                            "frame": 30,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 0.10000000149011612
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 60,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.10000000149011612
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page2_pop",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 2,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 20,
+                                                            "value": {
+                                                                "x": 0.30000001192092896,
+                                                                "y": 0.30000001192092896,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": -0.10000000149011612
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page2_exit",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 1,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.30000001192092896,
+                                                                "y": 0.30000001192092896,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 20,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "begin",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": -113.16543579101563,
+                                                                "y": 18.725276947021484,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": -113.16543579101563,
+                                                                "y": 18.725276947021484,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "begin"
+                        },
+                        "groupName": "Main",
+                        "name": "element_5",
+                        "originalName": "element_5",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/bombNav.png",
+                        "position": [
+                            -113.16543579101563,
+                            18.725276947021484,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.07131586223840714
+                        ],
+                        "scale": [
+                            0.02075803279876709,
+                            0.02075803279876709,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 2,
+                            "anchorOffset": [
+                                0.0010000000474974513,
+                                1.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "begin",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 49.32654571533203,
+                                                                "y": -20.05693244934082,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 49.32654571533203,
+                                                                "y": -20.05693244934082,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 1,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "animationName": "page4",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 7,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 0.0,
+                                                                "y": 0.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 13,
+                                                            "value": {
+                                                                "x": 0.4300000071525574,
+                                                                "y": 0.44999998807907104,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "begin"
+                        },
+                        "groupName": "Main",
+                        "name": "bombTexture",
+                        "originalName": "bombTexture",
+                        "parent": "bombWindow",
+                        "pathID": "resources/Textures/bombTexture.png",
+                        "position": [
+                            49.32654571533203,
+                            -20.05693244934082,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.43351396918296814,
+                            0.4536774158477783,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "NewAnime",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "NewAnime"
+                        },
+                        "groupName": "Main",
+                        "name": "bombSubMsgText",
+                        "originalName": "bombSubMsgText",
+                        "parent": "bombWindow",
+                        "pathID": "",
+                        "position": [
+                            -7.287449836730957,
+                            112.82050323486328,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.36000001430511475,
+                            0.4099999964237213,
+                            1.0
+                        ],
+                        "text": {
+                            "anchor": 1,
+                            "fontName": "default",
+                            "text": "",
+                            "textLayout": {
+                                "isOutlineBlur": false,
+                                "outlineColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "outlineSize": 0,
+                                "textColor": [
+                                    18.750001907348633,
+                                    18.750001907348633,
+                                    18.750001907348633
+                                ],
+                                "textSize": 10
+                            }
+                        },
+                        "type": 1
                     }
                 ],
                 "name": "BaseUI"
@@ -695,6 +2294,7 @@
                                 {
                                     "animationName": "pop",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -755,6 +2355,7 @@
                                 {
                                     "animationName": "move",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -836,6 +2437,7 @@
                                 {
                                     "animationName": "Anime_2",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -864,15 +2466,15 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "Anime_2"
+                            "currentTag": "pop"
                         },
                         "groupName": "Main",
                         "name": "ClearLogo",
                         "originalName": "ClearLogo",
                         "pathID": "resources/Textures/stageClear.png",
                         "position": [
-                            661.94677734375,
-                            370.5433349609375,
+                            651.4282836914063,
+                            379.5915222167969,
                             0.0
                         ],
                         "rotation": [
@@ -885,6 +2487,19 @@
                             0.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -893,6 +2508,7 @@
                                 {
                                     "animationName": "pop",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -932,6 +2548,7 @@
                                 {
                                     "animationName": "move",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1013,6 +2630,7 @@
                                 {
                                     "animationName": "Anime_2",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1041,7 +2659,7 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "Anime_2"
+                            "currentTag": "pop"
                         },
                         "groupName": "Main",
                         "name": "GameOverLogo",
@@ -1058,10 +2676,23 @@
                             0.0
                         ],
                         "scale": [
-                            1.331398844718933,
+                            1.412319540977478,
                             0.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -1070,6 +2701,7 @@
                                 {
                                     "animationName": "pop",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1139,6 +2771,7 @@
                                 {
                                     "animationName": "flick",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1236,6 +2869,19 @@
                             0.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -1244,6 +2890,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1282,6 +2929,19 @@
                             0.800000011920929,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -1290,6 +2950,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1328,6 +2989,19 @@
                             0.5,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -1336,6 +3010,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -1374,6 +3049,19 @@
                             0.5,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     }
                 ],

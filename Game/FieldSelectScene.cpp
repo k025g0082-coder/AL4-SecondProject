@@ -9,6 +9,10 @@
 
 #include "EventPanel.h"
 
+
+#include "SoundManager.h"
+
+
 #include "Timer.h"
 
 #include "SceneComponentLoader.h"
@@ -45,6 +49,9 @@ void FieldSelectScene::Init()
 
 	playerModel_->GetWorldTransform().rotation_.y = -std::numbers::pi_v<float> / 2.0f;// 座標系に合わせる(前向く)
 	playerModel_->ChangeAnimeIndex((int)Player::AnimePhase::kStill);
+
+	// 音
+	SoundLoad();
 
 	//
 	Reset();
@@ -237,7 +244,10 @@ void FieldSelectScene::PhaseTitleUpdate()
 
 		// 終了時に、イベント側から通知を受け取る
 		if (EventPanel::GetInstance()->IsTriggeredByEvent("next")) {
+
 			phaseStep_++;
+
+			SoundManager::GetInstance()->Play("stageSelect");//
 		}
 
 		break;
@@ -275,11 +285,19 @@ void FieldSelectScene::PhaseSelectUpdate()
 
 	// 選択
 	if (Input::GetInstance()->TriggerKey(DIK_LEFT)) {
+
 		currentStageIndex_--;
+
+		SoundManager::GetInstance()->Play("stageCursor");//
 	}
 	if (Input::GetInstance()->TriggerKey(DIK_RIGHT)) {
+
 		currentStageIndex_++;
+
+		SoundManager::GetInstance()->Play("stageCursor");//
 	}
+
+	//
 	currentStageIndex_ = std::clamp(currentStageIndex_, 0, (int)stageList_.size() - 1);
 
 
@@ -333,6 +351,7 @@ void FieldSelectScene::PhaseSelectUpdate()
 
 		Scene::RequestChange("Field", stageList_.at(currentStageIndex_).jsonPath_);
 
+		SoundManager::GetInstance()->Play("stageSelect");//
 	}
 }
 
@@ -365,6 +384,12 @@ void FieldSelectScene::LoadStageData()
 
 	}
 
+}
+
+void FieldSelectScene::SoundLoad()
+{
+	SoundManager::GetInstance()->LoadFile("stageSelect", "resources/Sound/se/stageSelect.mp3");
+	SoundManager::GetInstance()->LoadFile("stageCursor", "resources/Sound/se/stageCursor.mp3");
 }
 
 /*

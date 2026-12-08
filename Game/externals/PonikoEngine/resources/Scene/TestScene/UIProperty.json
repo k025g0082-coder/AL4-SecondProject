@@ -7,8 +7,49 @@
                         "animationData": {
                             "animations": [
                                 {
+                                    "animationName": "Anime_1",
+                                    "durationFrames": 60.0,
+                                    "isLoop": true,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 399.503173828125,
+                                                                "y": 437.2671813964844,
+                                                                "z": 0.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 21,
+                                                            "value": {
+                                                                "x": 750.427490234375,
+                                                                "y": 407.01513671875,
+                                                                "z": 0.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {},
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -25,27 +66,40 @@
                                     ]
                                 }
                             ],
-                            "currentTag": "NewAnime"
+                            "currentTag": "Anime_1"
                         },
                         "groupName": "Main",
                         "name": "element_1",
                         "originalName": "element_1",
                         "pathID": "resources/Engine/uvChecker.png",
                         "position": [
-                            -1.9875775575637817,
-                            0.0,
+                            385.96160888671875,
+                            304.73431396484375,
                             0.0
                         ],
                         "rotation": [
                             0.0,
                             0.0,
-                            0.0
+                            5.900000095367432
                         ],
                         "scale": [
                             1.0,
                             1.0,
                             1.0
                         ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.4650000035762787,
+                                0.3330000042915344
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
                         "type": 0
                     },
                     {
@@ -54,6 +108,7 @@
                                 {
                                     "animationName": "NewAnime",
                                     "durationFrames": 60.0,
+                                    "isLoop": false,
                                     "tracks": [
                                         {
                                             "items": [
@@ -77,8 +132,8 @@
                         "originalName": "element_2",
                         "pathID": "",
                         "position": [
-                            127.20491027832031,
-                            137.14283752441406,
+                            147.08070373535156,
+                            198.75778198242188,
                             0.0
                         ],
                         "rotation": [
@@ -112,6 +167,168 @@
                             }
                         },
                         "type": 1
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "test",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 1.0,
+                                                                "y": 1.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 19,
+                                                            "value": {
+                                                                "x": 1.5,
+                                                                "y": 1.0,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "test"
+                        },
+                        "groupName": "Main",
+                        "name": "element_3",
+                        "originalName": "element_3",
+                        "parent": "element_1",
+                        "pathID": "resources/Textures/combo.png",
+                        "position": [
+                            -224.61709594726563,
+                            114.76153564453125,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.4739491939544678,
+                            1.0,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
+                    },
+                    {
+                        "animationData": {
+                            "animations": [
+                                {
+                                    "animationName": "test",
+                                    "durationFrames": 60.0,
+                                    "isLoop": false,
+                                    "tracks": [
+                                        {
+                                            "items": [
+                                                {},
+                                                {
+                                                    "keyFrames": [
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 0,
+                                                            "value": {
+                                                                "x": 1.0,
+                                                                "y": 1.0,
+                                                                "z": 1.0
+                                                            }
+                                                        },
+                                                        {
+                                                            "easingType": 0,
+                                                            "frame": 55,
+                                                            "value": {
+                                                                "x": 1.2000000476837158,
+                                                                "y": 2.299999952316284,
+                                                                "z": 1.0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {}
+                                            ]
+                                        },
+                                        {
+                                            "items": [
+                                                {}
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "currentTag": "test"
+                        },
+                        "groupName": "Main",
+                        "name": "element_4",
+                        "originalName": "element_4",
+                        "parent": "element_1",
+                        "pathID": "resources/Textures/comboFont.png",
+                        "position": [
+                            557.90380859375,
+                            84.50958251953125,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.196389079093933,
+                            2.2765283584594727,
+                            1.0
+                        ],
+                        "sprite": {
+                            "anchor": 1,
+                            "anchorOffset": [
+                                0.0,
+                                0.0
+                            ],
+                            "materialColor": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "type": 0
                     }
                 ],
                 "name": "test"

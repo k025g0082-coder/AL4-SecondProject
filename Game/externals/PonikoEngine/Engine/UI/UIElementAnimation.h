@@ -29,6 +29,9 @@ struct UIElementAnimation {
     // 再生中か
     bool isPlaying = false;
 
+    // ループ設定
+    bool isLoop = false;
+
 
     // フレーム計測
     float frame = 0;

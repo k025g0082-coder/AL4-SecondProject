@@ -59,19 +59,15 @@ public:
 
 	enum class anchor{
 		leftTop, // 左上
-		Center   // 中心
+		Center,  // 中心
+		Costom   // カスタム
 	};
 
 	anchor spriteAnchor = anchor::leftTop;
+	anchor spritePrevAnchor;
 
 	// アンカーセット
-	void SetAnchor(anchor a) { 
-
-		spriteAnchor = a; 
-
-		// 再設定
-		SetSize(imageWidth, imageHeight);
-	}
+	void SetAnchor(anchor a);
 
 	// サイズ変更
 	void SetSize(int width, int height);
@@ -111,12 +107,39 @@ public:
 	// よみこめたか（多分あってない）
 	bool IsLoaded();
 
-	// てくうちゃSRV
+
+	// 調整用
+	void ImGuiView();
+
+
+	void SetCustomAnchorOffset(Vector2 v) {
+		customAnchorOffset_ = v;
+	}
+	void SetMaterialData(Vector4 v) {
+		materialData->x = v.x;
+		materialData->y = v.y;
+		materialData->z = v.z;
+		materialData->w = v.w;
+	}
+
+	const Vector2& GetCustomAnchorOffset()const { return customAnchorOffset_; }
+	const Vector4* GetMaterialData()const { return materialData; }
+
+	// （位置情報は保存してない）
+	// 自分自身をJSONオブジェクトに変換して返す
+	nlohmann::json ToJson() const;
+
+	// JSONオブジェクトから自分自身の値を復元する
+	void FromJson(const nlohmann::json& j);
 
 private:
 
 	int imageWidth = 0;
 	int imageHeight = 0;
+
+	// Customアンカー用の左上からのNDS座標（０．０ｆ～１．０ｆ）
+	Vector2 customAnchorOffset_;
+
 
 	// ScreenTransform,扱いやすくメンバ変数のほう
 	ScreenTransform screenTransform_;
@@ -144,6 +167,9 @@ private:
 	ID3D12Resource* vertexResource = nullptr;
 	SpriteVertexData* vertexDataSprite = nullptr;
 
+	Vector4  beginMaterialData = { 1.0f,1.0f,1.0f,1.0f };// 白 - 初期の色
+
 	Vector4* materialData = nullptr;
 };
+
 

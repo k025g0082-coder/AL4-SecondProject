@@ -106,6 +106,17 @@ public:
     static void BaseImGuiView();
 
 
+    // ダメージ
+    void Damage(int hitPoint) {
+
+        hp -= hitPoint;
+
+        if (hp <= 0 && phase_ != Phase::kDeath) {
+            //
+            ChangePhaseRequest(Phase::kDeath);
+        }
+    }
+
     /*
         索敵(プレイヤー)用　範囲
     */
@@ -242,7 +253,7 @@ private:
     static inline float kJumpAcceleration = 0.3f;
 
 
-    float emitDistance = 0.05f; // 間隔？
+    float emitDistance = 0.08f; // 間隔？
     float emitElapsedTimer = 0.0f;
 
 

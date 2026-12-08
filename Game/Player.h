@@ -103,6 +103,20 @@ public:
 		model_->ChangeAnimeIndex((int)AnimePhase::kStill); 
     }
 
+    // ボム獲得
+    bool AddBombCount() { 
+
+        if (bombCount_ < kBombCountMax) {
+            bombCount_++;
+            return true;
+        }
+
+        return false;
+    }
+    
+    // ボムを取ったか（イベ用
+    static bool isBombGet_;
+
 private:
 
     // 最初位置
@@ -117,6 +131,19 @@ private:
     int hpMax;
     int hp;
     Vector2 kHpBarPositionOffset_ = { 654.0f,602.0f };
+
+
+    /*
+        爆弾
+    */
+    int bombCount_ = 0;
+    const int kBombCountMax = 3;// 最大３つ
+
+    Sprite bombSprite_;
+    std::vector<ScreenTransform> bombScreenTransforms_;
+
+    Vector3 kBombIconBeginPosition_{ 60.0f, 570.0f };
+    float kBombIconMargin_ = 70.0f;
 
     /*
         投げる - 曲線描画の設定’ｓ
@@ -203,7 +230,7 @@ private:
 
     void MoveVfxEmit();
 
-    float emitDistance = 0.05f; // 間隔？
+    float emitDistance = 0.065f; // 間隔？
     float emitElapsedTimer = 0.0f;
 
     /* 右スティック */
@@ -215,6 +242,11 @@ private:
     //
     float walkTimer_ = 0.0f;
 
+    // 前回動いたかの保存
+    bool isPrevMoving = false;
+    
+    //
+    float bombCursorElapsedTimer_ = 0.0f;
 
 
     // 動いた時の煙

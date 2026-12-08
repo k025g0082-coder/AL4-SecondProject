@@ -164,7 +164,12 @@ void CameraController::Update() {
 	shake_.Update();
 
 	if (shake_.isShake_) {
-		camera_.GetWorldTransform().rotation_ = shake_.GetShakeOffsetRotation();
+
+		// シェイク計算を加算
+		camera_.GetWorldTransform().rotation_ += shake_.GetShakeOffsetRotation();
+
+		//
+		camera_.UpdateMatrix();
 	}
 
 	// 行列更新

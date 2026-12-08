@@ -76,20 +76,32 @@ public:
     /// <summary>
     /// 指定アニメーションを再生
     /// </summary>
-    /// <param name="animeTag"></param>
-    void PlayAnimation(std::string animeTag);
+    /// <param name="animeTag">アニメ名</param>
+    /// <param name="isWithAllChildrens">全ての子も同じアニメ名で再生させるか</param>
+    void PlayAnimation(std::string animeTag, bool isWithAllChildrens = false);
 
     /// <summary>
    /// アニメーションをリセットし最初の位置に戻る
    /// </summary>
-   /// <param name="animeTag"></param>
+   /// <param name="animeTag">アニメ名</param>
     void ResetAnimation();
 
-    // 再生してるか
+    /// <summary>
+    /// 指定アニメーションのループ設定
+    /// </summary>
+    /// <param name="animeTag">アニメ名</param>
+    /// <param name="b">ループふらぐ</param>
+    void SetLoop(std::string animeTag, bool b);
+
+   // 再生してるか
     bool IsPlayingAnimation(std::string animeTag);
 
 
     UIElementAnimationDatas animationDatas_; // アニメーションのデータ
+
+    // 再生中のアニメーションのアドレスを取得
+    UIElementAnimation* GetCurrentAnimation();
+
 
     // SRT。
     Vector3 position_;
@@ -108,6 +120,24 @@ public:
     /// <returns></returns>
     UIElement* FindChild(std::string childElementName);
 
+
+   // 削除フラグ
+   bool isDelete_ = false;
+
+    /// <summary>
+    /// AddUIElementで作られた物などを消す。nullptrの使えないアドレスとなるので注意
+    /// </summary>
+    void Delete() {
+        isDelete_ = true;
+    }
+ 
+    /// <summary>
+    /// prefab生成時のチラつき対策,座標セット。子も再帰的にScreenTransformに更新をかける。
+    /// </summary>
+    /// <param name="position"></param>
+    void SetPosition(Vector2 position);
+
+
     /*
         新しい親を設定
     */
@@ -118,6 +148,7 @@ public:
 
     // 子のアドレス帳
     std::vector<UIElement*> childrens_;
+    const std::vector<UIElement*>& GetChidrens()const { return childrens_; }
 
     // 親の名前(データ輸送用,実際の表示には使わない)
     std::string parentName_;
@@ -189,7 +220,7 @@ public:
 
 
     // 選択時のIMGUI画面
-    void ImGuiView() override{};
+    void ImGuiView() override;
 
 
     // 保存

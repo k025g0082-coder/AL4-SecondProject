@@ -5,11 +5,18 @@
                 "commands": [
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_stick_l.png",
                         "elementChildName": "buttonIcon",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -18,11 +25,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {
                             "msg": "左スティックで移動",
                             "subMsg": "WASDキーでも移動"
@@ -34,11 +48,18 @@
                     },
                     {
                         "TriggerName": "next",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -47,11 +68,18 @@
                     },
                     {
                         "TriggerName": "nextPhase",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -60,11 +88,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_button_color_b.png",
                         "elementChildName": "buttonIcon",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -73,11 +108,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {
                             "msg": "Bボタンでジャンプ",
                             "subMsg": "SPACEキーでも飛ぶよ"
@@ -89,11 +131,18 @@
                     },
                     {
                         "TriggerName": "next",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -102,11 +151,18 @@
                     },
                     {
                         "TriggerName": "nextPhase",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -115,11 +171,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_stick_r.png",
                         "elementChildName": "buttonIcon",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -128,11 +191,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {
                             "msg": "右スティックで視点変更",
                             "subMsg": "JKキーでも視点変更"
@@ -144,11 +214,18 @@
                     },
                     {
                         "TriggerName": "next",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -157,11 +234,18 @@
                     },
                     {
                         "TriggerName": "nextPhase",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -170,11 +254,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_lb.png",
                         "elementChildName": "buttonIcon",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -183,11 +274,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {
                             "msg": "Lで射撃",
                             "subMsg": "Eキーでも射撃"
@@ -199,11 +297,18 @@
                     },
                     {
                         "TriggerName": "next",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -212,11 +317,18 @@
                     },
                     {
                         "TriggerName": "nextPhase",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -225,11 +337,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "resources/Textures/Empty.png",
                         "elementChildName": "buttonIcon",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -238,11 +357,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "close",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -251,11 +377,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -264,11 +397,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {
                             "msg": "フィールド上の敵をすべて倒そう！",
                             "subMsg": ""
@@ -285,11 +425,18 @@
                 "commands": [
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "open",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -298,11 +445,18 @@
                     },
                     {
                         "TriggerName": "fieldPause",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -311,11 +465,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "{msg}",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "msgText",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -324,11 +485,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "{subMsg}",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "subMsgText",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -337,11 +505,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "pop",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "msgText",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -350,11 +525,18 @@
                     },
                     {
                         "TriggerName": "button",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -363,11 +545,18 @@
                     },
                     {
                         "TriggerName": "fieldPlay",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -376,11 +565,18 @@
                     },
                     {
                         "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": 0
+                        },
                         "elementAnimationName": "close",
                         "elementChangeTexts": "",
                         "elementChangeTexturePathId": "",
                         "elementChildName": "",
                         "elementRootName": "window",
+                        "isAllChildrenAnimation": false,
                         "otherEventArgs": {},
                         "otherEventName": "",
                         "playSoundName": "",
@@ -389,6 +585,472 @@
                     }
                 ],
                 "eventName": "ウインドウ"
+            },
+            {
+                "commands": [
+                    {
+                        "TriggerName": "fieldPause",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "windowPop",
+                        "sceneCustomEventTagName": "",
+                        "type": 4
+                    },
+                    {
+                        "TriggerName": "fieldPause",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 7
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "begin",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": true,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "fieldPause",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "windowPop",
+                        "sceneCustomEventTagName": "",
+                        "type": 4
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {
+                            "PAGE_NUM": "1",
+                            "msg": "Rボタン長押しで構えて・・",
+                            "subMsg": "SHIFTキーでも構える"
+                        },
+                        "otherEventName": "ボム初回ウインドウ",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_rb.png",
+                        "elementChildName": "XboxRBIcon",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 2
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {
+                            "PAGE_NUM": "2",
+                            "msg": "右スティックで軌道調整",
+                            "subMsg": "矢印キーでも調整できる"
+                        },
+                        "otherEventName": "ボム初回ウインドウ",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "resources/Textures/buttonIcons/xbox_rb_outline.png",
+                        "elementChildName": "XboxRBIcon",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 2
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {
+                            "PAGE_NUM": "3",
+                            "msg": "Rボタンを放して投げよう！",
+                            "subMsg": "SHIFTキーでも投下できるよ"
+                        },
+                        "otherEventName": "ボム初回ウインドウ",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "bomb",
+                        "sceneCustomEventTagName": "",
+                        "type": 4
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {
+                            "PAGE_NUM": "4",
+                            "msg": "隠れている敵を倒そう！",
+                            "subMsg": ""
+                        },
+                        "otherEventName": "ボム初回ウインドウ",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 5
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "exit",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "fieldPlay",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 7
+                    }
+                ],
+                "eventName": "ボム初回ゲット"
+            },
+            {
+                "commands": [
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "{msg}",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "bombMsgText",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 3
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "{subMsg}",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "bombSubMsgText",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 3
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "page{PAGE_NUM}_pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": true,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "page{PAGE_NUM}_pop",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": true,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 6
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "page{PAGE_NUM}",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": true,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    },
+                    {
+                        "TriggerName": "button",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 0
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "",
+                        "isAllChildrenAnimation": false,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "windowSelect",
+                        "sceneCustomEventTagName": "",
+                        "type": 4
+                    },
+                    {
+                        "TriggerName": "",
+                        "cameraTransitionProperty": {
+                            "cameraName": "",
+                            "duration": 0.0,
+                            "isReturnSceneCameraMode": false,
+                            "type": -858993460
+                        },
+                        "elementAnimationName": "page{PAGE_NUM}_exit",
+                        "elementChangeTexts": "",
+                        "elementChangeTexturePathId": "",
+                        "elementChildName": "",
+                        "elementRootName": "bombWindow",
+                        "isAllChildrenAnimation": true,
+                        "otherEventArgs": {},
+                        "otherEventName": "",
+                        "playSoundName": "",
+                        "sceneCustomEventTagName": "",
+                        "type": 1
+                    }
+                ],
+                "eventName": "ボム初回ウインドウ"
             },
             {
                 "commands": [],

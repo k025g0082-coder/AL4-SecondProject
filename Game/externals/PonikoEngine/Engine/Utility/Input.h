@@ -38,9 +38,12 @@ public:
 
 	// おした瞬間
 	bool TriggerButton(WORD button);
-
 	// おされている
 	bool PushButton(WORD button);
+	//	離された
+	bool ReleaseButton(WORD button);
+
+
 
 	// 左スティック　０～１．０ｆ
 	Vector2 GetLeftStick();

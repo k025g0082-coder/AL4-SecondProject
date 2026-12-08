@@ -27,6 +27,7 @@
 #include "FieldItem.h"
 
 #include "Bullet.h"
+#include "Bomb.h"
 
 #include "Player.h"
 #include "Enemy.h"
@@ -84,6 +85,14 @@ public:
     /// <param name="velocity">運動量</param>
     static void AddBullet(Bullet::OwnerType type, Vector3 position, Vector3 velocity);
 
+   /// <summary>
+   /// 爆弾登録
+   /// </summary>
+   /// <param name="position">座標</param>
+   /// <param name="velocity">初速</param>
+   /// <param name="gravity">重力</param>
+    static void AddBomb (Vector3 position, Vector3 velocity, Vector3 gravity);
+
 
     // 対応したFieldObjectをゲット
     static FieldObject* GetUniqueIdToFieldObject(uint32_t uniqueId) {
@@ -108,7 +117,6 @@ private:
 
     // 一時停止
     void SetPause(bool b);
-
 
     // チュートリアルの各フェーズ
     enum class TutorialPhase {
@@ -178,7 +186,10 @@ private:
  
 
     static Model* bulletModel_;
+    static Model* bombModel_;
 
+    // debagguyou jikan heranai
+    bool isStopRemindTime_ = false;
 
     // プレイヤー
     std::unique_ptr <Player> player_;
@@ -238,6 +249,13 @@ private:
 
     // 弾リスト
     static std::vector<Bullet> bullets_;
+
+    // 爆弾リスト
+    static std::vector<Bomb> bombs_;
+
+
+    // 爆弾を全ての敵、地面と判定
+    void ToBombCollisionAllCharactor(Bomb& bomb);
 
     // 弾をプレイヤー、全ての敵と判定
     void ToBulletCollisionAllCharactor(Bullet& bullet);

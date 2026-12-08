@@ -57,5 +57,8 @@ void FieldItemFactory::Initialize()
 	Register(FieldItem::ItemType::kCoin, [](const GameObjectData& data, nlohmann::json* json) {
 		return std::make_unique<  ItemCoin  >(data.model, data, json);
 		});
+	Register(FieldItem::ItemType::kBomb, [](const GameObjectData& data, nlohmann::json* json) {
+		return std::make_unique<  ItemBomb  >(data.model, data, json);
+		});
 
 }

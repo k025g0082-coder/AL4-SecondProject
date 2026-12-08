@@ -60,11 +60,32 @@
                 "folderName": "Main",
                 "isView": true,
                 "pathId": "resources/Models/skydome/SkyDome.obj"
+            },
+            {
+                "folderName": "Main",
+                "isView": true,
+                "pathId": "resources/Models/playerThrow/bomb.obj"
             }
         ]
     },
     "Sound": {
-        "SoundResources": []
+        "SoundResources": [
+            {
+                "folderName": "Main",
+                "name": "windowPop",
+                "pathId": "resources/Sound/se/windowPop.mp3"
+            },
+            {
+                "folderName": "Main",
+                "name": "windowSelect",
+                "pathId": "resources/Sound/se/windowSelect.mp3"
+            },
+            {
+                "folderName": "Main",
+                "name": "bomb",
+                "pathId": "resources/Sound/se/bomb.mp3"
+            }
+        ]
     },
     "Texture": {
         "TextureResources": [
@@ -203,6 +224,42 @@
             {
                 "folderName": "Main",
                 "pathId": "resources/Textures/banner_hanging.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/controller.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/xbox_rb.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/buttonIcons/xbox_rb_outline.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/player.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/bomb.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/bombNav.png"
+            },
+            {
+                "folderName": "Main",
+                "pathId": "resources/Textures/bombTexture.png"
+            },
+            {
+                "folderName": "Effect",
+                "pathId": "resources/Textures/speechNice.png"
+            },
+            {
+                "folderName": "Effect",
+                "pathId": "resources/Textures/speech.png"
             }
         ]
     },
@@ -247,6 +304,11 @@
                 "folderName": "Main",
                 "name": "stageWindow",
                 "pathId": "resources/Prefab/UI/stageWindow.json"
+            },
+            {
+                "folderName": "Main",
+                "name": "bombPopSpeech",
+                "pathId": "resources/Prefab/UI/bombPopSpeech.json"
             }
         ]
     }

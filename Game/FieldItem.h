@@ -38,6 +38,7 @@ public:
     enum class ItemType {
 
         kCoin,
+        kBomb,
 
         count
     };
@@ -62,6 +63,34 @@ private:
 /// コイン
 /// </summary>
 class ItemCoin : public FieldItem {
+public:
+
+    // ★ DemoGimmick のコンストラクタをそのまま引き継ぐ
+    using FieldItem::FieldItem;
+
+    /* 基底クラスと同じ処理をしたい場合・・書かなくてよい */
+    void Initialize();
+    void Update();
+    void Draw(Camera& camera);
+
+
+    // プレイヤーに当たった時
+    void onCollisionToPlayer(Player* player, CollisionResult result);
+
+
+    void ImGuiView() { FieldObject::ImGuiView(); };
+private:
+
+    bool isGoal_ = false;
+
+};
+
+
+
+/// <summary>
+/// ボム - プレイヤーと接触でボムカウント加算
+/// </summary>
+class ItemBomb : public FieldItem {
 public:
 
     // ★ DemoGimmick のコンストラクタをそのまま引き継ぐ

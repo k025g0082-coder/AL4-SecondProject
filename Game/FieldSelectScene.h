@@ -105,6 +105,8 @@ private:
 	// 全ステージデータのロード
 	void LoadStageData();
 
+	// 音
+	void SoundLoad();
 
 
 	// ステージセクションの初期化

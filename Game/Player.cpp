@@ -8,6 +8,7 @@
 #include "Collision.h"
 
 #include "SceneComponentLoader.h"
+#include "SoundManager.h"
 
 #include "DebugLine.h"
 
@@ -20,6 +21,7 @@
 
 #include "CameraController.h"
 
+bool Player::isBombGet_ = false;
 
 void Player::Initialize()
 {
@@ -34,7 +36,14 @@ void Player::Initialize()
 		world.Initialize();
 	}
 
+	// 爆弾
+	bombSprite_.Initialize("resources/Textures/bomb.png");
 
+	for (int i = 0; i < kBombCountMax; i++)
+	{
+		ScreenTransform& screen = bombScreenTransforms_.emplace_back();
+		screen.Initialize();
+	}	
 	//
 	beginPosition_ = worldTransform.translation_;
 
@@ -52,6 +61,14 @@ void Player::Initialize()
 	hpBarFront_.SetAnchor(Sprite::anchor::leftTop);
 	hpBarBack_.SetAnchor(Sprite::anchor::Center);
 
+	// 音
+	SoundManager::GetInstance()->LoadFile("playerJump", "resources/Sound/se/playerJump.mp3");
+	SoundManager::GetInstance()->LoadFile("playerMove", "resources/Sound/se/playerMove.mp3");
+	SoundManager::GetInstance()->LoadFile("playerShot", "resources/Sound/se/playerShot.mp3");
+
+	SoundManager::GetInstance()->LoadFile("bombSet", "resources/Sound/se/bombSet.mp3");
+	SoundManager::GetInstance()->LoadFile("bombCursor", "resources/Sound/se/bombCursor.mp3");
+	SoundManager::GetInstance()->LoadFile("bombThrow", "resources/Sound/se/bombThrow.mp3");
 
 	gunWorld_.Initialize();
 	gunWorld_.parent_ = &worldTransform;// 回転時も同期させたいので親設定
@@ -121,6 +138,7 @@ void Player::Update()
 	hpBarFront_.UpdateScreenTransform();
 	hpBarBack_.UpdateScreenTransform();
 
+	bombSprite_.UpdateScreenTransform();
 
 	//
 	gunWorld_.UpdateMatrix();
@@ -187,29 +205,6 @@ void Player::Update()
 
 	}
 
-	
-
-
-	///*
-	//	おしてる間だけ、銃構え - 左SHIFT
-	//*/
-	//if (Input::GetInstance()->PushKey(DIK_LSHIFT)) {
-
-	//	// 銃出す＆正面固定
-	//	phase_ = Phase::kAim;
-	//}
-	//else {
-	//	phase_ = Phase::kStill;
-	//}
-
-	////
-	//if (phase_ == Phase::kAim) {
-	//	
-	//}
-	
-
-
-
 	/*
 		ゲームパッドのA - ジャンプ
 	*/
@@ -219,8 +214,14 @@ void Player::Update()
 
 		// 地面のとき
 		if (collisionResult_.isGrounded) {
+
 			velocity_.y += kJumpAcceleration;
+
+			SoundManager::GetInstance()->Play("playerJump");//
+
 		}
+
+		
 	}
 
 
@@ -262,7 +263,6 @@ void Player::Update()
 		right * move.x +
 		forward * move.z;
 
-
 	// キーか、スティックが入ってたら
 	bool isMoving = (move.x != 0.0f || move.z != 0.0f) || (magnitude > 0.1f);
 
@@ -282,8 +282,23 @@ void Player::Update()
 
 		worldTransform.rotation_.y = angle + std::numbers::pi_v<float> / 2.0f;
 
+		// 動いた瞬間
+		if (!isPrevMoving && isMoving) {
+
+			// ヨチヨチ効果音ループ再生で開始.
+			SoundManager::GetInstance()->Play("playerMove");
+			SoundManager::GetInstance()->SetSoundLoop("playerMove");
+
+		}
 	}
 	else {
+
+		// 止まった主なkん
+		if (isPrevMoving && !isMoving) {
+
+			SoundManager::GetInstance()->StopSound("playerMove");
+
+		};
 
 		// 動いてない
 		if (animePhase_ != AnimePhase::kStill) {
@@ -291,6 +306,7 @@ void Player::Update()
 			model_->ChangeAnimeIndex((int)AnimePhase::kStill);
 		}
 	}
+	isPrevMoving = isMoving;
 
 	/* 移動 */
 	worldTransform.translation_ += direction;
@@ -307,7 +323,6 @@ void Player::Update()
 	}
 
 	// 移動
-	//worldTransform.translation_ += move;
 	worldTransform.translation_ += velocity_;
 
 
@@ -340,7 +355,7 @@ void Player::Update()
 	{
 		// スティックから投げる方向を貰う
 
-		isThrowing_ = false;
+		isThrowing_ = true;
 
 		Vector2 velosity;
 
@@ -360,10 +375,21 @@ void Player::Update()
 			velosity = GetKeyVelocity();// 代わりにキー入力
 		}
 
-		// 入力入ってたら
-		if (velosity.x != 0.0f || velosity.y != 0.0f) {
-			isThrowing_ = true;
+		/*
+			キーかスティック押してる間だけ一定間隔でカーソル音
+		*/
+		const float kBombCursorDistance = 0.1f;
+
+		if (magnitude >= 0.1f || (velocity_.x != 0.0f && velocity_.y != 0.0f)) {
+
+			if (bombCursorElapsedTimer_ > kBombCursorDistance) {
+				bombCursorElapsedTimer_ -= kBombCursorDistance;
+				SoundManager::GetInstance()->Play("bombCursor");//
+			}
+
+			bombCursorElapsedTimer_ += Timer::GetDeltaTime();
 		}
+
 
 		// 投げる角度を得る
 		targetDirection_ = GetThrowDirection(velosity);
@@ -389,8 +415,33 @@ void Player::Update()
 	}
 
 	// 離された
-	if (Input::GetInstance()->ReleaseKey(DIK_LSHIFT)) {
+	if (Input::GetInstance()->ReleaseKey(DIK_LSHIFT) ||
+		Input::GetInstance()->ReleaseButton(XINPUT_GAMEPAD_LEFT_SHOULDER)// ゲームパッドはL
+		)
+	{
+		/*
+			予測された軌道で、爆弾錬成
+		*/
+		if (bombCount_ > 0) {
 
+			Field::AddBomb(
+				worldTransform.translation_ + throwOffsetPosition_,
+				currentThrowVelocity_,
+				throwGravity_
+			);
+
+			bombCount_--;
+
+			SoundManager::GetInstance()->Play("bombThrow");//
+		}
+	}
+
+	// 押された瞬間
+	if (Input::GetInstance()->TriggerKey(DIK_LSHIFT) ||
+		Input::GetInstance()->TriggerButton(XINPUT_GAMEPAD_LEFT_SHOULDER)// ゲームパッドはL
+		)
+	{
+		SoundManager::GetInstance()->Play("bombSet");//
 	}
 
 
@@ -412,9 +463,24 @@ void Player::Update()
 			Bullet();//
 
 			bulletElapsedTimer -= emitDistance;
+			
+			SoundManager::GetInstance()->Play("playerShot");//
 		}
 
 		
+	}
+
+	// 爆弾
+	for (int i = 0; i < kBombCountMax; i++)
+	{
+		ScreenTransform& screen = bombScreenTransforms_.at(i);
+
+		screen.translation_ = {
+			.x = kBombIconBeginPosition_.x + (float)i * kBombIconMargin_,
+			.y = kBombIconBeginPosition_.y
+		};
+
+		screen.UpdateMatrix();
 	}
 
 }
@@ -432,11 +498,16 @@ void Player::Draw(Camera& camera)
 	// 曲線描画
 	DrawCurve(throwPoints_);
 
-
 	// HPバー
 	if (hp > 0) {
 		hpBarBack_.Draw();
 		hpBarFront_.Draw();
+	}
+
+	// 爆弾 - 所持数だけ描画させる
+	for (int i = 0; i < bombCount_; i++)
+	{
+		bombSprite_.Draw(bombScreenTransforms_.at(i));
 	}
 }
 
@@ -530,6 +601,16 @@ void Player::ImGuiView()
 	ImGui::DragFloat("throwUpwardForce", &throwBaseUpwardForce, 1.0f);
 	ImGui::DragFloat3("throwOffsetPosition", &throwOffsetPosition_.x, 0.1f);
 	ImGui::DragFloat3("throwGravity_", &throwGravity_.x, 0.1f);
+	ImGui::Separator();
+	ImGui::DragFloat3("BombIconBeginPosition", &kBombIconBeginPosition_.x, 0.1f);
+	ImGui::DragFloat("kBombIconMargin", &kBombIconMargin_, 1.0f);
+
+	if (ImGui::Button("ボムゲット")) {
+		AddBombCount();
+	}
+	ImGui::SameLine();
+	ImGui::DragFloat2("ボムオフセット", &Bomb::kSpeechOffsetPosition_.x, 0.1f);
+
 
 	if (ImGui::Button("Save")) {
 

@@ -20,13 +20,13 @@ float LerpAngle(float a, float b, float t);
 float Smoothstep(float a, float b, float t);
 
 
-// targetがvalueにゆっくり追従 (線形補完
+// valueがtargetにゆっくり追従 (線形補完
 float  Follow(float value, float target, float speed, float deltaTime);
 
-// targetがvalueにゆっくり追従 (線形補完
+// valueがtargetにゆっくり追従 (線形補完
 Vector2 Follow(Vector2 value, Vector2 target, float speed, float deltaTime);
 
-// targetがvalueにゆっくり追従(線形補完
+// valueがtargetにゆっくり追従(線形補完
 Vector3 Follow(Vector3 value, Vector3 target, float speed, float deltaTime);
 
 //

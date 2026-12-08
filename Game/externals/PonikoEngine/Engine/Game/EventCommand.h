@@ -64,6 +64,7 @@ struct EventCommand {
 	std::string elementChildName_;             // 指定された子エレメントの名前
 
 	std::string elementAnimationName_;		  // 再生されるアニメ名
+	bool isAllChildrenAnimation_ = false;     // 親エレメントの全ての子供を対象にするか
 
 	std::string elementChangeTexts_;		  // 指定されたテキストの変更後のテキストｓ
 	std::string elementChangeTexturePathId_;  // 指定されたテキスチャの変更後のPathID

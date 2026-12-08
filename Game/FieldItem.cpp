@@ -4,10 +4,12 @@
 #include <imgui_internal.h>
 
 #include "Field.h"
+#include "EventPanel.h"
 
 // ギミックの種類名
 const char* FieldItem::ItemTypeName[(int)ItemType::count] = {
-	"Coin"
+	"Coin",
+	"Bomb"
 };
 
 
@@ -48,6 +50,42 @@ void ItemCoin::Draw(Camera& camera)
 
 void ItemCoin::onCollisionToPlayer(Player* player, CollisionResult result)
 {
+	//　もし当たったら、消滅
+	isDelete = true;
+}
+
+
+
+void ItemBomb::Initialize()
+{
+	// 当たり判定無効
+	isCollisionBlock_ = false;
+}
+
+//
+void ItemBomb::Update()
+{
+	FieldObject::Update();
+}
+void ItemBomb::Draw(Camera& camera)
+{
+	FieldObject::Draw(camera);
+}
+
+void ItemBomb::onCollisionToPlayer(Player* player, CollisionResult result)
+{
+	if (!result.isCollision) return;
+
+	// もし初回であれば説明イベント
+	if (!Player::isBombGet_) {
+		EventPanel::GetInstance()->PlayEvent("ボム初回ゲット");
+	}
+
+	Player::isBombGet_ = true;
+
+	//
+	player->AddBombCount();
+
 	//　もし当たったら、消滅
 	isDelete = true;
 }

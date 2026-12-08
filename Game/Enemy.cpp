@@ -3,6 +3,8 @@
 #include "Timer.h"
 #include "DebugLine.h"
 
+#include "SoundManager.h"
+
 #include "Field.h"
 
 
@@ -47,6 +49,8 @@ void Enemy::BulletToPlayer(float bulletDistance, float bulletSpeed)
 		Bullet(bulletSpeed);//
 
 		bulletElapsedTimer -= bulletDistance;
+
+		SoundManager::GetInstance()->Play("enemyShot");
 	}
 
 }
@@ -87,6 +91,11 @@ void Enemy::Initialize()
 
 	hpBarFront_.SetAnchor(Sprite::anchor::leftTop);
 	hpBarBack_.SetAnchor(Sprite::anchor::Center);
+
+	// 音
+	SoundManager::GetInstance()->LoadFile("enemyShot", "resources/Sound/se/enemyShot.mp3");
+	SoundManager::GetInstance()->LoadFile("enemyFind", "resources/Sound/se/enemyFind.mp3");
+	SoundManager::GetInstance()->LoadFile("enemyDeath", "resources/Sound/se/enemyDeath.mp3");
 
 }
 
@@ -130,6 +139,8 @@ void Enemy::ChangePhaseInitialize()
 		// デスアニメ初期化？
 		animePhase_ = AnimePhase::kDeath;
 		model_->ChangeAnimeIndex((int)AnimePhase::kDeath,false);
+
+		SoundManager::GetInstance()->Play("enemyDeath");//
 
 		break;
 	}
@@ -249,7 +260,9 @@ void Enemy::BasePhaseUpdate()
 
 		// 消滅
 		if (phaseTimer_ > kDeathTime) {
+			
 			isDelete = true;
+
 		}
 
 		break;
@@ -416,6 +429,9 @@ void Enemy::FindPlayer()
 
 	// 発見
 	phaseRequest_ = Phase::kFinded;
+
+
+	SoundManager::GetInstance()->Play("enemyFind");//
 
 }
 

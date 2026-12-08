@@ -59,6 +59,7 @@ public:
         currentSelectTrackIndex = 0;
         currentSelectItemIndex = -1;
         currentSelectItemKeyIndex = -1;
+
     }
 
     UIElement* GetUIElement() {
